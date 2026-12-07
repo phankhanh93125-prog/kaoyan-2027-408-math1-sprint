@@ -1,0 +1,1115 @@
+(() => {
+  'use strict';
+
+  const DATA_SOURCES = [
+    { file: './data/ds_os.json', label: 'ds_os.json' },
+    { file: './data/coa_net.json', label: 'coa_net.json' },
+    { file: './data/math_calculus.json', label: 'math_calculus.json' },
+    { file: './data/math_linear.json', label: 'math_linear.json' },
+    { file: './data/math_prob.json', label: 'math_prob.json' }
+  ];
+
+  const SUBJECT_ORDER = [
+    '全部',
+    '数据结构',
+    '操作系统',
+    '计组',
+    '计网',
+    '高数',
+    '线代',
+    '概率论'
+  ];
+
+  const STORAGE_KEYS = {
+    progress: 'kaoyan2027_progress_v1',
+    theme: 'kaoyan2027_theme_v1',
+    prefs: 'kaoyan2027_prefs_v1'
+  };
+
+  const STATUS_LABELS = {
+    unmastered: '未掌握',
+    stuck: '易卡壳',
+    mastered: '已斩杀'
+  };
+
+  const state = {
+    allCards: [],
+    filteredCards: [],
+    sourceStats: [],
+    progress: {}, // { [cardId]: 'unmastered' | 'stuck' | 'mastered' }
+    subjectFilter: '全部',
+    statusFilter: 'all',
+    searchQuery: '',
+    isShuffled: false,
+    currentIndex: 0,
+    currentMode: 'scaffold', // 'scaffold' | 'trap'
+    scaffoldStep: 0, // 0..3
+    trapFlipped: false,
+    touchStartX: 0,
+    touchStartY: 0,
+    touchIgnore: false
+  };
+
+  const dom = {};
+
+  function cacheDom() {
+    const ids = [
+      'meta-theme-color',
+      'progress-text',
+      'mini-progress-fill',
+      'btn-drawer',
+      'btn-theme',
+      'subject-filters',
+      'status-filters',
+      'btn-shuffle',
+      'card-stage',
+      'empty-state',
+      'empty-title',
+      'empty-desc',
+      'btn-reset-filters',
+      'study-card',
+      'card-subject',
+      'card-freq',
+      'card-counter',
+      'card-topic',
+      'card-title',
+      'mode-switch',
+      'mode-tab-scaffold',
+      'mode-tab-trap',
+      'scaffold-panel',
+      'step-track',
+      'scaffold-blocks',
+      'scaffold-step-0',
+      'scaffold-step-1',
+      'scaffold-step-2',
+      'scaffold-step-3',
+      'content-step-0',
+      'content-step-1',
+      'content-step-2',
+      'content-step-3',
+      'scaffold-tap-hint',
+      'trap-panel',
+      'flip-stage',
+      'trap-front',
+      'trap-back',
+      'content-trap-front',
+      'content-trap-back',
+      'content-trap-mnemonic',
+      'card-tags',
+      'thumb-dock',
+      'btn-mark-unmastered',
+      'btn-mark-stuck',
+      'btn-mark-mastered',
+      'btn-prev',
+      'btn-primary-action',
+      'btn-next',
+      'drawer-backdrop',
+      'drawer',
+      'btn-close-drawer',
+      'stat-total',
+      'stat-unmastered',
+      'stat-stuck',
+      'stat-mastered',
+      'drawer-search',
+      'drawer-list',
+      'source-status',
+      'btn-reset-progress',
+      'toast'
+    ];
+    ids.forEach((id) => {
+      dom[id] = document.getElementById(id);
+    });
+  }
+
+  /* ========================================================================
+     Storage & Theme
+     ======================================================================== */
+  function loadLocalState() {
+    try {
+      const savedProgress = localStorage.getItem(STORAGE_KEYS.progress);
+      if (savedProgress) {
+        const parsed = JSON.parse(savedProgress);
+        if (parsed && typeof parsed === 'object') state.progress = parsed;
+      }
+    } catch (_) {
+      state.progress = {};
+    }
+
+    try {
+      const savedPrefs = localStorage.getItem(STORAGE_KEYS.prefs);
+      if (savedPrefs) {
+        const prefs = JSON.parse(savedPrefs);
+        if (prefs.subjectFilter) state.subjectFilter = prefs.subjectFilter;
+        if (prefs.statusFilter) state.statusFilter = prefs.statusFilter;
+        if (prefs.currentMode === 'scaffold' || prefs.currentMode === 'trap') {
+          state.currentMode = prefs.currentMode;
+        }
+      }
+    } catch (_) {
+      // ignore corrupted prefs
+    }
+  }
+
+  function saveProgress() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(state.progress));
+    } catch (_) {
+      // ignore storage quota errors
+    }
+  }
+
+  function savePrefs() {
+    try {
+      localStorage.setItem(
+        STORAGE_KEYS.prefs,
+        JSON.stringify({
+          subjectFilter: state.subjectFilter,
+          statusFilter: state.statusFilter,
+          currentMode: state.currentMode
+        })
+      );
+    } catch (_) {
+      // ignore
+    }
+  }
+
+  function initTheme() {
+    let theme = null;
+    try {
+      theme = localStorage.getItem(STORAGE_KEYS.theme);
+    } catch (_) {
+      theme = null;
+    }
+    if (!theme) {
+      theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+    }
+    applyTheme(theme, false);
+  }
+
+  function applyTheme(theme, persist = true) {
+    const resolved = theme === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', resolved);
+    if (dom['meta-theme-color']) {
+      dom['meta-theme-color'].setAttribute(
+        'content',
+        resolved === 'dark' ? '#121619' : '#F5F2EB'
+      );
+    }
+    if (persist) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.theme, resolved);
+      } catch (_) {
+        // ignore
+      }
+    }
+  }
+
+  function toggleTheme() {
+    const current = document.documentElement.getAttribute('data-theme');
+    const next = current === 'dark' ? 'light' : 'dark';
+    applyTheme(next, true);
+    showToast(next === 'dark' ? '已切换至护眼深色模式' : '已切换至暖纸浅色模式');
+  }
+
+  /* ========================================================================
+     Data Loading & Normalization
+     ======================================================================== */
+  async function loadAllDecks() {
+    const results = await Promise.allSettled(
+      DATA_SOURCES.map(async (src) => {
+        const res = await fetch(src.file, { cache: 'no-cache' });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error('JSON root is not an array');
+        return { source: src.label, cards: data };
+      })
+    );
+
+    const merged = [];
+    const stats = [];
+
+    results.forEach((result, idx) => {
+      const label = DATA_SOURCES[idx].label;
+      if (result.status === 'fulfilled') {
+        const validCards = result.value.cards
+          .filter((item) => item && typeof item === 'object')
+          .map((item, cardIdx) => normalizeCard(item, label, cardIdx));
+        merged.push(...validCards);
+        stats.push({ label, count: validCards.length, ok: true });
+      } else {
+        stats.push({ label, count: 0, ok: false });
+      }
+    });
+
+    state.allCards = merged;
+    state.sourceStats = stats;
+
+    // Validate stored subjectFilter still makes sense
+    const knownSubjects = new Set(SUBJECT_ORDER);
+    merged.forEach((c) => knownSubjects.add(c.subject));
+    if (!knownSubjects.has(state.subjectFilter)) {
+      state.subjectFilter = '全部';
+    }
+
+    renderSourceStatus();
+    applyFilters(true);
+  }
+
+  function normalizeCard(raw, sourceLabel, idx) {
+    const id = String(raw.id || `${sourceLabel}-${idx + 1}`);
+    const hasScaffold = Boolean(
+      raw.scaffold &&
+      (raw.scaffold.trigger_features ||
+        raw.scaffold.direction_and_fallback ||
+        raw.scaffold.first_line_and_bounds ||
+        raw.scaffold.stuck_steps_or_code)
+    );
+    const hasTrap = Boolean(
+      raw.trap &&
+      (raw.trap.wrong_intuition || raw.trap.accurate_conclusion || raw.trap.mnemonic)
+    );
+
+    return {
+      id,
+      subject: raw.subject || '未分类',
+      category: raw.category || '408',
+      topic: raw.topic || '核心专题',
+      title: raw.title || `卡片 ${id}`,
+      difficulty: Number(raw.difficulty) || 3,
+      frequency: raw.frequency || '高频考点',
+      tags: Array.isArray(raw.tags) ? raw.tags : [],
+      defaultMode: raw.default_mode === 'trap' ? 'trap' : 'scaffold',
+      scaffold: hasScaffold
+        ? {
+            trigger_features: raw.scaffold.trigger_features || '',
+            direction_and_fallback: raw.scaffold.direction_and_fallback || '',
+            first_line_and_bounds: raw.scaffold.first_line_and_bounds || '',
+            stuck_steps_or_code: raw.scaffold.stuck_steps_or_code || ''
+          }
+        : null,
+      trap: hasTrap
+        ? {
+            wrong_intuition: raw.trap.wrong_intuition || '',
+            accurate_conclusion: raw.trap.accurate_conclusion || '',
+            mnemonic: raw.trap.mnemonic || ''
+          }
+        : null
+    };
+  }
+
+  function getCardStatus(cardId) {
+    const st = state.progress[cardId];
+    return st === 'stuck' || st === 'mastered' ? st : 'unmastered';
+  }
+
+  /* ========================================================================
+     Rich Content Renderer (Code Highlight + KaTeX + Pitfall Marks + Markdown)
+     ======================================================================== */
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function highlightCodeFallback(code) {
+    const escaped = escapeHtml(code);
+    const tokenRegex =
+      /(\/\/[^\n]*|\/\*[\s\S]*?\*\/|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b(?:semaphore|void|int|char|bool|float|double|long|short|struct|typedef|const|static|return|while|for|if|else|switch|case|break|continue|true|false|NULL|nullptr|wait|signal)\b|\b(?:P|V)\b(?=\s*\()|\b\d+(?:\.\d+)?\b)/g;
+
+    return escaped.replace(tokenRegex, (match) => {
+      if (match.startsWith('//') || match.startsWith('/*')) {
+        return `<span class="hljs-comment">${match}</span>`;
+      }
+      if (match.startsWith('"') || match.startsWith("'")) {
+        return `<span class="hljs-string">${match}</span>`;
+      }
+      if (/^\d/.test(match)) {
+        return `<span class="hljs-number">${match}</span>`;
+      }
+      if (match === 'P' || match === 'V') {
+        return `<span class="hljs-title">${match}</span>`;
+      }
+      if (/^(semaphore|int|char|bool|float|double|long|short|void|struct|typedef|NULL|nullptr|true|false)$/.test(match)) {
+        return `<span class="hljs-type">${match}</span>`;
+      }
+      return `<span class="hljs-keyword">${match}</span>`;
+    });
+  }
+
+  function highlightCode(code, lang) {
+    const normalizedLang = (lang || 'c').toLowerCase().trim();
+    if (window.hljs) {
+      try {
+        if (normalizedLang && window.hljs.getLanguage(normalizedLang)) {
+          return window.hljs.highlight(code, { language: normalizedLang }).value;
+        }
+        return window.hljs.highlightAuto(code).value;
+      } catch (_) {
+        // fall through to built-in highlighter
+      }
+    }
+    return highlightCodeFallback(code);
+  }
+
+  function renderMathExpr(expr, displayMode) {
+    const trimmed = expr.trim();
+    if (window.katex && typeof window.katex.renderToString === 'function') {
+      try {
+        const rendered = window.katex.renderToString(trimmed, {
+          displayMode,
+          throwOnError: false,
+          strict: false
+        });
+        return displayMode ? `<div class="math-block">${rendered}</div>` : rendered;
+      } catch (_) {
+        // fallback below
+      }
+    }
+    const safe = escapeHtml(trimmed);
+    return displayMode
+      ? `<div class="math-block"><code>$$${safe}$$</code></div>`
+      : `<code class="inline-code">$${safe}$</code>`;
+  }
+
+  function formatInlineMarkdown(escapedText) {
+    const inlineCodeTokens = [];
+    const protectedText = escapedText.replace(/`([^`\n]+)`/g, (_, code) => {
+      const idx = inlineCodeTokens.length;
+      inlineCodeTokens.push(`<code class="inline-code">${code}</code>`);
+      return `@@ICODE_${idx}@@`;
+    });
+
+    const formatted = protectedText
+      .replace(/==([\s\S]+?)==/g, '<mark class="pitfall-mark">$1</mark>')
+      .replace(/\*\*([\s\S]+?)\*\*/g, '<strong>$1</strong>');
+
+    return formatted.replace(/@@ICODE_(\d+)@@/g, (_, i) => inlineCodeTokens[Number(i)] || '');
+  }
+
+  function renderRichContent(source) {
+    if (!source) return '';
+    let text = String(source).replace(/\r\n/g, '\n');
+
+    const codeTokens = [];
+    const mathTokens = [];
+
+    // 1. Extract fenced code blocks first so math/markdown never mutates code
+    text = text.replace(/```([a-zA-Z0-9_+-]*)\n([\s\S]*?)```/g, (_, lang, code) => {
+      const idx = codeTokens.length;
+      const cleanCode = code.replace(/\n$/, '');
+      const displayLang = (lang || 'C / 伪代码').toUpperCase();
+      const highlighted = highlightCode(cleanCode, lang || 'c');
+      const encodedRaw = encodeURIComponent(cleanCode);
+      codeTokens.push(
+        `<div class="code-wrap">` +
+          `<div class="code-header">` +
+            `<span class="code-lang">${escapeHtml(displayLang)}</span>` +
+            `<button type="button" class="copy-code-btn" data-copy-code="${encodedRaw}">复制</button>` +
+          `</div>` +
+          `<pre><code class="hljs">${highlighted}</code></pre>` +
+        `</div>`
+      );
+      return `\n\n@@CODE_TOKEN_${idx}@@\n\n`;
+    });
+
+    // 2. Extract display math $$...$$
+    text = text.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => {
+      const idx = mathTokens.length;
+      mathTokens.push(renderMathExpr(expr, true));
+      return `\n\n@@MATH_BLOCK_${idx}@@\n\n`;
+    });
+
+    // 3. Extract inline math $...$ (single line, non-empty, avoid \$)
+    text = text.replace(/(^|[^\\])\$(?!\s)((?:\\\$|[^$\n])+?)(?<!\s)\$/g, (_, prefix, expr) => {
+      const idx = mathTokens.length;
+      mathTokens.push(renderMathExpr(expr, false));
+      return `${prefix}@@MATH_INLINE_${idx}@@`;
+    });
+
+    // 4. Parse blocks (paragraphs, ul, ol, code/math blocks)
+    const lines = text.split('\n');
+    const htmlBlocks = [];
+    let listType = null;
+    let listItems = [];
+    let paraLines = [];
+
+    const flushPara = () => {
+      if (!paraLines.length) return;
+      const joined = paraLines.map((l) => formatInlineMarkdown(escapeHtml(l))).join('<br>');
+      htmlBlocks.push(`<p>${joined}</p>`);
+      paraLines = [];
+    };
+
+    const flushList = () => {
+      if (!listItems.length) return;
+      const tag = listType === 'ol' ? 'ol' : 'ul';
+      const inner = listItems
+        .map((item) => `<li>${formatInlineMarkdown(escapeHtml(item))}</li>`)
+        .join('');
+      htmlBlocks.push(`<${tag}>${inner}</${tag}>`);
+      listItems = [];
+      listType = null;
+    };
+
+    for (const rawLine of lines) {
+      const trimmed = rawLine.trim();
+      if (!trimmed) {
+        flushPara();
+        flushList();
+        continue;
+      }
+
+      if (/^@@(?:CODE_TOKEN|MATH_BLOCK)_\d+@@$/.test(trimmed)) {
+        flushPara();
+        flushList();
+        htmlBlocks.push(trimmed);
+        continue;
+      }
+
+      const ulMatch = trimmed.match(/^[-*]\s+(.+)$/);
+      if (ulMatch) {
+        flushPara();
+        if (listType && listType !== 'ul') flushList();
+        listType = 'ul';
+        listItems.push(ulMatch[1]);
+        continue;
+      }
+
+      const olMatch = trimmed.match(/^\d+\.\s+(.+)$/);
+      if (olMatch) {
+        flushPara();
+        if (listType && listType !== 'ol') flushList();
+        listType = 'ol';
+        listItems.push(olMatch[1]);
+        continue;
+      }
+
+      flushList();
+      paraLines.push(rawLine);
+    }
+    flushPara();
+    flushList();
+
+    // 5. Restore protected math and code tokens
+    let output = htmlBlocks.join('\n');
+    output = output.replace(/@@MATH_(?:BLOCK|INLINE)_(\d+)@@/g, (_, i) => mathTokens[Number(i)] || '');
+    output = output.replace(/@@CODE_TOKEN_(\d+)@@/g, (_, i) => codeTokens[Number(i)] || '');
+    return output;
+  }
+
+  /* ========================================================================
+     Filtering & Queue Management
+     ======================================================================== */
+  function shuffleArray(arr) {
+    const copy = arr.slice();
+    for (let i = copy.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function applyFilters(resetIndex = true) {
+    const query = state.searchQuery.trim().toLowerCase();
+
+    let list = state.allCards.filter((card) => {
+      if (state.subjectFilter !== '全部' && card.subject !== state.subjectFilter) {
+        return false;
+      }
+      if (state.statusFilter !== 'all' && getCardStatus(card.id) !== state.statusFilter) {
+        return false;
+      }
+      if (query) {
+        const hay = [
+          card.title,
+          card.topic,
+          card.subject,
+          card.tags.join(' '),
+          card.scaffold ? card.scaffold.trigger_features : '',
+          card.trap ? card.trap.wrong_intuition : ''
+        ]
+          .join(' ')
+          .toLowerCase();
+        if (!hay.includes(query)) return false;
+      }
+      return true;
+    });
+
+    if (state.isShuffled) {
+      list = shuffleArray(list);
+    }
+
+    state.filteredCards = list;
+
+    if (resetIndex) {
+      state.currentIndex = 0;
+    } else if (state.currentIndex >= list.length) {
+      state.currentIndex = Math.max(0, list.length - 1);
+    }
+
+    resetCardInteractionState();
+    renderSubjectFilters();
+    renderStatusFilters();
+    renderGlobalProgress();
+    renderCurrentCard();
+    renderDrawerList();
+    savePrefs();
+  }
+
+  function resetCardInteractionState() {
+    state.scaffoldStep = 0;
+    state.trapFlipped = false;
+  }
+
+  /* ========================================================================
+     Rendering UI
+     ======================================================================== */
+  function renderGlobalProgress() {
+    const total = state.allCards.length;
+    let mastered = 0;
+    let stuck = 0;
+    let unmastered = 0;
+
+    state.allCards.forEach((card) => {
+      const st = getCardStatus(card.id);
+      if (st === 'mastered') mastered += 1;
+      else if (st === 'stuck') stuck += 1;
+      else unmastered += 1;
+    });
+
+    const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+    dom['progress-text'].textContent = `已斩杀 ${mastered}/${total} · 易卡壳 ${stuck}`;
+    dom['mini-progress-fill'].style.width = `${pct}%`;
+
+    dom['stat-total'].textContent = String(total);
+    dom['stat-unmastered'].textContent = String(unmastered);
+    dom['stat-stuck'].textContent = String(stuck);
+    dom['stat-mastered'].textContent = String(mastered);
+  }
+
+  function renderSubjectFilters() {
+    const counts = {};
+    state.allCards.forEach((card) => {
+      counts[card.subject] = (counts[card.subject] || 0) + 1;
+    });
+
+    const subjects = [...SUBJECT_ORDER];
+    Object.keys(counts).forEach((s) => {
+      if (!subjects.includes(s)) subjects.push(s);
+    });
+
+    dom['subject-filters'].innerHTML = subjects
+      .map((subj) => {
+        const count = subj === '全部' ? state.allCards.length : counts[subj] || 0;
+        const active = state.subjectFilter === subj ? 'is-active' : '';
+        const empty = count === 0 && subj !== '全部' ? 'is-empty' : '';
+        return (
+          `<button type="button" class="subject-chip ${active} ${empty}" data-subject="${escapeHtml(subj)}" role="tab" aria-selected="${state.subjectFilter === subj}">` +
+            `<span>${escapeHtml(subj)}</span>` +
+            `<span class="chip-count">${count}</span>` +
+          `</button>`
+        );
+      })
+      .join('');
+  }
+
+  function renderStatusFilters() {
+    const btns = dom['status-filters'].querySelectorAll('.status-chip');
+    btns.forEach((btn) => {
+      const active = btn.dataset.status === state.statusFilter;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
+    dom['btn-shuffle'].classList.toggle('is-active', state.isShuffled);
+  }
+
+  function renderSourceStatus() {
+    dom['source-status'].innerHTML = state.sourceStats
+      .map((s) => `<span class="source-pill">${escapeHtml(s.label)}: ${s.count}</span>`)
+      .join('');
+  }
+
+  function renderCurrentCard() {
+    const list = state.filteredCards;
+
+    if (!list.length) {
+      dom['study-card'].hidden = true;
+      dom['empty-state'].hidden = false;
+
+      if (state.allCards.length === 0) {
+        dom['empty-title'].textContent = '题库数据为空或加载失败';
+        dom['empty-desc'].textContent = '请检查 data/ 目录下的 JSON 文件是否已就绪。';
+      } else {
+        dom['empty-title'].textContent = `“${state.subjectFilter}”下暂无符合条件的卡片`;
+        dom['empty-desc'].textContent =
+          state.statusFilter === 'all'
+            ? '该科目将在后续定时任务中持续扩充，可先切换其他科目或点击下方查看全部卡片。'
+            : `当前状态下无匹配题目，可切换掌握状态筛选或重置筛选条件。`;
+      }
+
+      updateBottomDock(null);
+      return;
+    }
+
+    dom['empty-state'].hidden = true;
+    dom['study-card'].hidden = false;
+
+    const card = list[state.currentIndex];
+    // Ensure mode is supported by current card
+    if (state.currentMode === 'scaffold' && !card.scaffold && card.trap) {
+      state.currentMode = 'trap';
+    } else if (state.currentMode === 'trap' && !card.trap && card.scaffold) {
+      state.currentMode = 'scaffold';
+    }
+
+    dom['card-subject'].textContent = `${card.category} · ${card.subject}`;
+    dom['card-freq'].textContent = card.frequency;
+    dom['card-counter'].textContent = `${state.currentIndex + 1} / ${list.length}`;
+    dom['card-topic'].textContent = card.topic;
+    dom['card-title'].textContent = card.title;
+
+    // Mode tabs
+    dom['mode-tab-scaffold'].disabled = !card.scaffold;
+    dom['mode-tab-trap'].disabled = !card.trap;
+    dom['mode-tab-scaffold'].classList.toggle('is-active', state.currentMode === 'scaffold');
+    dom['mode-tab-trap'].classList.toggle('is-active', state.currentMode === 'trap');
+    dom['mode-tab-scaffold'].setAttribute('aria-selected', String(state.currentMode === 'scaffold'));
+    dom['mode-tab-trap'].setAttribute('aria-selected', String(state.currentMode === 'trap'));
+
+    // Render tags
+    dom['card-tags'].innerHTML = card.tags
+      .map((t) => `<span class="tag-pill">#${escapeHtml(t)}</span>`)
+      .join('');
+
+    if (state.currentMode === 'scaffold' && card.scaffold) {
+      dom['scaffold-panel'].hidden = false;
+      dom['trap-panel'].hidden = true;
+      dom['content-step-0'].innerHTML = renderRichContent(card.scaffold.trigger_features);
+      dom['content-step-1'].innerHTML = renderRichContent(card.scaffold.direction_and_fallback);
+      dom['content-step-2'].innerHTML = renderRichContent(card.scaffold.first_line_and_bounds);
+      dom['content-step-3'].innerHTML = renderRichContent(card.scaffold.stuck_steps_or_code);
+      updateScaffoldVisibility(false);
+    } else if (card.trap) {
+      dom['scaffold-panel'].hidden = true;
+      dom['trap-panel'].hidden = false;
+      dom['content-trap-front'].innerHTML = renderRichContent(card.trap.wrong_intuition);
+      dom['content-trap-back'].innerHTML = renderRichContent(card.trap.accurate_conclusion);
+      dom['content-trap-mnemonic'].innerHTML = renderRichContent(card.trap.mnemonic);
+      updateTrapFlipUI();
+    }
+
+    updateBottomDock(card);
+    dom['card-stage'].scrollTop = 0;
+  }
+
+  function updateScaffoldVisibility(scrollToLatest) {
+    const step = state.scaffoldStep;
+    for (let i = 0; i <= 3; i += 1) {
+      const el = dom[`scaffold-step-${i}`];
+      const shouldShow = i <= step;
+      el.hidden = !shouldShow;
+    }
+
+    const nodes = dom['step-track'].querySelectorAll('.step-node');
+    const lines = dom['step-track'].querySelectorAll('.step-line');
+    nodes.forEach((node) => {
+      const idx = Number(node.dataset.step);
+      node.classList.toggle('is-done', idx <= step);
+    });
+    lines.forEach((line, i) => {
+      line.classList.toggle('is-done', i < step);
+    });
+
+    if (step < 3) {
+      dom['scaffold-tap-hint'].hidden = false;
+      const nextNames = ['', '破题方向与暴力保底', '规范起手第一行与边界', '卡壳变形步骤 / 核心代码'];
+      dom['scaffold-tap-hint'].textContent = `轻点卡片或底部按钮展开第 ${step + 1} 步：${nextNames[step + 1]}`;
+    } else {
+      dom['scaffold-tap-hint'].hidden = false;
+      dom['scaffold-tap-hint'].textContent = '已全部展开 · 轻点底部按钮收起重新自测，或右滑切下一题';
+    }
+
+    if (scrollToLatest && step > 0) {
+      const target = dom[`scaffold-step-${step}`];
+      if (target) {
+        requestAnimationFrame(() => {
+          target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    }
+
+    const card = state.filteredCards[state.currentIndex] || null;
+    updateBottomDock(card);
+  }
+
+  function updateTrapFlipUI() {
+    dom['trap-front'].hidden = state.trapFlipped;
+    dom['trap-back'].hidden = !state.trapFlipped;
+    const card = state.filteredCards[state.currentIndex] || null;
+    updateBottomDock(card);
+  }
+
+  function updateBottomDock(card) {
+    const hasCard = Boolean(card);
+    const total = state.filteredCards.length;
+
+    dom['btn-prev'].disabled = !hasCard || total <= 1;
+    dom['btn-next'].disabled = !hasCard || total <= 1;
+    dom['btn-primary-action'].disabled = !hasCard;
+
+    const currentStatus = hasCard ? getCardStatus(card.id) : null;
+    ['unmastered', 'stuck', 'mastered'].forEach((mark) => {
+      const btn = dom[`btn-mark-${mark}`];
+      btn.disabled = !hasCard;
+      btn.classList.toggle('is-selected', hasCard && currentStatus === mark);
+    });
+
+    const cta = dom['btn-primary-action'];
+    cta.classList.remove('is-secondary');
+
+    if (!hasCard) {
+      cta.textContent = '暂无卡片';
+      return;
+    }
+
+    if (state.currentMode === 'scaffold') {
+      const labels = [
+        '展开第 1 步：破题与保底',
+        '展开第 2 步：起手与边界',
+        '展开第 3 步：卡壳 / 代码',
+        '收起脚手架 · 重新自测'
+      ];
+      cta.textContent = labels[state.scaffoldStep] || labels[0];
+      if (state.scaffoldStep === 3) {
+        cta.classList.add('is-secondary');
+      }
+    } else {
+      if (state.trapFlipped) {
+        cta.textContent = '翻回正面陷阱题干';
+        cta.classList.add('is-secondary');
+      } else {
+        cta.textContent = '翻转看准确结论与口诀';
+      }
+    }
+  }
+
+  function renderDrawerList() {
+    const list = state.filteredCards;
+    if (!list.length) {
+      dom['drawer-list'].innerHTML =
+        '<div style="padding:20px;text-align:center;color:var(--text-muted);font-size:13px;">当前筛选条件下无匹配卡片</div>';
+      return;
+    }
+
+    dom['drawer-list'].innerHTML = list
+      .map((card, idx) => {
+        const st = getCardStatus(card.id);
+        const currentClass = idx === state.currentIndex ? 'is-current' : '';
+        return (
+          `<button type="button" class="drawer-item ${currentClass}" data-jump-index="${idx}">` +
+            `<span class="status-dot dot-${st} drawer-item-dot"></span>` +
+            `<span class="drawer-item-body">` +
+              `<div class="drawer-item-title">${idx + 1}. ${escapeHtml(card.title)}</div>` +
+              `<div class="drawer-item-meta">${escapeHtml(card.subject)} · ${escapeHtml(STATUS_LABELS[st])} · ${escapeHtml(card.frequency)}</div>` +
+            `</span>` +
+          `</button>`
+        );
+      })
+      .join('');
+  }
+
+  /* ========================================================================
+     User Actions
+     ======================================================================== */
+  function handlePrimaryAction() {
+    const card = state.filteredCards[state.currentIndex];
+    if (!card) return;
+
+    if (state.currentMode === 'scaffold') {
+      if (state.scaffoldStep < 3) {
+        state.scaffoldStep += 1;
+        updateScaffoldVisibility(true);
+      } else {
+        state.scaffoldStep = 0;
+        updateScaffoldVisibility(false);
+        dom['card-stage'].scrollTop = 0;
+      }
+    } else {
+      state.trapFlipped = !state.trapFlipped;
+      updateTrapFlipUI();
+    }
+  }
+
+  function stepNavigate(delta) {
+    const total = state.filteredCards.length;
+    if (total <= 1) return;
+    state.currentIndex = (state.currentIndex + delta + total) % total;
+    resetCardInteractionState();
+    renderCurrentCard();
+    renderDrawerList();
+  }
+
+  function switchMode(mode) {
+    const card = state.filteredCards[state.currentIndex];
+    if (!card) return;
+    if (mode === 'scaffold' && !card.scaffold) return;
+    if (mode === 'trap' && !card.trap) return;
+    if (state.currentMode === mode) return;
+
+    state.currentMode = mode;
+    resetCardInteractionState();
+    savePrefs();
+    renderCurrentCard();
+  }
+
+  function markMastery(status) {
+    const card = state.filteredCards[state.currentIndex];
+    if (!card) return;
+
+    if (status === 'unmastered') {
+      delete state.progress[card.id];
+    } else {
+      state.progress[card.id] = status;
+    }
+
+    saveProgress();
+    renderGlobalProgress();
+    updateBottomDock(card);
+    renderDrawerList();
+    showToast(`已标记为「${STATUS_LABELS[status]}」`);
+  }
+
+  function openDrawer() {
+    dom['drawer-backdrop'].hidden = false;
+    dom['drawer'].classList.add('is-open');
+    dom['drawer'].setAttribute('aria-hidden', 'false');
+    renderDrawerList();
+  }
+
+  function closeDrawer() {
+    dom['drawer-backdrop'].hidden = true;
+    dom['drawer'].classList.remove('is-open');
+    dom['drawer'].setAttribute('aria-hidden', 'true');
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    dom['toast'].textContent = msg;
+    dom['toast'].classList.add('is-visible');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      dom['toast'].classList.remove('is-visible');
+    }, 1800);
+  }
+
+  /* ========================================================================
+     Events & Gestures
+     ======================================================================== */
+  function bindEvents() {
+    dom['btn-theme'].addEventListener('click', toggleTheme);
+    dom['btn-drawer'].addEventListener('click', openDrawer);
+    dom['btn-close-drawer'].addEventListener('click', closeDrawer);
+    dom['drawer-backdrop'].addEventListener('click', closeDrawer);
+
+    dom['subject-filters'].addEventListener('click', (e) => {
+      const btn = e.target.closest('.subject-chip');
+      if (!btn) return;
+      state.subjectFilter = btn.dataset.subject;
+      applyFilters(true);
+    });
+
+    dom['status-filters'].addEventListener('click', (e) => {
+      const btn = e.target.closest('.status-chip');
+      if (!btn) return;
+      state.statusFilter = btn.dataset.status;
+      applyFilters(true);
+    });
+
+    dom['btn-shuffle'].addEventListener('click', () => {
+      state.isShuffled = !state.isShuffled;
+      applyFilters(true);
+      showToast(state.isShuffled ? '已开启乱序抽背' : '已恢复专题顺序');
+    });
+
+    dom['btn-reset-filters'].addEventListener('click', () => {
+      state.subjectFilter = '全部';
+      state.statusFilter = 'all';
+      state.searchQuery = '';
+      dom['drawer-search'].value = '';
+      applyFilters(true);
+    });
+
+    dom['mode-tab-scaffold'].addEventListener('click', () => switchMode('scaffold'));
+    dom['mode-tab-trap'].addEventListener('click', () => switchMode('trap'));
+
+    dom['step-track'].addEventListener('click', (e) => {
+      const node = e.target.closest('.step-node');
+      if (!node) return;
+      const targetStep = Number(node.dataset.step);
+      state.scaffoldStep = targetStep;
+      updateScaffoldVisibility(targetStep > 0);
+    });
+
+    // Tap inside scaffold area or tap hint to reveal next step
+    dom['scaffold-blocks'].addEventListener('click', (e) => {
+      if (e.target.closest('button, pre, code, a')) return;
+      if (window.getSelection && window.getSelection().toString().length > 0) return;
+      if (state.scaffoldStep < 3) {
+        state.scaffoldStep += 1;
+        updateScaffoldVisibility(true);
+      }
+    });
+
+    dom['scaffold-tap-hint'].addEventListener('click', handlePrimaryAction);
+
+    // Tap flip card
+    dom['flip-stage'].addEventListener('click', (e) => {
+      if (e.target.closest('button, pre, a')) return;
+      if (window.getSelection && window.getSelection().toString().length > 0) return;
+      state.trapFlipped = !state.trapFlipped;
+      updateTrapFlipUI();
+    });
+
+    // Copy code button delegation
+    dom['card-stage'].addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('.copy-code-btn');
+      if (!copyBtn) return;
+      e.stopPropagation();
+      const raw = decodeURIComponent(copyBtn.dataset.copyCode || '');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(raw).then(
+          () => showToast('核心代码已复制'),
+          () => showToast('复制失败，请长按选择')
+        );
+      } else {
+        showToast('当前环境不支持一键复制');
+      }
+    });
+
+    // Bottom Dock controls
+    dom['btn-primary-action'].addEventListener('click', handlePrimaryAction);
+    dom['btn-prev'].addEventListener('click', () => stepNavigate(-1));
+    dom['btn-next'].addEventListener('click', () => stepNavigate(1));
+
+    ['unmastered', 'stuck', 'mastered'].forEach((mark) => {
+      dom[`btn-mark-${mark}`].addEventListener('click', () => markMastery(mark));
+    });
+
+    // Drawer search & jump
+    dom['drawer-search'].addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      applyFilters(true);
+    });
+
+    dom['drawer-list'].addEventListener('click', (e) => {
+      const item = e.target.closest('.drawer-item');
+      if (!item) return;
+      const idx = Number(item.dataset.jumpIndex);
+      if (!Number.isNaN(idx) && idx >= 0 && idx < state.filteredCards.length) {
+        state.currentIndex = idx;
+        resetCardInteractionState();
+        renderCurrentCard();
+        renderDrawerList();
+        closeDrawer();
+      }
+    });
+
+    dom['btn-reset-progress'].addEventListener('click', () => {
+      if (!window.confirm('确认清空全部本地掌握状态记录吗？')) return;
+      state.progress = {};
+      saveProgress();
+      applyFilters(false);
+      showToast('已清空本地学习进度');
+    });
+
+    // Horizontal Swipe Gestures for One-Hand Navigation
+    dom['card-stage'].addEventListener(
+      'touchstart',
+      (e) => {
+        if (e.touches.length !== 1) return;
+        const t = e.touches[0];
+        state.touchStartX = t.clientX;
+        state.touchStartY = t.clientY;
+        state.touchIgnore = Boolean(e.target.closest('pre, .math-block, .code-wrap'));
+      },
+      { passive: true }
+    );
+
+    dom['card-stage'].addEventListener(
+      'touchend',
+      (e) => {
+        if (state.touchIgnore || !e.changedTouches.length) return;
+        const t = e.changedTouches[0];
+        const dx = t.clientX - state.touchStartX;
+        const dy = t.clientY - state.touchStartY;
+        if (Math.abs(dx) > 64 && Math.abs(dx) > Math.abs(dy) * 1.45) {
+          if (dx < 0) stepNavigate(1);
+          else stepNavigate(-1);
+        }
+      },
+      { passive: true }
+    );
+
+    // Keyboard shortcuts (Desktop convenience)
+    document.addEventListener('keydown', (e) => {
+      if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
+      if (dom['drawer'].classList.contains('is-open')) {
+        if (e.key === 'Escape') closeDrawer();
+        return;
+      }
+      if (e.key === ' ' || e.key === 'Enter') {
+        e.preventDefault();
+        handlePrimaryAction();
+      } else if (e.key === 'ArrowRight') {
+        stepNavigate(1);
+      } else if (e.key === 'ArrowLeft') {
+        stepNavigate(-1);
+      } else if (e.key === '1') {
+        markMastery('unmastered');
+      } else if (e.key === '2') {
+        markMastery('stuck');
+      } else if (e.key === '3') {
+        markMastery('mastered');
+      } else if (e.key === 'm' || e.key === 'M') {
+        switchMode(state.currentMode === 'scaffold' ? 'trap' : 'scaffold');
+      }
+    });
+
+    // Re-render once deferred CDN scripts (KaTeX / Highlight.js) finish loading
+    window.addEventListener('load', () => {
+      if (state.filteredCards.length) {
+        renderCurrentCard();
+      }
+    });
+  }
+
+  function registerServiceWorker() {
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {
+          // ignore SW registration failure in restricted environments
+        });
+      });
+    }
+  }
+
+  function init() {
+    cacheDom();
+    initTheme();
+    loadLocalState();
+    bindEvents();
+    registerServiceWorker();
+    loadAllDecks();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0F766E"/>
+  <g fill="#F7F5F0">
+    <text x="256" y="230" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-weight="800" font-size="116" letter-spacing="-3">408</text>
+    <rect x="150" y="262" width="212" height="7" rx="3.5" fill="#5EEAD4"/>
+    <text x="256" y="352" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Noto Sans SC', sans-serif" font-weight="700" font-size="74" fill="#CCFBF1">数一急救</text>
+  </g>
+</svg>

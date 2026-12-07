@@ -1,0 +1,332 @@
+[
+  {
+    "id": "os-pv-01",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "生产者-消费者模型与 P/V 次序死锁铁律",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": ["PV操作", "同步互斥", "临界区", "408真题母题"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现“共享缓冲区容量为 $N$”、“A 类进程不断放入产品、B 类进程不断取出消费”或“流水线相邻两工序经由有界缓冲衔接”，且对缓冲区读写须互斥。",
+      "direction_and_fallback": "核心建模：**一互斥 + 两同步**。\n- 互斥信号量 `mutex = 1` 保护缓冲区操作；\n- 同步信号量 `empty = N` 表示空槽数，`full = 0` 表示已有产品数。\n- **暴力保底思路**：不确定读写能否部分并行时，先用全局 `mutex = 1` 罩住所有缓冲区访问语句，死守“**先 P 同步资源，后 P 互斥锁**”，稳拿大题 80% 以上采分点。",
+      "first_line_and_bounds": "规范起手第一行必须**集中声明信号量、初值与物理含义**：\n```c\nsemaphore mutex = 1;  // 互斥访问共享缓冲区\nsemaphore empty = N;  // 空缓冲区数量，初值为 N\nsemaphore full  = 0;  // 满缓冲区数量，初值为 0\n```\n**边界条件核对**：\n1. 若 $N = 1$ 且仅单一生产者与单一消费者，`empty=1, full=0` 已天然保证互斥，`mutex` 可省略；但存在多生产者或多消费者时**仍必须保留 `mutex`**。\n2. `produce()` 与 `consume()` 放在临界区外，避免锁粒度过大扣并发度分。",
+      "stuck_steps_or_code": "最易卡壳与丢分点：==P(mutex) 绝不能写在 P(empty) 或 P(full) 之前，否则缓冲区满/空时必死锁！==\n```c\nvoid Producer() {\n  while (1) {\n    produce_item();   // 临界区外生产\n    P(empty);         // 1. 先申请空槽资源\n    P(mutex);         // 2. 再申请互斥锁\n    put_item();\n    V(mutex);         // 3. 先释放互斥锁缩小临界区\n    V(full);          // 4. 通知消费者产品+1\n  }\n}\n\nvoid Consumer() {\n  while (1) {\n    P(full);          // 1. 先申请产品资源\n    P(mutex);         // 2. 再申请互斥锁\n    get_item();\n    V(mutex);         // 3. 释放互斥锁\n    V(empty);         // 4. 归还空槽\n    consume_item();   // 临界区外消费\n  }\n}\n```\n易错提醒：==两个 V 操作颠倒不会导致死锁，但先 V(mutex) 可尽早唤醒等待锁的进程。=="
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：既然都是要操作共享缓冲区，我先 `P(mutex)` 把门锁上，再 `P(empty)` 看看有没有空位，所有进程都按先锁门再看资源的顺序写，不会死锁吧？",
+      "accurate_conclusion": "必死锁！当缓冲区满（`empty = 0`）时，生产者先 `P(mutex)` 拿到锁，再执行 `P(empty)` 阻塞且**不释放 `mutex`**；此时消费者想取走产品执行 `V(empty)`，却在 `P(mutex)` 处永久阻塞，形成典型的“请求并保持 + 循环等待”死锁。",
+      "mnemonic": "先P资源后P锁，颠倒立刻抱团死；V操作顺序不死锁，先V互斥缩临界。"
+    }
+  },
+  {
+    "id": "os-pv-02",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "多类物品水果盘模型（容量=1 vs 容量=N 边界）",
+    "difficulty": 3,
+    "frequency": "高频大题",
+    "tags": ["多生产者多消费者", "水果盘", "互斥省略边界"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现“共享盘子容量为 $N$（或 1），父亲只放苹果、母亲只放橘子，儿子只吃橘子、女儿只吃苹果”等多类资源共用同一容量上限的场景。",
+      "direction_and_fallback": "核心建模：**总空位共享 + 分类满位独立**。\n- 设总空槽 `plate = N`（所有放水果进程共享竞争）；\n- 分别设 `apple = 0`、`orange = 0`（精确唤醒对应消费者，切忌合并成一个 `full` 否则会错拿水果！）。\n- **暴力保底思路**：无论盘子容量 $N=1$ 还是 $N>1$，一律加上 `mutex = 1` 保护放/取盘子动作，408 阅卷中多加合理的 `mutex` 不扣分，但 $N>1$ 时漏加必扣分！",
+      "first_line_and_bounds": "规范起手第一行：\n```c\nsemaphore plate  = N;  // 盘中剩余空位数\nsemaphore apple  = 0;  // 盘中苹果数\nsemaphore orange = 0;  // 盘中橘子数\nsemaphore mutex  = 1;  // 互斥访问盘子（N=1时可省，N>1时必写）\n```\n**边界条件**：\n- 当 $N = 1$ 时，`plate = 1, apple = 0, orange = 0` 满足任意时刻三者之和 $\\le 1$，同一时刻最多只有一个进程能通过 `P` 操作访问盘子，因此此时**可省去 `mutex`**；\n- 当 $N \\ge 2$ 时，可能同时有父亲放苹果、儿子取橘子并发修改盘子数据结构，**必须保留 `mutex`**。",
+      "stuck_steps_or_code": "易卡壳点：==不能让父亲/母亲直接 P(mutex) 再 P(plate)，且不能把 apple/orange 合并成一个 full 信号量！==\n```c\nvoid Father() {\n  while (1) {\n    prepare_apple();\n    P(plate);       // 先申请总空位\n    P(mutex);       // N>1时必须加互斥锁\n    put_apple();\n    V(mutex);\n    V(apple);       // 精准唤醒女儿\n  }\n}\n\nvoid Daughter() {\n  while (1) {\n    P(apple);       // 只等苹果\n    P(mutex);\n    get_apple();\n    V(mutex);\n    V(plate);       // 归还总空位给爸/妈\n    eat_apple();\n  }\n}\n```\n母亲与儿子同理，将 `apple` 替换为 `orange`。==注意：V(plate) 归还的是共享空位，不是归还给父亲个人。=="
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：盘子容量 $N = 1$ 时，有爸爸、妈妈、儿子、女儿四个进程并发，进程数大于 2，所以不加 `mutex` 一定会发生互斥冲突！",
+      "accurate_conclusion": "错！能否省略 `mutex` 不看进程总数，而看**同一时刻能进入访问区的最大进程数**。当 $N=1$ 时，初值 `plate=1, apple=0, orange=0`，三者之和恒为 1（不变量）：盘空时只有爸或妈之一通过 `P(plate)`，此时 `apple=orange=0` 儿女必阻塞；放完后 `plate=0` 且仅 `apple` 或 `orange` 之一为 1，故同一时刻至多 1 个进程访问盘子，天然互斥。但一旦 $N \\ge 2$ 就必须加 `mutex`。",
+      "mnemonic": "总空位共用、分类满位分设；容量为一天然斥，容量超一必加锁。"
+    }
+  },
+  {
+    "id": "os-pv-03",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "读者-写者问题：读者优先 vs 读写公平（防写者饥饿）",
+    "difficulty": 4,
+    "frequency": "必考母题",
+    "tags": ["读者写者", "写者饥饿", "计数信号量模板"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现“允许多个 A 类进程同时读/同时过桥，但 B 类进程必须独占，A 与 B 互斥”，且追问“如何防止 B 类进程饥饿（读写公平）”。",
+      "direction_and_fallback": "核心建模：**计数器 `count` + 计数器保护锁 `rmutex` + 共享资源锁 `rw` + 公平排队锁 `w`**。\n- 第一个读者替后续所有读者抢 `rw` 锁，最后一个读者替大家放 `rw` 锁；\n- **暴力保底思路**：记牢“**首读抢锁、末读放锁，改 count 必加 rmutex**”；若题目要求“写优先”或“公平防饥饿”，只需在读者抢锁入口和写者全程外层再套一把排队锁 `w = 1`。",
+      "first_line_and_bounds": "规范起手第一行（读写公平标准版，408 最稳写法）：\n```c\nint count = 0;          // 当前正在读的读者数量\nsemaphore rmutex = 1;   // 互斥修改 count 变量\nsemaphore rw     = 1;   // 读者群与写者互斥访问文件\nsemaphore w      = 1;   // 排队队列锁，防止写者饥饿\n```\n**边界条件**：\n- 若不加 `w`，只要读者源源不断到来，`count` 始终 $>0$，写者会永久饥饿；\n- 加上 `w` 后，一旦写者到达并执行 `P(w)`，后续新读者会被挡在 `P(w)` 外，等待当前在读读者全部退出释放 `rw` 后写者即可执行。",
+      "stuck_steps_or_code": "最易卡壳点：==读者中 V(w) 必须放在读操作之前（判断完 count++ 后立刻释放），绝不能包住整个 reading()，否则退化成读者之间也互斥！==\n```c\nvoid Reader() {\n  while (1) {\n    P(w);               // 排队：若前面有写者在等，新读者在此阻塞\n    P(rmutex);          // 互斥更新 count\n    if (count == 0)\n      P(rw);            // 第一个读者拦住写者\n    count++;\n    V(rmutex);\n    V(w);               // ==关键！立刻释放排队锁，允许后续读者并发进入==\n\n    reading();          // 多读者可并行读\n\n    P(rmutex);\n    count--;\n    if (count == 0)\n      V(rw);            // 最后一个读者释放文件锁\n    V(rmutex);\n  }\n}\n\nvoid Writer() {\n  while (1) {\n    P(w);               // 占住排队入口，阻断新读者插队\n    P(rw);              // 等待已有读者全部离开\n    writing();\n    V(rw);\n    V(w);\n  }\n}\n```\n易错核对：==写者中 P(w) 必须在 P(rw) 之前；读者判断 `count == 0` 必须放在 `P(rmutex)` 内部，防止两个读者同时误判自己是第一个读者。=="
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：为了实现读写公平，我给读者和写者都加上 `P(w)`，并且为了对称，读者也像写者一样把 `V(w)` 写在 `reading()` 之后再释放。",
+      "accurate_conclusion": "大错特错！如果读者把 `V(w)` 放在 `reading()` 之后，那么第一个读者正在读时一直占着 `w = 0`，第二个读者在入口 `P(w)` 就被卡死，彻底破坏了“允许多个读者同时读”的基本要求，并发度直接退化为 1！",
+      "mnemonic": "首读抢rw末读放，改count必锁rmutex；公平排队锁w，读者读前立刻放！"
+    }
+  },
+  {
+    "id": "os-pv-04",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "哲学家进餐问题：防死锁三种标准方案与最优代码",
+    "difficulty": 3,
+    "frequency": "高频大题",
+    "tags": ["哲学家进餐", "死锁预防", "AND型互斥"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现“$N$ 个进程围成一圈，每个进程需要同时占有左右两份相邻临界资源（筷子/工具/相邻路段）”且明确要求“避免死锁”。",
+      "direction_and_fallback": "核心破题：破坏死锁四个必要条件之一（最常用**破坏循环等待**或**破坏请求并保持**）。\n- 方案 A（408 最简洁推荐）：加一把全局原子取筷锁 `mutex = 1`，把“拿左筷 + 拿右筷”打包成原子操作（最多一人正在拿筷子，不会出现五人各拿一只僵持）。\n- 方案 B：至多允许 $N-1$ 人同时拿筷子（设 `count = N - 1`）。\n- 方案 C：奇偶编号法（奇数号先左后右，偶数号先右后左，破坏循环等待）。\n- **暴力保底思路**：写代码首选**方案 A（`mutex` 包住双 `P`）**或**方案 B（`count = 4`）**，代码最短且最不易写错下标。",
+      "first_line_and_bounds": "规范起手第一行（以 $N=5$ 为例，下标取模务必写准）：\n```c\nsemaphore chopstick[5] = {1, 1, 1, 1, 1};\nsemaphore mutex = 1;  // 互斥执行“同时申请两只筷子”的动作\n```\n**边界条件**：\n- 第 $i$ 位哲学家（$i = 0,1,2,3,4$）左边筷子为 `chopstick[i]`，右边筷子为 `chopstick[(i + 1) % 5]`；\n- ==切忌把 `mutex` 包住整个 `eat()`，那样同一时刻只能有 1 个人吃饭，而实际 5 人桌上允许 2 人同时吃饭！==",
+      "stuck_steps_or_code": "最易卡壳点：==只用 `mutex` 包住两个 `P(chopstick)`，拿完立刻 `V(mutex)`，确保不相邻的两个哲学家可以同时进餐！==\n```c\nvoid Philosopher(int i) {\n  while (1) {\n    think();\n    P(mutex);                        // 原子申请左右两只筷子\n    P(chopstick[i]);                 // 拿左边筷子\n    P(chopstick[(i + 1) % 5]);       // 拿右边筷子\n    V(mutex);                        // ==立刻释放 mutex，允许不相邻者取筷==\n\n    eat();\n\n    V(chopstick[i]);                 // 放下左右筷子无需加 mutex\n    V(chopstick[(i + 1) % 5]);\n  }\n}\n```\n注：若某哲学家拿到左筷后发现右筷被占用，他会带着 `mutex` 阻塞吗？会！但这**不会死锁**：因为占着右筷的邻居一定已经拿齐两只筷子正在 `eat()`，有限时间后必然放下右筷并唤醒他，因此安全无死锁（只是略微降低取筷并发度；追求最高并发可用奇偶编号法）。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：哲学家拿完左筷再拿右筷，如果用 `mutex` 包住 `P(chopstick[i]); P(chopstick[(i+1)%5]);`，当他拿着左筷等右筷时还占着 `mutex`，这不就跟生产者-消费者“先 P 锁后 P 资源”一样会死锁吗？",
+      "accurate_conclusion": "不会死锁！关键区别在于**谁来释放他等待的右筷**：占着右筷的邻居必然已经通过了 `V(mutex)` 正在吃饭，**邻居放下筷子 `V(chopstick)` 并不需要申请 `mutex`**！所以等待链有尽头，不会形成循环等待。相反，如果你手欠在放筷子时也套了 `P(mutex)`，那才真的会死锁！",
+      "mnemonic": "取筷套锁防五僵，放筷千万别套锁；吃前必放mutex，隔座两人可同餐。"
+    }
+  },
+  {
+    "id": "os-pv-05",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "吸烟者问题（单生产者供应多种组合资源）",
+    "difficulty": 3,
+    "frequency": "高频大题",
+    "tags": ["组合资源", "同步唤醒", "单生产者多消费者"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现“一个供应者每次随机提供三种材料中的两种（组合 A/B/C），三个消费者分别缺对应两种材料，消费完后再通知供应者放下一批”。",
+      "direction_and_fallback": "核心建模：**把每种“材料组合”抽象成一个整体信号量**，绝不要给烟草、纸、胶水分别设信号量！\n- 设 `offer1 = 0`（组合1：纸+胶水）、`offer2 = 0`（组合2：烟草+胶水）、`offer3 = 0`（组合3：烟草+纸）；\n- 设 `finish = 0`（或 `finish = 1` 视供应者先放还是先等而定，推荐初值 `0` 且放在每次供应之后等待）。\n- **暴力保底思路**：只要是“桌子上一次只放一种特定组合，且严格一放一取交替”，直接给每种组合设 1 个同步信号量 + 1 个 `finish` 反馈信号量，天然互斥无需 `mutex`。",
+      "first_line_and_bounds": "规范起手第一行：\n```c\nsemaphore offer1 = 0;  // 组合1（纸+胶水），供吸烟者1\nsemaphore offer2 = 0;  // 组合2（烟草+胶水），供吸烟者2\nsemaphore offer3 = 0;  // 组合3（烟草+纸），供吸烟者3\nsemaphore finish = 0;  // 吸烟者取完后通知供应者继续放\nint i = 0;             // 轮询或随机变量\n```\n**边界条件**：\n- 由于任意时刻桌上最多只有一组材料，只有对应的那一个吸烟者被唤醒，因此**不需要额外互斥信号量 `mutex`**。",
+      "stuck_steps_or_code": "最易卡壳点：==绝不能分别设 tobacco/paper/glue 三个信号量让吸烟者依次去 P 两个，否则 1 号拿了纸、2 号拿了胶水会立刻死锁！==\n```c\nvoid Provider() {\n  while (1) {\n    int r = random() % 3;\n    if (r == 0) {\n      put_paper_and_glue();\n      V(offer1);\n    } else if (r == 1) {\n      put_tobacco_and_glue();\n      V(offer2);\n    } else {\n      put_tobacco_and_paper();\n      V(offer3);\n    }\n    P(finish);  // ==等待对应吸烟者拿走材料并通知==\n  }\n}\n\nvoid Smoker1() {\n  while (1) {\n    P(offer1);\n    take_and_smoke();\n    V(finish);  // 通知供应者放下一组\n  }\n}\n```\n`Smoker2`、`Smoker3` 同理分别等待 `offer2`、`offer3` 并执行 `V(finish)`。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：桌上有烟草、纸、胶水三种材料，那我直接定义 `tobacco=0, paper=0, glue=0`，供应者每次 `V` 两个，吸烟者 1 依次 `P(paper); P(glue);` 这样最直观！",
+      "accurate_conclusion": "必死锁！假设供应者放了纸和胶水（`paper=1, glue=1`），吸烟者 2（缺烟草和胶水）可能先一步执行 `P(glue)` 把胶水拿走并在 `P(tobacco)` 上阻塞，导致吸烟者 1 拿了纸后在 `P(glue)` 上永久阻塞，全场死锁！必须按“组合”打包成一个信号量。",
+      "mnemonic": "散装材料分着P，交叉抢占必死锁；打包组合一信号，外加finish来回跑。"
+    }
+  },
+  {
+    "id": "os-pv-06",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "理发师睡眠问题（有界等待 + 满员直接离开）",
+    "difficulty": 4,
+    "frequency": "高频大题",
+    "tags": ["理发师问题", "条件分支PV", "共享计数锁"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现“有 $N$ 张等候椅，顾客来时若有空椅就坐下等待叫号，**若无空椅则直接离开（不阻塞）**；无顾客时服务员休眠”。",
+      "direction_and_fallback": "核心区别：普通生产者-消费者队列满时会**阻塞等待**（用 `P(empty)`），而本题满员必须**直接离开**！因此**不能用 `P(empty)` 卡住顾客**，必须用普通整型变量 `waiting` + 互斥锁 `mutex` 做 `if (waiting < N)` 判断！\n- `customers = 0`（等待理发的顾客数，唤醒理发师）；\n- `barbers = 0`（空闲可服务的理发师数，通知顾客开始理发）；\n- `mutex = 1`（互斥读写 `waiting`）。",
+      "first_line_and_bounds": "规范起手第一行：\n```c\nint waiting = 0;          // 当前在等候椅上等待的顾客数\nconst int CHAIRS = N;     // 等候椅总数\nsemaphore mutex     = 1;  // 互斥访问 waiting 变量\nsemaphore customers = 0;  // 正在等待服务的顾客数\nsemaphore barbers   = 0;  // 准备就绪的理发师数\n```\n**边界条件**：\n- 顾客判断 `waiting < CHAIRS` 失败进入 `else` 分支离开前，==千万别忘了先执行 `V(mutex)`==，否则锁泄漏导致系统彻底卡死！",
+      "stuck_steps_or_code": "最易卡壳点：==`else` 离开分支漏写 `V(mutex)`，以及 `P(barbers)` 误写在 `V(mutex)` 之前导致死锁！==\n```c\nvoid Barber() {\n  while (1) {\n    P(customers);    // 无顾客则睡觉\n    P(mutex);        // 互斥修改 waiting\n    waiting--;       // 一名等候顾客坐上理发椅\n    V(barbers);      // 通知该顾客开始理发\n    V(mutex);        // 释放 waiting 锁\n    cut_hair();      // 临界区外理发\n  }\n}\n\nvoid Customer() {\n  P(mutex);          // 先加锁检查空椅数\n  if (waiting < CHAIRS) {\n    waiting++;\n    V(customers);    // 唤醒可能在睡觉的理发师\n    V(mutex);        // ==必须先放锁，再等理发师！==\n    P(barbers);      // 等待被叫号理发\n    get_haircut();\n  } else {\n    V(mutex);        // ==满员离开前绝不能忘释放 mutex！==\n    leave();\n  }\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：既然有 $N$ 张等候椅，我直接设 `semaphore chairs = N;`，顾客进来就 `P(chairs)`，代码少一半多省事！",
+      "accurate_conclusion": "错！`P(chairs)` 在椅子满时会让顾客**永久阻塞在门外排队**，违背“满员直接离开”的题意！凡是遇到“满则放弃/直接离开/跳过”，都必须使用“普通整型计数器 + `mutex` 保护下的 `if-else` 分支”，并且在 `if` 和 `else` 两条路径中都正确释放 `mutex`。",
+      "mnemonic": "满员阻塞用P量，满员离开if加锁；离开分支必V锁，等叫号前先放锁。"
+    }
+  },
+  {
+    "id": "os-pv-07",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "单行道/独木桥双向互斥（同向并发、异向互斥）",
+    "difficulty": 4,
+    "frequency": "高频大题",
+    "tags": ["独木桥", "对称读者写者", "同向并发"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现“一座窄桥/一条单行道，允许同方向多辆车同时通行，但南北两个方向不能同时上桥”，常附带“防止某一方向长期饥饿”或“桥上最多同时容纳 $K$ 辆车”。",
+      "direction_and_fallback": "核心建模：**双向对称的读者-写者模型**！把南向车和北向车都看作“读者群”，彼此互斥竞争同一座桥 `bridge = 1`。\n- 设 `countS = 0, mutexS = 1`（南向计数及锁）、`countN = 0, mutexN = 1`（北向计数及锁）、`bridge = 1`（桥面方向锁）；\n- 若要求**防饥饿**，像读写公平一样在两方入口都加 `P(queue)` 并在拿到 `bridge` 后立刻 `V(queue)`；\n- 若要求**限重最多 $K$ 辆**，在各自上桥前再加一个 `P(limit)`（初值 $K$）。",
+      "first_line_and_bounds": "规范起手第一行（防饥饿完整版）：\n```c\nint countS = 0, countN = 0;  // 当前桥上南向、北向车辆数\nsemaphore mutexS = 1;        // 保护 countS\nsemaphore mutexN = 1;        // 保护 countN\nsemaphore bridge = 1;        // 桥面使用权（异向互斥）\nsemaphore queue  = 1;        // 防止某一方向长期饥饿\n```\n**边界条件**：\n- 注意 `mutexS` 和 `mutexN` 最好分开定义，避免南向车离开修改 `countS` 时被北向车阻塞（虽然合用一个也能跑，但分开并发度更高、逻辑更清晰）。",
+      "stuck_steps_or_code": "最易卡壳点：==只有首车抢 `bridge`、末车放 `bridge`；若加了 `queue` 防饥饿，必须在过桥前 `V(queue)` 否则同向车无法并发！==\n```c\nvoid SouthCar() {\n  P(queue);            // 公平排队\n  P(mutexS);\n  if (countS == 0)\n    P(bridge);         // 第一辆南向车占桥\n  countS++;\n  V(mutexS);\n  V(queue);            // ==立刻释放排队锁，允许后续同向车并发上桥==\n\n  cross_bridge();\n\n  P(mutexS);\n  countS--;\n  if (countS == 0)\n    V(bridge);         // 最后一辆南向车归还桥权\n  V(mutexS);\n}\n```\n`NorthCar()` 完全对称，只需将 `countS`/`mutexS` 换为 `countN`/`mutexN`。若桥上限载 $K$ 辆车，只需将 `P(limit)` 放在 `P(queue)` 之后或 `cross_bridge()` 之前，==但务必注意若放在 `P(mutexS)` 内部会导致死锁，必须放在 `V(mutexS)` 之后或 `P(queue)` 之前！=="
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：既然桥上限载 $K$ 辆车，我把 `P(limit)` 放在 `P(mutexS)` 和 `V(mutexS)` 里面，等拿到限载名额再 `countS++`，这样计数才精确。",
+      "accurate_conclusion": "必死锁！当桥上已有 $K$ 辆南向车（`limit = 0`）时，第 $K+1$ 辆车先拿了 `mutexS` 再在 `P(limit)` 上阻塞；此时桥上的南向车开到对岸想执行 `P(mutexS); countS--;` 再 `V(limit)`，却拿不到 `mutexS`，全桥锁死！限载 `P(limit)` 绝不能包在 `mutexS` 内部。",
+      "mnemonic": "双向过桥双读者，首抢末放共一桥；限载P量锁外放，锁内等名额必僵。"
+    }
+  },
+  {
+    "id": "os-pv-08",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "408真题母题：缓冲区奇偶数并发计数（精准唤醒）",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": ["408真题2009", "奇偶分流", "条件V操作"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现“进程 P1 生成随机正整数通过 `put()` 放入容量为 $N$ 的缓冲区；P2 调用 `getodd()` 仅取奇数并统计；P3 调用 `geteven()` 仅取偶数并统计”（2009年 408 真题经典原型）。",
+      "direction_and_fallback": "核心建模：**水果盘的“动态条件唤醒”变体**。\n- 设总空位 `empty = N`；互斥锁 `mutex = 1`；\n- 分别设 `odd = 0`（缓冲区中奇数个数）、`even = 0`（缓冲区中偶数个数）；\n- P1 放完数后，**根据 `x % 2` 决定执行 `V(odd)` 还是 `V(even)`**。\n- **暴力保底思路**：所有涉及“一类生产者放多种数据，多类消费者各挑一种取”的题，立刻套用 `empty + mutex + 分类信号量` 模板。",
+      "first_line_and_bounds": "规范起手第一行：\n```c\nsemaphore mutex = 1;  // 互斥访问缓冲区\nsemaphore empty = N;  // 缓冲区空单元数\nsemaphore odd   = 0;  // 缓冲区内奇数个数\nsemaphore even  = 0;  // 缓冲区内偶数个数\n```\n**边界条件**：\n- 注意真题中 `produce()`、`countodd()`、`counteven()` 均为本地操作，应放在临界区外；\n- `put()`、`getodd()`、`geteven()` 涉及共享缓冲区指针，必须严格在 `P(mutex)...V(mutex)` 内执行。",
+      "stuck_steps_or_code": "最易卡壳点：==判断奇偶的 `if (x % 2 == 1)` 必须把 `V(odd)`/`V(even)` 精准配对，且 P2/P3 取完后归还的是公共的 `V(empty)`。==\n```c\nvoid P1() {\n  while (1) {\n    int x = produce();\n    P(empty);\n    P(mutex);\n    put(x);\n    V(mutex);\n    if (x % 2 == 1) V(odd);   // ==精准唤醒奇数消费者==\n    else            V(even);  // ==精准唤醒偶数消费者==\n  }\n}\n\nvoid P2() {\n  while (1) {\n    P(odd);\n    P(mutex);\n    getodd();\n    V(mutex);\n    V(empty);      // 归还空槽\n    countodd();\n  }\n}\n\nvoid P3() {\n  while (1) {\n    P(even);\n    P(mutex);\n    geteven();\n    V(mutex);\n    V(empty);\n    counteven();\n  }\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：我不想分 `odd` 和 `even` 两个信号量，就设一个 `full = 0`，让 P2 和 P3 都 `P(full)`，进临界区看一眼如果不是奇数/偶数再放回去不就行了？",
+      "accurate_conclusion": "严重错误，会引发活锁甚至死锁！如果缓冲区里全都是奇数，P3 反复抢到 `full` 却拿不走数据（或者消耗了 `full` 却没取数据导致信号量失衡），会让 P2 饿死或缓冲区假满假空。不同消费者需求的数据类型必须设立**各自独立的同步信号量**。",
+      "mnemonic": "按类分流设信号，if判断精准V；各取所需归空槽，切忌共用一个full。"
+    }
+  },
+  {
+    "id": "os-pv-09",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "408真题母题：前驱图（DAG）多进程同步标准套路",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": ["前驱图", "408真题2017/2020/2022", "DAG同步"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出多个并发进程/线程（如 A、B、C、D、E）以及它们之间严格的执行先后依赖关系（如“E 必须在 B 和 C 都完成后执行，B、C 必须在 A 完成后执行”）。",
+      "direction_and_fallback": "核心建模：**图论机械翻译法（零思考出错率 0%）**。\n1. 先在草稿纸上画出**最简前驱图（去掉可由传递性推导出的冗余边）**；\n2. **每一条有向边 $X \\to Y$ 对应唯一一个初值为 `0` 的同步信号量 `S_XY = 0`**；\n3. 箭尾节点 $X$ 执行完后写 `V(S_XY)`，箭头节点 $Y$ 执行前写 `P(S_XY)`。\n- **暴力保底思路**：即使没化简冗余传递边，多加一条同步边也不会错（不影响逻辑正确性），但**绝不能漏掉任何一条依赖边**！",
+      "first_line_and_bounds": "规范起手第一行（以经典菱形+分支图 $A\\to B, A\\to C, B\\to D, C\\to D, C\\to E$ 为例）：\n```c\nsemaphore S_AB = 0;  // A -> B\nsemaphore S_AC = 0;  // A -> C\nsemaphore S_BD = 0;  // B -> D\nsemaphore S_CD = 0;  // C -> D\nsemaphore S_CE = 0;  // C -> E\n```\n**边界条件**：\n- 注意若某节点 $A$ 有两个后继 $B$ 和 $C$，==绝对不能只设一个 `S_A = 0` 并只做一次 `V(S_A)`==，那样 $B$ 和 $C$ 只有一个能被唤醒，另一个永久死等！必须设两个独立信号量分别 `V`。",
+      "stuck_steps_or_code": "最易卡壳点：==一拖多分支必须“几条出边就 V 几个信号量”；多合一汇聚必须“几条入边就 P 几个信号量”。==\n```c\nvoid A() {\n  work_A();\n  V(S_AB);  // 通知 B\n  V(S_AC);  // 通知 C（==不能合并成一个信号量==）\n}\n\nvoid B() {\n  P(S_AB);\n  work_B();\n  V(S_BD);\n}\n\nvoid C() {\n  P(S_AC);\n  work_C();\n  V(S_CD);\n  V(S_CE);\n}\n\nvoid D() {\n  P(S_BD);  // 汇聚节点：两条入边都须 P（纯同步 P 顺序互换不死锁）\n  P(S_CD);\n  work_D();\n}\n\nvoid E() {\n  P(S_CE);\n  work_E();\n}\n```\n注：若题目同时存在共享变量写入冲突（如 B 和 C 都修改同一全局变量），则需在对应代码段额外加互斥锁 `mutex = 1`。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：A 完成后 B 和 C 都能运行，那我只定义一个 `semaphore S_A = 0;`，A 结束后 `V(S_A)` 两次，B 和 C 各 `P(S_A)` 一次，既省变量又正确吧？",
+      "accurate_conclusion": "在严格只执行一次的单次前驱图中勉强能跑，但**如果进程外层有 `while(1)` 循环重复执行，就会彻底出错！**（例如 B 连续抢走两次 `S_A` 执行了两轮，C 一次没跑！）而且 408 评分标准明确推荐“**一边一信号量**”，清晰无歧义且循环安全。",
+      "mnemonic": "前驱同步画有向，每条弧线一信号；初值全零尾V头P，分叉切忌共用号。"
+    }
+  },
+  {
+    "id": "os-pv-10",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "408真题母题：博物馆限流单向门 & 银行取号叫号",
+    "difficulty": 3,
+    "frequency": "高频大题",
+    "tags": ["408真题2011/2013", "双层资源嵌套", "取号叫号"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现两类高频 408 真题变体：\n1) 博物馆最多容纳 500 人，出入口仅一扇门且每次只允许 1 人通过（2013 风格）；\n2) 银行有 1 台取号机、10 个空座位、多名营业员，顾客取号等座位再等叫号（2011 风格）。",
+      "direction_and_fallback": "核心建模：**“容量资源”与“通道/设备互斥”双层解耦**。\n- 博物馆：`empty = 500`（馆内空位）、`mutex = 1`（窄门互斥）；\n- 银行取号：`empty = 10`（空座）、`mutex = 1`（取号机互斥）、`full = 0`（已取号在等顾客）、`service = 0`（营业员开始服务同步）。\n- **暴力保底思路**：永远把**窄门/取号机**看作瞬时临界区（用完立刻 `V(mutex)`），绝对不能在拿着 `mutex` 时去等馆内空位或等营业员叫号！",
+      "first_line_and_bounds": "规范起手第一行（以博物馆限流为例，银行取号代码紧随其后）：\n```c\nsemaphore empty = 500;  // 馆内剩余可容纳人数\nsemaphore mutex = 1;    // 互斥通过出入口窄门（每次仅1人）\n```\n**边界条件**：\n- 进馆时必须**先 `P(empty)` 再 `P(mutex)`**：若馆内已满 500 人，人在门外等，绝不堵死窄门；\n- 出馆时经过窄门后立刻 `V(mutex)` 再 `V(empty)`（先放门再释放馆内名额）。",
+      "stuck_steps_or_code": "最易卡壳点：==进馆时如果先 `P(mutex)` 占住门，再 `P(empty)` 发现馆满，馆里的人根本出不来，立刻死锁！==\n```c\n// 【模型1：博物馆限流（2013真题）】\nvoid Visitor() {\n  P(empty);    // 1. 先申请馆内名额（满500人在门外等）\n  P(mutex);    // 2. 互斥通过窄门\n  enter();\n  V(mutex);    // 3. 立刻让出窄门\n  visit();\n  P(mutex);    // 4. 离开时互斥通过窄门\n  exit();\n  V(mutex);    // 5. 让出窄门\n  V(empty);    // 6. 归还馆内名额\n}\n\n// 【模型2：银行取号叫号（2011真题）】\n// semaphore empty=10, full=0, mutex=1, service=0;\nvoid Customer() {\n  P(empty);        // 1. 先抢空座位\n  P(mutex);        // 2. 互斥使用取号机\n  get_number();\n  V(mutex);        // ==取完号立刻释放取号机==\n  V(full);         // 3. 通知营业员有顾客等待\n  P(service);      // 4. 等营业员叫号\n  get_service();\n}\nvoid Clerk() {\n  while (1) {\n    P(full);       // 等顾客\n    V(empty);      // 顾客离开座位走向窗口，释放空座\n    V(service);    // 叫号并通知顾客\n    serve();\n  }\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：银行顾客进门肯定先排队去取号机 `P(mutex)` 取号，取完号再去 `P(empty)` 找空座位坐下，这更符合现实生活！",
+      "accurate_conclusion": "现实如此，但**信号量代码里这样写极易出错**！如果顾客先 `P(mutex)` 拿着取号机不放再 `P(empty)`，必死锁；即使先 `V(mutex)` 再 `P(empty)`，也会出现“没座位的人拿了号却还没 `V(full)`”，而按 2011 真题标准答案，**先 `P(empty)` 确保有空位再 `P(mutex)` 取号**是最严密、零争议的满分写法。",
+      "mnemonic": "馆满门外等名额，莫堵窄门死锁来；取号机是瞬时锁，取完秒放莫携带。"
+    }
+  },
+  {
+    "id": "os-pv-11",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "数量差约束模型（A与B件数差不超过M与K）",
+    "difficulty": 4,
+    "frequency": "高频压轴",
+    "tags": ["差值约束", "不等式转信号量", "压轴变体"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现不等式约束：“仓库存有 A、B 两类零件，要求任意时刻库存满足 $-K \\le \\text{num}(A) - \\text{num}(B) \\le M$”（例如：A 比 B 至多多 $M$ 件，B 比 A 至多多 $K$ 件）。",
+      "direction_and_fallback": "核心建模：**把双边不等式直接翻译为两个互补同步信号量**！\n- 不等式 1：$\\text{num}(A) - \\text{num}(B) \\le M \\iff M - \\text{num}(A) + \\text{num}(B) \\ge 0$。设 `S_A = M`，每放 1 件 A 做 `P(S_A)`，每放 1 件 B 做 `V(S_A)`！\n- 不等式 2：$\\text{num}(B) - \\text{num}(A) \\le K \\iff K - \\text{num}(B) + \\text{num}(A) \\ge 0$。设 `S_B = K`，每放 1 件 B 做 `P(S_B)`，每放 1 件 A 做 `V(S_B)`！\n- **暴力保底思路**：所有线性不等式约束 $C + \\sum a_i x_i \\ge 0$，常数 $C$ 就是信号量初值，减号对应 `P`，加号对应 `V`！",
+      "first_line_and_bounds": "规范起手第一行（若仓库还有总容量上限 $N$，则再加 `empty = N`）：\n```c\nsemaphore S_A   = M;  // 允许 A 领先 B 的剩余额度（初值 M）\nsemaphore S_B   = K;  // 允许 B 领先 A 的剩余额度（初值 K）\nsemaphore mutex = 1;  // 互斥存放到仓库\n```\n**边界条件检查**：\n- 若题目额外要求“仓库总容量为 $N$”（且 $N < M + K$ 或单独限制），必须增加 `empty = N`，且需判断==是否会出现总容量满且差值卡死==：本题若只有入库没有出库，总容量满即停；若有出库，出库动作同样按不等式增减对应信号量。",
+      "stuck_steps_or_code": "最易卡壳点：==V(S_B) 必须写在放入 A 之后（不能先 V 再放，防止还没放入 A 就让 B 提前突破下界）！==\n```c\nvoid Put_A() {\n  while (1) {\n    produce_A();\n    P(S_A);        // 申请“A领先B”的配额（防止 A-B > M）\n    P(mutex);\n    put_A_to_warehouse();\n    V(mutex);\n    V(S_B);        // ==A 入库后，B 可领先 A 的安全额度 +1==\n  }\n}\n\nvoid Put_B() {\n  while (1) {\n    produce_B();\n    P(S_B);        // 申请“B领先A”的配额（防止 B-A > K）\n    P(mutex);\n    put_B_to_warehouse();\n    V(mutex);\n    V(S_A);        // ==B 入库后，A 可领先 B 的安全额度 +1==\n  }\n}\n```\n验证不变量：任意时刻，已完成入库的计数满足 $S_A + \\text{num}(A) - \\text{num}(B) = M$，因为 $S_A \\ge 0$（对已放行进程），故恒有 $\\text{num}(A) - \\text{num}(B) \\le M$！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：限制 A 和 B 的数量差，我只能用两个普通变量 `cntA, cntB` 加 `if (cntA - cntB < M)` 去忙等循环，信号量根本表示不了差值！",
+      "accurate_conclusion": "大错！信号量最擅长的就是维护线性不等式不变量。将 $A - B \\le M$ 移项成 $M - A + B \\ge 0$，把整个左边看作一个信号量 `S_A`：初值为 $M$，A 增加时消耗它（`P(S_A)`），B 增加时补充它（`V(S_A)`），既无忙等又绝对精确！",
+      "mnemonic": "不等式移项大等于零，常数作初值，减号做P加号做V！"
+    }
+  },
+  {
+    "id": "os-pv-12",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "信号量物理含义与取值范围极限计算",
+    "difficulty": 2,
+    "frequency": "冷门陷阱",
+    "tags": ["信号量取值范围", "阻塞队列", "408选择题高频"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现“系统中有 $n$ 个进程共享某类资源，信号量 $S$ 初值为 $k$（或某段并发代码中有若干 P/V 操作），问运行过程中 $S$ 的取值范围、当前等待进程数或最大并发进程数”。",
+      "direction_and_fallback": "核心公式与语义（记录型信号量）：\n- $S > 0$：当前还有 $S$ 个可用资源，**等待队列为空**；\n- $S = 0$：资源刚好用完，**等待队列为空**；\n- $S < 0$：资源已耗尽，且**绝对值 $|S|$ 等于当前阻塞等待该资源的进程数**。\n- **取值范围通用求法**：若 $n$ 个进程共用初值为 $k$ 的互斥/资源信号量（每个进程仅申请 1 个，用完释放），则 $S \\in [k - n,\\, k]$。",
+      "first_line_and_bounds": "规范起手推导：\n- 设初值为 $k$，并发申请进程总数为 $n$，每进程一次申请 1 个资源：\n  - **最大值**：无人申请（或全部归还）时，$S_{\\max} = k$；\n  - **最小值**：$n$ 个进程同时执行 `P(S)`（前 $k$ 个获得资源，后 $n-k$ 个阻塞），此时 $S_{\\min} = k - n$。\n- **特殊变体注意**：若某进程先 `V(S)` 后 `P(S)`（如生产者不断 `V(full)` 生产而不消费），则最大值取决于上限（如缓冲区容量 $N$），不是初值 `0`！",
+      "stuck_steps_or_code": "最易卡壳点：==审题看清“每个进程需要几个资源”以及“是否已有进程正在临界区内”！==\n1. 例 1：5 个进程共享互斥信号量 `mutex = 1`，则 `mutex` 取值范围为 ==$[1 - 5,\\, 1] = [-4,\\, 1]$==（绝不是 $[-5, 1]$！因为第 1 个进程拿到锁把 `1` 变成 `0`，其余 4 个阻塞才变成 `-4`）。\n2. 例 2：若信号量当前值 $S = -3$，意味着**恰好有 3 个进程被阻塞**在 `S` 的等待队列中，而**正在使用资源的进程数等于初值 $k$**（若为互斥锁 $k=1$，则 1 个在用、3 个在等，共 4 个进程参与）。\n3. 例 3：若 10 个进程共享 3 台打印机（$k=3$），每个进程一次用 1 台，则 $S \\in [3-10,\\, 3] = [-7,\\, 3]$；若改为每进程申请 **2** 台且不防死锁，极端情况 10 个进程连续 P 两次可达 $3 - 20$，需按实际阻塞点截断（每个进程最多只能阻塞 1 次，一旦某次 `P` 使 $S<0$ 该进程立刻挂起，不会执行第二次 `P`！）。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：6 个进程竞争一把互斥锁 `mutex = 1`，每个进程都可能阻塞，所以 `mutex` 最小值是 $-6$；或者看到 `S = -2` 就以为系统中总共有 2 个进程在运行。",
+      "accurate_conclusion": "全错！\n1. `mutex = 1` 时，第 1 个进程执行 `P` 后 `mutex` 变为 `0` 并进入临界区，其余 5 个进程才会阻塞，因此最小值是 $1 - 6 = -5$，不是 $-6$。\n2. `S = -2` 表示**有 2 个进程在等待队列里阻塞**，而此时通常还有 $k$ 个进程正在临界区/持有资源运行！",
+      "mnemonic": "正数剩资源，负数等人数；k源n进程，范围k减n到k。"
+    }
+  },
+  {
+    "id": "os-pv-13",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "最小不死锁资源数公式（鸽巢原理极限边界）",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": ["死锁边界", "鸽巢原理", "408高频计算"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现“系统有 $n$ 个并发进程，各自最多需要 $k_i$（或统一需要 $k$）个同类不可剥夺资源，问至少需要多少个资源才能保证绝不死锁（或最多多少个进程不会死锁）”。",
+      "direction_and_fallback": "核心建模：**最坏情况卡死法（鸽巢原理）**。\n- 让每个进程都拿满“**差 1 个就凑齐**”的数量：第 $i$ 个进程拿走 $k_i - 1$ 个资源，此时共耗尽 $\\sum_{i=1}^n (k_i - 1)$ 个资源，所有进程全僵持死锁；\n- 只要**再多给 1 个资源**，必然至少有 1 个进程凑齐运行完毕并释放全部资源，引发连锁解锁！\n- **通用公式**：\n$$m_{\\min} = \\sum_{i=1}^{n}(k_i - 1) + 1$$",
+      "first_line_and_bounds": "规范起手第一行：\n- 当 $n$ 个进程需求相同（均为 $k$）时：\n$$m \\ge n(k - 1) + 1$$\n- **反求最大进程数 $n_{\\max}$**（已知总资源 $m$ 和单进程需求 $k \\ge 2$）：\n$$n \\le \\left\\lfloor \\frac{m - 1}{k - 1} \\right\\rfloor$$\n**边界条件**：\n- 若 $k = 1$（每个进程只需 1 个资源），只要 $m \\ge 1$ 就永远不会死锁，进程数 $n$ 无上限！",
+      "stuck_steps_or_code": "最易卡壳点：==看清题干给的是“还需要几个”还是“总共需要几个”，以及问的是“保证不死锁的最少资源数”还是“可能发生死锁的最大资源数”！==\n1. **问法陷阱对照**：\n   - “保证**绝不死锁**的最少资源数” = $\\sum(k_i - 1) + 1$；\n   - “**仍可能死锁**的最大资源数” = $\\sum(k_i - 1)$（正好少 1 个！）。\n2. **带初始已分配量的变体**：若系统共 $m$ 个资源，进程 $P_1, P_2, P_3$ 分别还需 $a, b, c$ 个，别直接把 $a, b, c$ 当成总需求！必须先算**当前剩余可用资源** $m_{\\text{avail}}$，只要 $m_{\\text{avail}} \\ge (a-1)+(b-1)+(c-1)+1$ 就不死锁（其实等价于用总资源和总需求代入公式，前提是把已分配的也算进总资源里）。\n3. **多类不同资源独立计算？** ==错！== 若有 A、B 两类资源，只要**任意一类**满足不死锁条件，**不一定**保证整体不死锁（需用银行家算法或检验两类同时交叉持有）。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：3 个进程分别最多需要 3、4、5 个同类资源，保证不死锁最少需要多少个？套公式 $n(k-1)+1$，取最大需求 $k=5$，算得 $3\\times 4 + 1 = 13$ 个！",
+      "accurate_conclusion": "算大了！需求不同时必须逐个减 1 再求和再加 1：$(3-1)+(4-1)+(5-1)+1 = 2+3+4+1 = 10$ 个！如果总共有 10 个资源，最极端分配为 $(2,3,4)$ 后还剩 1 个，无论分给谁都能跑完并归还所有资源，绝不会死锁。",
+      "mnemonic": "每人发到差一个，再加一根救命稻草；需求不同逐个减一，切忌拿最大值乘n。"
+    }
+  },
+  {
+    "id": "os-pv-14",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "银行家算法安全序列手算与不安全状态辨析",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": ["银行家算法", "安全序列", "死锁避免"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出进程矩阵 `Max`、`Allocation`（或 `Need`）和向量 `Available`，要求判断当前状态是否安全、写出所有安全序列，或判断进程 $P_i$ 发出请求 `Request_i` 后系统是否批准分配。",
+      "direction_and_fallback": "核心四步手算脚手架：\n1. **算 `Need`**：`Need[i] = Max[i] - Allocation[i]`；\n2. **双检 `Request`**（若题目有请求）：\n   - 检查 `Request <= Need[i]`（不超宣称最大值）；\n   - 检查 `Request <= Available`（当前余量够不够）；\n3. **试分配**：`Available -= Request`，`Allocation[i] += Request`，`Need[i] -= Request`；\n4. **找安全序列**：维护 `Work = Available`，每次挑一个未完成且 `Need[j] <= Work` 的进程 $P_j$，回收其已占资源 `Work += Allocation[j]`，重复直至全部完成。",
+      "first_line_and_bounds": "规范起手第一行（大题写清矩阵和试分配后向量，防止一步算错全盘皆输）：\n- 写明：`Need = Max - Allocation`，列出每个进程的 `Need` 行向量；\n- 若检查请求，显式写出两行不等式验证：\n  1. $\\text{Request}_i \\le \\text{Need}_i$（合法）；\n  2. $\\text{Request}_i \\le \\text{Available}$（满足）；\n- 写出试分配后的新 `Available'`、新 `Allocation'_i`、新 `Need'_i`，再列表推演 `Work` 变化。",
+      "stuck_steps_or_code": "最易卡壳点：==回收资源时加的是 `Allocation[j]`（已分配），千万不要加错成 `Need[j]` 或 `Max[j]`！==\n```text\n【银行家试分配 + 安全检查防错核对表】\n1. Work = Available（试分配后的）\n2. 找 Finish[j] == false 且 Need[j] <= Work（每个分量都要 <= ！）\n3. 选中 Pj 后：\n   Work = Work + Allocation[j]   // ==易错：加 Allocation，不是加 Max！==\n   Finish[j] = true\n4. 若最终所有 Finish[j] == true -> 安全，正式分配；\n   否则 -> 不安全，==撤销试分配，让 Pi 阻塞等待==！\n```\n高频概念考点：==不安全状态 ≠ 已经死锁！== 死锁状态一定是不安全状态，但不安全状态只是“存在死锁风险”，如果后续进程不按最坏情况申请全部 `Max` 资源，系统仍可能顺利运行完不发生死锁。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：安全性检查发现找不到安全序列，说明系统已经进入死锁状态了；而且题目要求写出安全序列时，安全序列一定是唯一的。",
+      "accurate_conclusion": "两个经典坑！\n1. **安全序列不唯一**：只要存在**至少一个**安全序列，系统就处于安全状态。\n2. **不安全状态不一定是死锁**：集合包含关系是“死锁状态 $\\subset$ 不安全状态”，进入不安全状态意味着系统失去了避免死锁的保证，但并不代表此刻已经死锁。",
+      "mnemonic": "请求先检Need再检Avail，回收只加Allocation；安全序列不唯一，不安全未必已死锁。"
+    }
+  },
+  {
+    "id": "os-pv-15",
+    "subject": "操作系统",
+    "category": "408",
+    "topic": "PV信号量同步互斥与死锁边界",
+    "title": "资源分配图（RAG）化简判死锁与环路充要条件陷阱",
+    "difficulty": 3,
+    "frequency": "冷门陷阱",
+    "tags": ["资源分配图", "死锁检测", "环路充要条件"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出进程圆圈与资源方框（方框内有若干圆点代表同类资源实例数），带“进程→资源（请求边）”与“资源→进程（分配边）”，要求判断是否死锁或判断“图中有环是否必死锁”。",
+      "direction_and_fallback": "核心算法：**孤立化简法（死锁定理）**。\n- 找一个**既非孤立点、又不阻塞**的进程 $P_i$（即 $P_i$ 发出的所有请求边所需的资源，当前空闲圆点数都能满足）；\n- 假设 $P_i$ 运行完毕，**消去与 $P_i$ 相连的所有请求边和分配边**（释放它占有的圆点）；\n- 重复直到无法继续化简：\n  - 若能消去图中**所有边**（完全可化简），则**无死锁**；\n  - 若仍有边剩余，则**已死锁**，且剩下非孤立的进程即为死锁进程。",
+      "first_line_and_bounds": "规范起手第一行（看懂箭头方向，别把请求边和分配边看反！）：\n- **进程 $\\to$ 资源方框** = 请求边（进程想要该资源）；\n- **资源圆点 $\\to$ 进程** = 分配边（该实例已分给进程）；\n- 先统计每类资源的**空闲实例数** = 方框内总圆点数 $-$ 发出分配边的数量。",
+      "stuck_steps_or_code": "最易卡壳点：==单实例资源与多实例资源对“环路”的充要性结论完全不同！==\n- **情况 1：每类资源都只有 1 个实例（单实例）**\n  - 图中存在环路 $\\iff$ 系统发生死锁（**充要条件**）。\n- **情况 2：存在某类资源有多个实例（多实例）**\n  - 图中存在环路是死锁的**必要非充分条件**！\n  - 反例：环外的进程 $P_3$ 持有同类资源 $R_2$ 的另一个实例且没有请求边，等 $P_3$ 运行完释放 $R_2$ 后，环内的进程拿到该实例即可破环继续运行，==此时图虽有环，但无死锁！==\n- 易错核对：==不管单实例还是多实例，只要图中**无环**，系统就**一定无死锁**！=="
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：死锁的四个必要条件里有一条是“循环等待”，所以只要在资源分配图里找到了一个闭环，系统就一定死锁了！",
+      "accurate_conclusion": "错！**多实例资源图中，有环不一定死锁**！当同类资源存在多个实例时，环外的一个未阻塞进程运行结束并释放该类资源实例，就能打破环内进程的等待。因此：无环必无死锁；单实例时“有环 $\\iff$ 死锁”；多实例时必须用**资源分配图化简法**判定，有环只是必要条件。",
+      "mnemonic": "无环必不死，单点有环必死锁；多点有环先化简，环外释放能破局。"
+    }
+  }
+]

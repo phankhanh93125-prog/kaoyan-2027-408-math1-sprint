@@ -1,0 +1,26 @@
+{
+  "name": "2027考研408与数学一冲刺分步急救",
+  "short_name": "2027冲刺急救",
+  "description": "面向2027考研408与数学一的手机端单手分步急救PWA：大题三阶脚手架 + 细微坑点翻转对照，支持KaTeX公式与代码高亮。",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F7F5F0",
+  "theme_color": "#0F766E",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ]
+}

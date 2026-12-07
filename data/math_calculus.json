@@ -1,0 +1,332 @@
+[
+  {
+    "id": "calc-surf-01",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "第二类曲面积分“一投二代三定号”标准起手模板",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": ["投影法", "定号法则", "基础计算"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出**非封闭、单值显式曲面** $\\Sigma: z = z(x,y)$（或 $x=x(y,z)$），明确指明取**上侧/下侧**（或前/后、右/左侧），且被积式仅含单项如 $\\iint_{\\Sigma} R(x,y,z)\\,\\mathrm{d}x\\mathrm{d}y$，或高斯公式补面后的底面计算。",
+      "direction_and_fallback": "核心三步法：**一投、二代、三定号**。\n- **一投**：将 $\\Sigma$ 垂直投影到对应坐标面（$\\mathrm{d}x\\mathrm{d}y \\to D_{xy}$）；\n- **二代**：把曲面方程 $z = z(x,y)$ 代入被积函数 $R(x,y,z)$ 消去 $z$；\n- **三定号**：看曲面所取侧的法向量 $\\mathbf{n}$ 与对应坐标轴正向（$z$ 轴正向）的夹角 $\\gamma$：**锐角（上侧）取 $+$，钝角（下侧）取 $-$**。\n- **暴力保底思路**：只要曲面投影无重叠（单值），直接拆成三项分别投影即可稳拿步骤分。",
+      "first_line_and_bounds": "规范起手第一行：\n$$\\iint_{\\Sigma} R(x,y,z)\\,\\mathrm{d}x\\mathrm{d}y = \\pm \\iint_{D_{xy}} R\\big(x,y,z(x,y)\\big)\\,\\mathrm{d}x\\mathrm{d}y$$\n**边界条件检查**：\n1. 若曲面在 $xOy$ 面投影有**重叠**（例如整球面上下两半），==必须先拆分为上半球 $\\Sigma_1$（上侧取 $+$）与下半球 $\\Sigma_2$（下侧取 $-$）再分别投影！==\n2. 同理：$\\mathrm{d}y\\mathrm{d}z$ 投向 $yOz$ 面（前侧 $+$，后侧 $-$）；$\\mathrm{d}z\\mathrm{d}x$ 投向 $zOx$ 面（右侧 $+$，左侧 $-$）。",
+      "stuck_steps_or_code": "最易卡壳与丢分点：==定号只看“法向量指向哪一侧”，与曲面位于 $z>0$ 还是 $z<0$ 半空间毫无关系！==\n1. **例**：下半球面 $z = -\\sqrt{R^2 - x^2 - y^2}$ 取**外侧**（朝向球外即向下），其法向量与 $z$ 轴正向成钝角，故 $\\mathrm{d}x\\mathrm{d}y$ 前取 ==$-$==；若题目写“取上侧（内侧）”，尽管它在 $z<0$ 处，法向量仍朝上，取 ==$+$==！\n2. **快速判法向量朝向公式**：把曲面写成 $F(x,y,z) = z - z(x,y) = 0$，梯度 $\\nabla F = (-z'_x, -z'_y, 1)$ 的第三分量恒为 $+1 > 0$，它**天然指向曲面上侧**；取下侧只需整体乘以 $-1$。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：曲面 $z = -\\sqrt{1-x^2-y^2}$ 整个在 $xOy$ 平面下方（$z \\le 0$），所以把它往 $xOy$ 平面投影计算 $\\iint_{\\Sigma} R\\,\\mathrm{d}x\\mathrm{d}y$ 时，前面一定要加负号！",
+      "accurate_conclusion": "错！符号完全取决于**指定法向量与 $z$ 轴正向夹角**（$\\cos\\gamma$ 的正负），与坐标 $z$ 本身正负无关！如果题目指定该下半球面取**上侧（即球面内侧）**，法向量指向 $+z$ 方向（$\\cos\\gamma > 0$），投影前必须取**正号**；只有取下侧（外侧）时才取负号。",
+      "mnemonic": "一投二代三定号，定号只看法向朝；上正下负看夹角，切莫错把z号套。"
+    }
+  },
+  {
+    "id": "calc-surf-02",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "三合一“转换投影法”（合一法）免算三个投影面",
+    "difficulty": 4,
+    "frequency": "高频大题",
+    "tags": ["合一法", "转换投影", "法向量技巧"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出**非封闭曲面** $z = z(x,y)$（如旋转抛物面、斜平面、锥面），而被积式同时包含 $P\\,\\mathrm{d}y\\mathrm{d}z + Q\\,\\mathrm{d}z\\mathrm{d}x + R\\,\\mathrm{d}x\\mathrm{d}y$ 三项，若分开投影到 $yOz$、$zOx$ 面会重叠极难算，且补面用高斯公式反而更麻烦。",
+      "direction_and_fallback": "核心思路：**把三个坐标面积微元统一转换到最好投的 $xOy$ 面上（合一法）**！\n- 设 $\\Sigma: z = z(x,y)$，令 $F(x,y,z) = z - z(x,y) = 0$，上侧法向量为 $\\mathbf{n} = (-z'_x,\\, -z'_y,\\, 1)$；\n- 直接一步转化为单个二重积分：\n$$\\iint_{\\Sigma} P\\,\\mathrm{d}y\\mathrm{d}z + Q\\,\\mathrm{d}z\\mathrm{d}x + R\\,\\mathrm{d}x\\mathrm{d}y = \\pm \\iint_{D_{xy}} \\big(-P z'_x - Q z'_y + R\\big)\\,\\mathrm{d}x\\mathrm{d}y$$\n- **暴力保底思路**：不确定正负时，写“上侧取 $+$，下侧取 $-$”，且被积式中 $P, Q, R$ 里的 $z$ 全部代换成 $z(x,y)$。",
+      "first_line_and_bounds": "规范起手第一行：\n1. 写出曲面显式方程 $z = z(x,y)$，求出偏导 $z'_x, z'_y$；\n2. 写出法向量 $\\mathbf{n} = (-z'_x, -z'_y, 1)$（第三分量为 $+1$，明确标明“指向**上侧**”）；\n3. 套用转换公式：\n$$I = \\pm \\iint_{D_{xy}} \\big[P(-z'_x) + Q(-z'_y) + R \\cdot 1\\big]\\Big|_{z=z(x,y)}\\,\\mathrm{d}x\\mathrm{d}y$$\n**边界条件**：仅要求曲面在 $D_{xy}$ 上单值且 $z'_x, z'_y$ 连续（允许在孤立点如锥顶不可导）。",
+      "stuck_steps_or_code": "最易卡壳点：==公式里 $-P z'_x - Q z'_y + R$ 前面两个**负号**极易漏写或写反！==\n**考场防错速推法（3秒绝不错）**：\n- 由隐函数全微分 $F_x\\,\\mathrm{d}x + F_y\\,\\mathrm{d}y + F_z\\,\\mathrm{d}z = 0$，微元比例与法向量 $(F_x, F_y, F_z)$ 同向：\n$$\\mathrm{d}y\\mathrm{d}z : \\mathrm{d}z\\mathrm{d}x : \\mathrm{d}x\\mathrm{d}y = F_x : F_y : F_z$$\n- 对 $F = z - z(x,y) = 0$，有 $(F_x, F_y, F_z) = (-z'_x,\\, -z'_y,\\, 1)$，==立刻看出 $\\mathrm{d}y\\mathrm{d}z = (-z'_x)\\,\\mathrm{d}x\\mathrm{d}y$，$\\mathrm{d}z\\mathrm{d}x = (-z'_y)\\,\\mathrm{d}x\\mathrm{d}y$==！\n- 若题目是斜平面 $Ax + By + Cz = D$（$C>0$）取上侧，直接用 $\\mathbf{n} = (A/C, B/C, 1)$，无需反解 $z$ 也能瞬间写出：\n$$I = \\iint_{D_{xy}} \\left(\\frac{A}{C}P + \\frac{B}{C}Q + R\\right)\\mathrm{d}x\\mathrm{d}y$$"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：曲面是 $z = x^2 + y^2$ 取上侧，求导得 $z'_x = 2x, z'_y = 2y$，所以合一公式里直接代入 $P z'_x + Q z'_y + R = 2xP + 2yQ + R$！",
+      "accurate_conclusion": "符号全反！曲面 $z = z(x,y)$ 移项后是 $z - z(x,y) = 0$（不是 $z + z(x,y) = 0$），因此上侧法向量是 $(-z'_x, -z'_y, +1)$，**前两项自带负号**！即 $(-2xP - 2yQ + R)\\,\\mathrm{d}x\\mathrm{d}y$。",
+      "mnemonic": "三合一投xOy，法向负zx负zy配正一；上侧取正下侧负，移项求导绝不迷。"
+    }
+  },
+  {
+    "id": "calc-surf-03",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "两类曲面积分互化（方向余弦 $\\cos\\alpha,\\cos\\beta,\\cos\\gamma$ 秒杀法）",
+    "difficulty": 3,
+    "frequency": "高频大题",
+    "tags": ["两类互化", "方向余弦", "球面锥面"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现**球面** $x^2+y^2+z^2=R^2$、**柱面** $x^2+y^2=R^2$ 或**平面** $Ax+By+Cz=D$，且被积函数形如 $f(r)(x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x + z\\,\\mathrm{d}x\\mathrm{d}y)$，或明确给出了**单位法向量** $\\mathbf{n} = (\\cos\\alpha, \\cos\\beta, \\cos\\gamma)$。",
+      "direction_and_fallback": "核心转化公式：\n$$\\iint_{\\Sigma} P\\,\\mathrm{d}y\\mathrm{d}z + Q\\,\\mathrm{d}z\\mathrm{d}x + R\\,\\mathrm{d}x\\mathrm{d}y = \\iint_{\\Sigma} (P\\cos\\alpha + Q\\cos\\beta + R\\cos\\gamma)\\,\\mathrm{d}S$$\n- **秒杀威力**：在球面 $x^2+y^2+z^2=R^2$ 外侧上，$(\\cos\\alpha, \\cos\\beta, \\cos\\gamma) = \\left(\\frac{x}{R}, \\frac{y}{R}, \\frac{z}{R}\\right)$！代入后 $x\\cos\\alpha + y\\cos\\beta + z\\cos\\gamma = \\frac{x^2+y^2+z^2}{R} = R$，整项瞬间变成**常数 $R$ 乘以球面积**！",
+      "first_line_and_bounds": "规范起手第一行（记住三大常考曲面的单位外法向量）：\n1. **球面** $x^2+y^2+z^2=R^2$（外侧）：$\\mathbf{n}_0 = \\frac{1}{R}(x, y, z)$；\n2. **圆柱侧面** $x^2+y^2=R^2$（外侧）：$\\mathbf{n}_0 = \\frac{1}{R}(x, y, 0)$；\n3. **平面** $Ax+By+Cz=D$：$\\mathbf{n}_0 = \\pm\\frac{1}{\\sqrt{A^2+B^2+C^2}}(A, B, C)$（根据上/下侧定 $\\pm$）。\n**边界条件**：转成第一类曲面积分 $\\iint_{\\Sigma} g\\,\\mathrm{d}S$ 后，即可合法使用曲面方程化简、直接套用普通奇偶对称性，并用 $\\mathrm{d}S = \\sqrt{1+(z'_x)^2+(z'_y)^2}\\,\\mathrm{d}x\\mathrm{d}y$ 收尾。",
+      "stuck_steps_or_code": "最易卡壳点：==单位法向量必须**除以模长**，且内外侧方向不能反！==\n- **高频压轴变形（锥面外侧/下侧）**：\n  锥面 $z = \\sqrt{x^2+y^2}$（即 $x^2+y^2-z^2=0, z\\ge 0$），梯度 $\\nabla F = (2x, 2y, -2z)$ 的第三分量 $-2z < 0$，它指向**下侧（外侧）**！\n  其模长为 $\\sqrt{4x^2+4y^2+4z^2} = \\sqrt{8z^2} = 2\\sqrt{2}z$，故下侧单位法向量为：\n$$\\mathbf{n}_0 = \\left(\\frac{x}{\\sqrt{2}z},\\, \\frac{y}{\\sqrt{2}z},\\, -\\frac{1}{\\sqrt{2}}\\right)$$\n  ==特别惊喜==：在该锥面上计算 $x\\cos\\alpha + y\\cos\\beta + z\\cos\\gamma$ 时，得 $\\frac{x^2+y^2-z^2}{\\sqrt{2}z} = 0$！即**过原点的锥面上 $x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x + z\\,\\mathrm{d}x\\mathrm{d}y \\equiv 0$**（因径向矢量与锥面相切，垂直于法向量）！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：锥面 $z = \\sqrt{x^2+y^2}$ 开口向上，所以法向量 $(x, y, -z)$ 因为带负号，那应该是指向锥面“内侧”吧？",
+      "accurate_conclusion": "恰好画反了！画一个漏斗（锥面 $z=\\sqrt{x^2+y^2}$）：漏斗内部（锥体里面）的法向量是朝**左上/右上（上侧，第三分量 $>0$）**的；漏斗外表面（外侧）的法向量是朝**左下/右下（下侧，第三分量 $<0$）**的！所以 $(x, y, -z)$ 指向的是**外侧（下侧）**。",
+      "mnemonic": "球面法向径向走，漏斗外侧朝下斜；过原点锥径相切，x dy dz加y加z直接零！"
+    }
+  },
+  {
+    "id": "calc-surf-04",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "柱面/坐标平面投影退化归零（秒杀消项技巧）",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": ["投影退化", "补面消项", "圆柱面"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "曲面 $\\Sigma$ 为平行于坐标轴的**柱面**（如 $x^2+y^2=R^2$）或平行于坐标面的**平面**（如 $z=0, z=h, x=1$），尤其是作为高斯公式**补面**出现的底盖、顶盖或侧面。",
+      "direction_and_fallback": "核心原则：**曲面垂直于某个坐标面 $\\implies$ 在该坐标面上的投影面积为 0 $\\implies$ 对应的第二类曲面积分项恒等于 0！**\n- 平面 $z = c$（平行于 $xOy$ 面）：法向量 $(0,0,\\pm 1) \\implies \\cos\\alpha = \\cos\\beta = 0 \\implies$ **$\\mathrm{d}y\\mathrm{d}z = 0,\\; \\mathrm{d}z\\mathrm{d}x = 0$**，只需算 $R\\,\\mathrm{d}x\\mathrm{d}y$！\n- 圆柱面 $x^2+y^2=R^2$（母线平行 $z$ 轴）：法向量第三分量 $\\cos\\gamma = 0 \\implies$ **$\\mathrm{d}x\\mathrm{d}y = 0$**，只需算 $P\\,\\mathrm{d}y\\mathrm{d}z + Q\\,\\mathrm{d}z\\mathrm{d}x$！",
+      "first_line_and_bounds": "规范起手第一行（考场写清理由即给满分步骤）：\n- 若 $\\Sigma_1$ 为平面 $z = h$，起手写：\n  “在平面 $\\Sigma_1: z = h$ 上，$\\mathrm{d}z = 0$（或投影到 $yOz, zOx$ 面积为零），故 $\\iint_{\\Sigma_1} P\\,\\mathrm{d}y\\mathrm{d}z + Q\\,\\mathrm{d}z\\mathrm{d}x = 0$。”\n- 进而仅剩：\n$$\\iint_{\\Sigma_1} R(x,y,h)\\,\\mathrm{d}x\\mathrm{d}y = \\pm \\iint_{D_{xy}} R(x,y,h)\\,\\mathrm{d}x\\mathrm{d}y$$\n**边界条件**：当 $z=0$ 且 $R$ 含有因子 $z$（如 $R = z f(x,y)$）时，整个补面积分**直接全等于 0**！",
+      "stuck_steps_or_code": "最易卡壳点：==在圆柱面 $x^2+y^2=R^2$ 上算 $\\iint P\\,\\mathrm{d}y\\mathrm{d}z + Q\\,\\mathrm{d}z\\mathrm{d}x$ 时，若直接投影会左右/前后重叠，怎样最不容易错？==\n**两招稳解柱面侧面**：\n1. **柱坐标参数法（推荐）**：设 $x = R\\cos\\theta, y = R\\sin\\theta, z = z$，外侧单位法向量 $\\mathbf{n}_0 = (\\cos\\theta, \\sin\\theta, 0)$，面积微元 $\\mathrm{d}S = R\\,\\mathrm{d}\\theta\\mathrm{d}z$，瞬间转化成定积分：\n$$\\iint_{\\Sigma} (P\\cos\\theta + Q\\sin\\theta)\\,R\\,\\mathrm{d}\\theta\\mathrm{d}z$$\n2. **高斯公式封盖法**：给圆柱补上下底盖 $z=0$（下侧）与 $z=h$（上侧），==上下盖上 $P\\,\\mathrm{d}y\\mathrm{d}z$ 和 $Q\\,\\mathrm{d}z\\mathrm{d}x$ 全为 0==，所以柱面原积分**严格等于**封闭圆柱体的三重散度积分 $\\iiint_{\\Omega}(P'_x + Q'_y)\\,\\mathrm{d}v$！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：既然平面 $z=0$ 上 $\\mathrm{d}z=0$，那平面 $z=0$ 上的第一类曲面积分 $\\iint_{\\Sigma_1} x^2\\,\\mathrm{d}S$ 也是 0，或者在圆柱侧面 $x^2+y^2=1$ 上 $\\mathrm{d}x\\mathrm{d}y$ 也要分成前半和后半投影。",
+      "accurate_conclusion": "混淆两类积分！\n1. 平面 $z=0$ 上 $\\mathrm{d}y\\mathrm{d}z=\\mathrm{d}z\\mathrm{d}x=0$，但第一类面积微元 $\\mathrm{d}S = \\mathrm{d}x\\mathrm{d}y \\ne 0$！\n2. 圆柱面 $x^2+y^2=1$ 在 $xOy$ 面上的投影只是一条**没有面积的圆周线**，因此 $\\iint R\\,\\mathrm{d}x\\mathrm{d}y \\equiv 0$，无需分片投影！",
+      "mnemonic": "垂直哪面哪投零，平面z定只剩xy；柱面母线平行z，dx dy直接清零。"
+    }
+  },
+  {
+    "id": "calc-surf-05",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "第二类曲面积分奇偶对称性（与第一类完全相反的致命坑！）",
+    "difficulty": 4,
+    "frequency": "冷门陷阱",
+    "tags": ["奇偶对称性", "轮换对称性", "头号翻车点"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出**关于坐标面对称的曲面**（如整球面、椭球面、关于 $xOy$ 对称的柱面），且被积函数中混有 $x, y, z$ 的奇偶幂次项（如 $z\\,\\mathrm{d}x\\mathrm{d}y$、$z^2\\,\\mathrm{d}x\\mathrm{d}y$、$x\\,\\mathrm{d}y\\mathrm{d}z$）。",
+      "direction_and_fallback": "核心结论（**数学一头号反直觉陷阱，务必刻入骨髓！**）：\n设曲面 $\\Sigma$ 关于 $xOy$ 面对称，且上下两半**同取外侧（或同取内侧）**：\n- 对于 $\\iint_{\\Sigma} R(x,y,z)\\,\\mathrm{d}x\\mathrm{d}y$（**同向微元看对称轴变量 $z$**）：==**偶零奇倍！**==（因为上半球取 $+$，下半球取 $-$，两半符号相反！）\n- 对于 $\\iint_{\\Sigma} P\\,\\mathrm{d}y\\mathrm{d}z$ 和 $\\iint_{\\Sigma} Q\\,\\mathrm{d}z\\mathrm{d}x$（**非同向微元看 $z$**）：==**奇零偶倍！**==（上下两半的 $\\cos\\alpha, \\cos\\beta$ 同号！）\n- **暴力保底验证法**：拿最简单的球面外侧 $\\oiint z\\,\\mathrm{d}x\\mathrm{d}y$ 心里套高斯公式 $= \\iiint 1\\,\\mathrm{d}v = V > 0$（奇函数 $z$ 结果非零！）；而 $\\oiint 1\\,\\mathrm{d}x\\mathrm{d}y = \\iiint 0\\,\\mathrm{d}v = 0$（偶函数 $1$ 结果为零！），**3 秒立刻验出是偶零奇倍**！",
+      "first_line_and_bounds": "规范起手第一行（统一记忆模板：转成第一类 $\\cos\\alpha, \\cos\\beta, \\cos\\gamma$ 判断，永不出错！）：\n- 记住：**$\\cos\\gamma$ 是关于 $z$ 的奇函数**（关于 $x, y$ 是偶函数）；\n- **$\\cos\\alpha$ 是关于 $x$ 的奇函数**（关于 $y, z$ 是偶函数）；\n- **$\\cos\\beta$ 是关于 $y$ 的奇函数**（关于 $x, z$ 是偶函数）。\n因此：\n$$R(x,y,z)\\,\\mathrm{d}x\\mathrm{d}y = \\big[R(x,y,z)\\cdot \\cos\\gamma\\big]\\,\\mathrm{d}S$$\n再对中括号整体套普通第一类“奇零偶倍”规则，**百发百中**！",
+      "stuck_steps_or_code": "最易卡壳点：==只有当上下两半曲面“同取外侧”或“同取内侧”（即法向量关于对称面镜像对称）时才满足“偶零奇倍”！==\n1. **检查清单（以 $\\Sigma$ 关于 $xOy$ 对称、同取外侧为例）**：\n   - $\\iint_{\\Sigma} z^2\\,\\mathrm{d}x\\mathrm{d}y = 0$（$z^2$ 对 $z$ 为偶 $\\times \\cos\\gamma$ 奇 = 奇 $\\implies$ ==0==）；\n   - $\\iint_{\\Sigma} z\\,\\mathrm{d}x\\mathrm{d}y = 2\\iint_{\\Sigma_{\\text{上}}} z\\,\\mathrm{d}x\\mathrm{d}y$（$z$ 奇 $\\times \\cos\\gamma$ 奇 = 偶 $\\implies$ ==2倍==）；\n   - $\\iint_{\\Sigma} x^2 z\\,\\mathrm{d}y\\mathrm{d}z = 0$（$z$ 奇 $\\times \\cos\\alpha$ 对 $z$ 偶 = 奇 $\\implies$ ==0==）。\n2. **轮换对称性**：若 $\\Sigma$ 对 $x, y, z$ 完全轮换对称（如球面、正方体、$x+y+z=1$ 第一卦限上侧），则：\n$$\\iint_{\\Sigma} f(x)\\,\\mathrm{d}y\\mathrm{d}z = \\iint_{\\Sigma} f(y)\\,\\mathrm{d}z\\mathrm{d}x = \\iint_{\\Sigma} f(z)\\,\\mathrm{d}x\\mathrm{d}y$$"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：整个球面 $x^2+y^2+z^2=1$ 关于 $xOy$ 面对称，而 $z$ 是关于 $z$ 的奇函数，所以由奇偶对称性，外侧曲面积分 $\\oiint_{\\Sigma} z\\,\\mathrm{d}x\\mathrm{d}y = 0$！",
+      "accurate_conclusion": "彻底翻车！由高斯公式，$\\oiint_{\\Sigma} z\\,\\mathrm{d}x\\mathrm{d}y = \\iiint_{\\Omega} \\frac{\\partial z}{\\partial z}\\,\\mathrm{d}v = \\frac{4}{3}\\pi \\ne 0$！因为第二类曲面积分带定向，上半球 $\\mathrm{d}x\\mathrm{d}y$ 取正且 $z>0$，下半球 $\\mathrm{d}x\\mathrm{d}y$ 取负且 $z<0$，负负得正叠加成 **2 倍**！只有第一类曲面积分 $\\iint z\\,\\mathrm{d}S$ 才是奇零偶倍。",
+      "mnemonic": "二类积分带方向，先乘余弦变一类；外侧同轴偶零奇倍，高斯一验真假分明。"
+    }
+  },
+  {
+    "id": "calc-surf-06",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "高斯公式直接应用（闭曲面 + 光滑无奇点 + 内外侧定号）",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": ["高斯公式", "散度", "内外侧定号"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出**封闭曲面** $\\Sigma$（如球面、椭球面、正方体表面、柱面加顶底盖），明确标出**外侧**或**内侧**，且被积函数 $P, Q, R$ 在所围立体 $\\Omega$ 内及边界上具有一阶连续偏导数（无分母为零的奇点）。",
+      "direction_and_fallback": "核心公式（Gauss 散度定理）：\n$$\\oiint_{\\Sigma} P\\,\\mathrm{d}y\\mathrm{d}z + Q\\,\\mathrm{d}z\\mathrm{d}x + R\\,\\mathrm{d}x\\mathrm{d}y = \\pm \\iiint_{\\Omega} \\left(\\frac{\\partial P}{\\partial x} + \\frac{\\partial Q}{\\partial y} + \\frac{\\partial R}{\\partial z}\\right)\\mathrm{d}v$$\n- **外侧取 $+$，内侧取 $-$**。\n- **暴力保底思路**：一看到闭曲面，立刻先算散度 $\\frac{\\partial P}{\\partial x} + \\frac{\\partial Q}{\\partial y} + \\frac{\\partial R}{\\partial z}$！若散度化简成常数 $C$，答案直接是 $\\pm C \\cdot V(\\Omega)$，10 秒秒杀。",
+      "first_line_and_bounds": "规范起手第一行：\n1. 写明：“$\\Sigma$ 为分片光滑闭曲面，取外侧（或内侧），记所围有界闭区域为 $\\Omega$；$P, Q, R$ 在 $\\Omega$ 上有一阶连续偏导数。”\n2. 列出三个偏导数：\n$$P'_x = \\dots,\\quad Q'_y = \\dots,\\quad R'_z = \\dots$$\n3. 代入高斯公式并显式检查**外侧（$+$）/ 内侧（$-$）**！\n**边界条件**：==必须检验分母或根号在 $\\Omega$ 内部（含边界）是否存在奇点==，若有奇点（如 $(0,0,0)$）绝对禁止直接套用高斯公式！",
+      "stuck_steps_or_code": "最易卡壳与丢分点：\n1. ==审题漏看“内侧”二字==：考研真题极爱在最后一句悄悄写“取**内侧**”，忘加负号直接全题结果反号！做题时务必用笔圈出“外侧/内侧/上侧/下侧”。\n2. ==错把 $P, Q, R$ 对应次序看混==：题干有时故意打乱顺序写成 $\\oiint x\\,\\mathrm{d}x\\mathrm{d}y + y\\,\\mathrm{d}y\\mathrm{d}z + z\\,\\mathrm{d}z\\mathrm{d}x$！务必死盯微元：\n   - $\\mathrm{d}y\\mathrm{d}z$ 系数对 **$x$** 求偏导；\n   - $\\mathrm{d}z\\mathrm{d}x$ 系数对 **$y$** 求偏导；\n   - $\\mathrm{d}x\\mathrm{d}y$ 系数对 **$z$** 求偏导。\n   上例中 $P=y, Q=z, R=x$，散度竟然是 ==$0 + 0 + 0 = 0$==，不是 $1+1+1=3$！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：看到 $\\oiint_{\\Sigma} x\\,\\mathrm{d}x\\mathrm{d}y + y\\,\\mathrm{d}y\\mathrm{d}z + z\\,\\mathrm{d}z\\mathrm{d}x$（外侧），习惯性觉得三个系数分别是 $x, y, z$，求偏导相加就是 $1+1+1=3$，答案 $3V$！",
+      "accurate_conclusion": "中了顺序调包计！高斯公式是按**微分形式缺哪个字母就对哪个字母求偏导**：$\\mathrm{d}x\\mathrm{d}y$ 缺 $z$，故对 $z$ 求偏导 $\\frac{\\partial x}{\\partial z}=0$；$\\mathrm{d}y\\mathrm{d}z$ 缺 $x$，故 $\\frac{\\partial y}{\\partial x}=0$；$\\mathrm{d}z\\mathrm{d}x$ 缺 $y$，故 $\\frac{\\partial z}{\\partial y}=0$！散度恒为 0，原积分等于 **0**！",
+      "mnemonic": "闭面无奇用高斯，先圈内外定正负；微元缺谁对谁导，切忌闭眼按序加。"
+    }
+  },
+  {
+    "id": "calc-surf-07",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "高斯公式“补面法”：开放曲面补平面封闭（含方向与移项防错）",
+    "difficulty": 4,
+    "frequency": "必考母题",
+    "tags": ["补面法", "高斯公式", "开放曲面"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出**开放的碗状/帽状曲面**（如上半球面 $z=\\sqrt{R^2-x^2-y^2}$、旋转抛物面 $z=1-x^2-y^2 (z\\ge 0)$、截断锥面），指定上侧/外侧，且被积函数含三项且散度 $P'_x + Q'_y + R'_z$ 非常简洁。",
+      "direction_and_fallback": "核心四步脚手架：\n1. **选补面 $\\Sigma_1$**：优先选**坐标平面**（如 $z=0$ 或 $z=h$），使得补面上 $\\mathrm{d}y\\mathrm{d}z = \\mathrm{d}z\\mathrm{d}x = 0$；\n2. **定补面方向**：使 $\\Sigma + \\Sigma_1$ 共同构成封闭区域 $\\Omega$ 的**统一外侧**（或统一内侧）；\n3. **列总等式**：$\\iint_{\\Sigma} + \\iint_{\\Sigma_1} = \\pm \\iiint_{\\Omega} (P'_x + Q'_y + R'_z)\\,\\mathrm{d}v$；\n4. **移项减补面**：$I = \\iint_{\\Sigma} = \\text{高斯三重积分} - \\iint_{\\Sigma_1}$。",
+      "first_line_and_bounds": "规范起手第一行（以抛物面 $\\Sigma: z = 1 - x^2 - y^2\\,(z \\ge 0)$ 取上侧为例）：\n- 补平面 $\\Sigma_1: z = 0\\,(x^2+y^2 \\le 1)$，取**下侧**，使 $\\Sigma + \\Sigma_1$ 构成闭区域 $\\Omega$ 的**外侧**；\n- 写出标准方程：\n$$I + I_1 = \\iiint_{\\Omega} \\left(\\frac{\\partial P}{\\partial x} + \\frac{\\partial Q}{\\partial y} + \\frac{\\partial R}{\\partial z}\\right)\\mathrm{d}v$$\n**边界条件**：\n- 注意若原曲面 $\\Sigma$ 取的是**下侧（即围成区域的内侧）**，那么补底面 $\\Sigma_1$ 必须取**上侧（也是内侧）**，并且高斯公式右边要带 ==**负号**==！",
+      "stuck_steps_or_code": "最易卡壳点：==补面的符号和移项减号“双重负号”极易算反！==\n**绝对防错模板**：\n1. 先不管移项，老老实实单独算补面积分 $I_1 = \\iint_{\\Sigma_1} R(x,y,z_0)\\,\\mathrm{d}x\\mathrm{d}y$：\n   - 若 $\\Sigma_1: z=0$ 取**下侧**，则 $I_1 =$ ==$-\\iint_{D_{xy}} R(x,y,0)\\,\\mathrm{d}x\\mathrm{d}y$==；\n   - 若 $\\Sigma_1: z=h$（顶盖）取**上侧**，则 $I_1 =$ ==$+\\iint_{D_{xy}} R(x,y,h)\\,\\mathrm{d}x\\mathrm{d}y$==。\n2. 再代入 $I = \\text{Gauss} - I_1$：\n   - 例如底盖 $\\Sigma_1$ 取下侧且 $R(x,y,0) = 1$，则 $I_1 = -\\pi$，移项后 $I = \\text{Gauss} - (-\\pi) = \\text{Gauss} + \\pi$！\n   ==千万别把“下侧负号”和“移项减号”只写一个！=="
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：补底面 $\\Sigma_1: z=0$ 后，因为它是补出来的要减掉，所以我算 $\\iint_{D_{xy}} R(x,y,0)\\,\\mathrm{d}x\\mathrm{d}y$ 得到 $\\pi$，直接拿高斯结果减去 $\\pi$ 就完了！",
+      "accurate_conclusion": "少了一个负号导致整体错 $2\\pi$！底面 $\\Sigma_1$ 为了与上侧抛物面拼成“外侧”闭曲面，自身必须取**下侧**，因此 $I_1 = -\\iint_{D_{xy}} R(x,y,0)\\,\\mathrm{d}x\\mathrm{d}y = -\\pi$；再由 $I + I_1 = \\text{Gauss}$ 移项得 $I = \\text{Gauss} - (-\\pi) = \\text{Gauss} + \\pi$！",
+      "mnemonic": "补面凑成同外侧，先算I1带好号；最后移项减I1，双负得正别漏掉。"
+    }
+  },
+  {
+    "id": "calc-surf-08",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "高斯公式“挖洞法”：孤立奇点（如原点 $r^3$ 分母）标准破局",
+    "difficulty": 5,
+    "frequency": "高频压轴",
+    "tags": ["挖洞法", "孤立奇点", "高斯公式压轴"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出**包围原点 $(0,0,0)$（或定点 $M_0$）的任意闭曲面 $\\Sigma$**（形状常故意给得很丑，如 $x^4+y^4+z^4=1$ 或偏心椭球），被积函数分母含 $(x^2+y^2+z^2)^{3/2}$，且验算散度 $\\nabla\\cdot\\mathbf{F} = 0$（或很简单）。",
+      "direction_and_fallback": "核心三步急救法：\n1. **验散度**：先对非奇点区域求 $P'_x + Q'_y + R'_z$，通常恰好等于 $0$！\n2. **挖小球**：以奇点为中心作充分小的球面 $\\Sigma_{\\varepsilon}: x^2+y^2+z^2=\\varepsilon^2$，**完全落入 $\\Sigma$ 内部**，取**内侧**（使 $\\Sigma + \\Sigma_{\\varepsilon}^-$ 成为复连通区域 $\\Omega_1$ 的外边界）；\n3. **转移并二次高斯**：由高斯公式得 $\\oiint_{\\Sigma} + \\oiint_{\\Sigma_{\\varepsilon}^-} = 0 \\implies \\oiint_{\\Sigma} = \\oiint_{\\Sigma_{\\varepsilon}^+}$（外侧！）。在小球面 $\\Sigma_{\\varepsilon}^+$ 上把分母 $r^3$ **替换为常数 $\\varepsilon^3$**，奇点消失，**第二次套高斯公式**瞬间出答案！",
+      "first_line_and_bounds": "规范起手第一行（以经典点电荷场 $\\oiint_{\\Sigma} \\frac{x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x + z\\,\\mathrm{d}x\\mathrm{d}y}{(x^2+y^2+z^2)^{3/2}}$ 为例）：\n1. 先算偏导（重要！务必展示给阅卷老师）：\n$$\\frac{\\partial P}{\\partial x} = \\frac{r^3 - x\\cdot 3r\\cdot x}{r^6} = \\frac{r^2 - 3x^2}{r^5}$$\n   同理得 $P'_x + Q'_y + R'_z = \\frac{3r^2 - 3(x^2+y^2+z^2)}{r^5} = 0$（$(x,y,z)\\ne(0,0,0)$）。\n2. 构造小球面 $\\Sigma_{\\varepsilon}: x^2+y^2+z^2 = \\varepsilon^2$（$\\varepsilon$ 充分小使其位于 $\\Sigma$ 内部），取**内侧**。\n**边界条件**：==若奇点 $(0,0,0)$ 根本不在 $\\Sigma$ 内部（在外部）==，无需挖洞，直接用高斯公式得 **0**！",
+      "stuck_steps_or_code": "最易卡壳点：==把 $\\oiint_{\\Sigma_{\\varepsilon}^-}$ 移项到右边后，**反向抵消负号变成外侧 $\\Sigma_{\\varepsilon}^+$**，接着把分母换成 $\\varepsilon^3$ 后可以直接二次用高斯公式！==\n```text\n【完整收尾变形链】\n1. 复连通域高斯：  I(Σ外) + I(Σε内) = ∭(Ω1) 0 dv = 0\n2. 移项改定向：    I(Σ外) = - I(Σε内) = + I(Σε外)\n3. 曲面方程代换：  在 Σε 上 x²+y²+z² = ε²，分母提出为常数 1/ε³！\n   I(Σε外) = (1 / ε³) * ∬(Σε外) (x dydz + y dzdx + z dxdy)\n4. 二次高斯公式：  此时被积函数 x, y, z 在球内完全无奇点！\n   I(Σε外) = (1 / ε³) * ∭(Bε) (1 + 1 + 1) dv\n           = (1 / ε³) * 3 * (4/3 * π * ε³) = 4π  (与 ε 无关！)\n```\n==易错警示：若散度 $\\nabla\\cdot\\mathbf{F} \\ne 0$（例如等于 $1$），不能丢掉原复连通域上的三重积分 $\\lim_{\\varepsilon\\to 0}\\iiint_{\\Omega_1} 1\\,\\mathrm{d}v = V(\\Omega)$！=="
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：既然算出来在除原点外处处有 $P'_x + Q'_y + R'_z = 0$，单个原点体积为 0 不影响三重积分值，所以由高斯公式直接等于 0！",
+      "accurate_conclusion": "超级致命大坑！三重积分可以忽略单个点，但**高斯公式要求被积函数在闭区域内处处具有一阶连续偏导数**。原点处场强趋于无穷，相当于内部藏了一个“点源”，通量根本不是 0 而是 $4\\pi$！凡是分母在内部某点归零，必须挖洞算极限，绝不能直接当 0！",
+      "mnemonic": "奇点在里必须挖，内侧挖完移项翻外；分母代ε变常数，二次高斯秒得4π。"
+    }
+  },
+  {
+    "id": "calc-surf-09",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "高斯公式“补面 + 挖洞”双联压轴（含奇点在补面边界上！）",
+    "difficulty": 5,
+    "frequency": "高频压轴",
+    "tags": ["挖洞补面联立", "半球挖洞", "数学一压轴"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出**开放曲面** $\\Sigma$（如上半球面或上半椭球面 $z\\ge 0$），同时被积函数存在奇点 $(0,0,0)$——**奇点恰好落在你准备补的底平面 $z=0$ 上**，或者落在 $\\Sigma$ 与补面围成的立体内部。",
+      "direction_and_fallback": "核心破题分两种情况：\n- **情况 A（奇点严格在 $\\Omega$ 内部）**：先补平面 $\\Sigma_1$（下侧），再在内部挖整球 $\\Sigma_{\\varepsilon}$（内侧），列三项之和 $= \\iiint_{\\Omega_1} \\nabla\\cdot\\mathbf{F}\\,\\mathrm{d}v$；\n- **情况 B（奇点恰好在底面 $z=0$ 上，最爱考！）**：以原点为中心作**上半小球面** $\\Sigma_{\\varepsilon}: z = \\sqrt{\\varepsilon^2 - x^2 - y^2}$ 取**下侧（内侧）**，再补**挖去小圆盘的环形底面** $\\Sigma_1: z=0\\,(\\varepsilon^2 \\le x^2+y^2 \\le R^2)$ 取**下侧**！\n- **暴力保底思路**：永远在草稿纸画个**纵剖面示意图**，标出所有外边界和内边界的箭头，保证所有箭头都指向复连通区域 $\\Omega_1$ 的**外部**！",
+      "first_line_and_bounds": "规范起手第一行（以情况 B：上半椭球 $\\Sigma$ 取上侧，原点为奇点为例）：\n1. 作半径 $\\varepsilon$ 的**上半小球面** $\\Sigma_{\\varepsilon}: x^2+y^2+z^2=\\varepsilon^2\\,(z\\ge 0)$，取**下侧（指向原点）**；\n2. 作**环形底面** $\\Sigma_1: z=0\\,(\\varepsilon^2 \\le x^2+y^2 \\le a^2)$（或相应椭圆环），取**下侧**；\n3. 此时 $\\Sigma + \\Sigma_1 + \\Sigma_{\\varepsilon}^-$ 构成无奇点区域 $\\Omega_{\\varepsilon}$ 的完整**外侧**边界：\n$$\\iint_{\\Sigma} + \\iint_{\\Sigma_1} + \\iint_{\\Sigma_{\\varepsilon}^-} = \\iiint_{\\Omega_{\\varepsilon}} \\nabla\\cdot\\mathbf{F}\\,\\mathrm{d}v$$",
+      "stuck_steps_or_code": "最易卡壳点：==环形底面 $\\Sigma_1: z=0$ 上往往直接为 0，而上半小球面 $\\Sigma_{\\varepsilon}^+$ 只有**半球**，所以通量通常是 $2\\pi$ 而不是 $4\\pi$！==\n1. 在环形底面 $\\Sigma_1: z=0$ 上，通常 $\\mathrm{d}y\\mathrm{d}z=\\mathrm{d}z\\mathrm{d}x=0$，且若 $R(x,y,z)$ 含因子 $z$（如 $R = \\frac{z}{r^3}$），则 ==$\\iint_{\\Sigma_1} = 0$==！\n2. 于是当散度为 0 时：\n$$\\iint_{\\Sigma} = -\\iint_{\\Sigma_{\\varepsilon}^-} = \\iint_{\\Sigma_{\\varepsilon}^+} \\frac{x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x + z\\,\\mathrm{d}x\\mathrm{d}y}{\\varepsilon^3}$$\n3. ==切忌对开放的上半球 $\\Sigma_{\\varepsilon}^+$ 直接套高斯公式而不补它自己的小底面！==\n   给 $\\Sigma_{\\varepsilon}^+$ 补上小圆盘 $D_{\\varepsilon}: z=0\\,(x^2+y^2\\le\\varepsilon^2)$ 下侧，小圆盘上 $z=0$ 积分为 0，再套高斯公式得：\n$$\\frac{1}{\\varepsilon^3} \\cdot 3 \\cdot \\left(\\frac{2}{3}\\pi\\varepsilon^3\\right) = \\boxed{2\\pi}$$"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：原点在补面 $z=0$ 上，我挖去一个半小球面 $\\Sigma_{\\varepsilon}$ 后，把分母变成 $\\varepsilon^3$，就直接对着 $\\Sigma_{\\varepsilon}^+$ 写高斯公式算上半球体积，万一 $R$ 里含常数项（如 $R = \\frac{z+1}{r^3}$）也照搬不补小圆盘。",
+      "accurate_conclusion": "危险！对**上半小球面 $\\Sigma_{\\varepsilon}^+$** 用二次高斯公式前，它本身是**开放曲面**，必须检查它的小底面 $D_{\\varepsilon}: z=0$ 上的积分是不是 0！只有 $R|_{z=0}=0$ 时小底面才归零；如果 $R$ 不含 $z$ 因子，必须老实减去小底面积分，或者直接改用球坐标方向余弦法算 $\\Sigma_{\\varepsilon}^+$！",
+      "mnemonic": "奇点压底挖半球，底面成环留小孔；二次高斯别忘盖，方向余弦更稳妥。"
+    }
+  },
+  {
+    "id": "calc-surf-10",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "椭球型奇点分母 $(ax^2+by^2+cz^2)^{3/2}$ 挖同心椭球秒杀法",
+    "difficulty": 5,
+    "frequency": "高频压轴",
+    "tags": ["椭球挖洞", "奇点变体", "数学一真题"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出包围原点的任意闭曲面 $\\Sigma$（外侧），被积式形如：\n$$\\oiint_{\\Sigma} \\frac{x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x + z\\,\\mathrm{d}x\\mathrm{d}y}{(ax^2 + by^2 + cz^2)^{3/2}} \\quad (a,b,c > 0)$$",
+      "direction_and_fallback": "核心破局：**分母长什么样，洞就挖成什么样！**\n- 绝不要挖小球面 $x^2+y^2+z^2=\\varepsilon^2$（那样分母 $ax^2+by^2+cz^2$ 不是常数，根本提不出来！）；\n- 应挖**同心小椭球面** $\\Sigma_{\\varepsilon}: ax^2 + by^2 + cz^2 = \\varepsilon^2$（取内侧）！\n- 在该小椭球面上，分母瞬间变成常数 ==$\\varepsilon^3$==，提到积分号外后二次套高斯公式，直接用椭球体积公式 $V = \\frac{4}{3}\\pi ABC$ 秒杀！",
+      "first_line_and_bounds": "规范起手第一行：\n1. 令 $u = ax^2 + by^2 + cz^2$，先验算非原点处散度：\n$$\\frac{\\partial}{\\partial x}\\left(\\frac{x}{u^{3/2}}\\right) = \\frac{u^{3/2} - x\\cdot\\frac{3}{2}u^{1/2}\\cdot 2ax}{u^3} = \\frac{u - 3ax^2}{u^{5/2}}$$\n   三项相加：$\\frac{3u - 3(ax^2+by^2+cz^2)}{u^{5/2}} = 0$！\n2. 在 $\\Sigma$ 内作小椭球面 $\\Sigma_{\\varepsilon}: ax^2 + by^2 + cz^2 = \\varepsilon^2$（取内侧），其三半轴长为 $A = \\frac{\\varepsilon}{\\sqrt{a}},\\; B = \\frac{\\varepsilon}{\\sqrt{b}},\\; C = \\frac{\\varepsilon}{\\sqrt{c}}$。",
+      "stuck_steps_or_code": "最易卡壳点：==椭球半轴长是 $\\frac{\\varepsilon}{\\sqrt{a}}$，不是 $\\frac{\\varepsilon}{a}$ 也不是 $\\varepsilon\\sqrt{a}$！==\n1. 由复连通域高斯公式得：\n$$I = \\oiint_{\\Sigma_{\\varepsilon}^+} \\frac{x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x + z\\,\\mathrm{d}x\\mathrm{d}y}{\\varepsilon^3}$$\n2. 对分子二次使用高斯公式（椭球内部 $x,y,z$ 无奇点，散度 $= 1+1+1 = 3$）：\n$$I = \\frac{3}{\\varepsilon^3} \\cdot V(\\Omega_{\\varepsilon}) = \\frac{3}{\\varepsilon^3} \\cdot \\frac{4}{3}\\pi \\cdot \\frac{\\varepsilon}{\\sqrt{a}} \\cdot \\frac{\\varepsilon}{\\sqrt{b}} \\cdot \\frac{\\varepsilon}{\\sqrt{c}} = \\boxed{\\frac{4\\pi}{\\sqrt{abc}}}$$\n3. **推广检查**：若分子为 $(x-x_0)\\,\\mathrm{d}y\\mathrm{d}z + \\dots$，分母为 $[a(x-x_0)^2 + b(y-y_0)^2 + c(z-z_0)^2]^{3/2}$，只需以 $(x_0, y_0, z_0)$ 为中心挖小椭球，结论完全相同（只要奇点在 $\\Sigma$ 内部）！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：遇到原点奇点，条件反射直接挖半径为 $\\varepsilon$ 的小球面 $x^2+y^2+z^2=\\varepsilon^2$，结果代进去发现分母 $(ax^2+by^2+cz^2)^{3/2}$ 化不掉，在考场上卡死 20 分钟！",
+      "accurate_conclusion": "挖洞的形状是**完全自由的**，唯一原则是“**让分母在辅助曲面上变成常数**”！分母是二次型 $ax^2+by^2+cz^2$ 就挖椭球 $ax^2+by^2+cz^2=\\varepsilon^2$；而且要注意将 $ax^2=\\varepsilon^2$ 写成标准型 $\\frac{x^2}{(\\varepsilon/\\sqrt{a})^2}=1$，半轴长带根号在分母！",
+      "mnemonic": "分母长啥挖啥洞，椭球分母挖椭球；半轴等于ε除根a，结论4π除根abc。"
+    }
+  },
+  {
+    "id": "calc-surf-11",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "奇点为整条直线（如 $z$ 轴 $x^2+y^2=0$）时的“挖细圆柱”法",
+    "difficulty": 5,
+    "frequency": "冷门陷阱",
+    "tags": ["线奇点", "挖圆柱", "冷门压轴"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出包围 $z$ 轴一段的闭曲面（或柱面/球面），被积函数分母含 $x^2 + y^2$（如 $\\frac{x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x}{x^2+y^2}$），导致整条 $z$ 轴（$x=y=0$）都是奇点！",
+      "direction_and_fallback": "核心破局：**点奇点挖小球，线奇点挖细圆柱！**\n- 因为整条 $z$ 轴穿过了闭曲面 $\\Sigma$，一个小球根本包不住奇点！必须沿着 $z$ 轴挖去细圆柱面 $S_{\\varepsilon}: x^2 + y^2 = \\varepsilon^2$（取内侧，即法向量指向 $z$ 轴）；\n- 验算非 $z$ 轴处二维散度：$\\frac{\\partial}{\\partial x}\\left(\\frac{x}{x^2+y^2}\\right) + \\frac{\\partial}{\\partial y}\\left(\\frac{y}{x^2+y^2}\\right) = \\frac{y^2-x^2}{(x^2+y^2)^2} + \\frac{x^2-y^2}{(x^2+y^2)^2} = 0$！\n- 移项转化为细圆柱面**外侧**积分，把分母替换为常数 $\\varepsilon^2$，再用柱坐标秒算！",
+      "first_line_and_bounds": "规范起手第一行（以半径 $R$ 球面 $x^2+y^2+z^2=R^2$ 外侧为例）：\n1. 验算当 $x^2+y^2 > 0$ 时，$P'_x + Q'_y + R'_z = 0$；\n2. 作细圆柱面 $S_{\\varepsilon}: x^2+y^2=\\varepsilon^2\\,(-\\sqrt{R^2-\\varepsilon^2} \\le z \\le \\sqrt{R^2-\\varepsilon^2})$ 取**内侧**（指向 $z$ 轴），将原球面挖去上下两小帽盖记为 $\\Sigma_{\\varepsilon}$；\n3. 对复连通区域用高斯公式：\n$$\\iint_{\\Sigma_{\\varepsilon}} + \\iint_{S_{\\varepsilon}^-} = 0 \\implies \\iint_{\\Sigma} = \\lim_{\\varepsilon\\to 0^+} \\iint_{S_{\\varepsilon}^+}$$",
+      "stuck_steps_or_code": "最易卡壳点：==圆柱面 $S_{\\varepsilon}^+$ 只有侧面、没有上下盖，若二次套高斯公式必须确认上下盖积分是否为 0！==\n1. 对本题 $\\frac{x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x}{x^2+y^2}$，因不含 $\\mathrm{d}x\\mathrm{d}y$ 项，上下水平小盖上 $\\mathrm{d}y\\mathrm{d}z = \\mathrm{d}z\\mathrm{d}x = 0$，**上下盖积分天然为 0**！\n2. 于是直接提分母 $\\frac{1}{\\varepsilon^2}$ 并对细圆柱体二次用高斯公式（或柱坐标直接算）：\n   - **柱坐标法**（$\\mathbf{n}_0=(\\cos\\theta,\\sin\\theta,0),\\; \\mathrm{d}S = \\varepsilon\\,\\mathrm{d}\\theta\\mathrm{d}z$）：\n$$\\iint_{S_{\\varepsilon}^+} \\frac{x\\cos\\theta + y\\sin\\theta}{\\varepsilon^2}\\,\\varepsilon\\,\\mathrm{d}\\theta\\mathrm{d}z = \\int_{-\\sqrt{R^2-\\varepsilon^2}}^{\\sqrt{R^2-\\varepsilon^2}} \\mathrm{d}z \\int_0^{2\\pi} \\frac{\\varepsilon}{\\varepsilon^2}\\cdot\\varepsilon\\,\\mathrm{d}\\theta = 2\\pi \\cdot 2\\sqrt{R^2-\\varepsilon^2} \\xrightarrow{\\varepsilon\\to 0} \\boxed{4\\pi R}$$\n   - **二次高斯法**：$\\frac{1}{\\varepsilon^2}\\iiint_{C_{\\varepsilon}} (1+1+0)\\,\\mathrm{d}v = \\frac{2}{\\varepsilon^2}\\cdot(\\pi\\varepsilon^2 \\cdot 2R) = \\boxed{4\\pi R}$！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：分母是 $x^2+y^2$，只在 $(0,0,0)$ 处为 0，那我像平时一样挖个小球面或者像平面格林公式那样直接猜答案是 $2\\pi$！",
+      "accurate_conclusion": "双重大坑！\n1. 在三维空间中，$x^2+y^2=0$ 是**整条 $z$ 轴**，不是单个原点！挖小球根本挡不住上下两端的奇点，必须挖细圆柱面 $x^2+y^2=\\varepsilon^2$；\n2. 结果还取决于**曲面截 $z$ 轴的高度长度 $H$**，等于 $2\\pi H$（如半径 $R$ 球面截 $z$ 轴长为 $2R$，故得 $4\\pi R$），绝不是固定的 $2\\pi$！",
+      "mnemonic": "三维分母x方加y方，奇点不是点是z轴线；细柱挖通求高度，答案等于2π乘截长。"
+    }
+  },
+  {
+    "id": "calc-surf-12",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "分片光滑拼接闭曲面（正方体/锥柱组合体）的高斯秒杀",
+    "difficulty": 2,
+    "frequency": "高频大题",
+    "tags": ["分片光滑", "正方体", "拼合曲面"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出**带棱角或分片拼接的封闭曲面**，例如正方体 $[0,a]^3$ 表面、四面体表面、圆柱+半球拼合体、上下双圆锥体，指定外侧或内侧。",
+      "direction_and_fallback": "核心认知：**高斯公式只要求闭曲面“分片光滑”（允许有有限条棱边和顶点），绝不需要整体处处可微！**\n- 切忌傻傻地把正方体拆成 6 个面分别投影计算；\n- 直接一步上高斯公式，把 6 个面积分合并成一个最简单的长方体三重积分！",
+      "first_line_and_bounds": "规范起手第一行：\n- 写明：“$\\Sigma$ 为分片光滑闭曲面，取外侧，所围闭区域为 $\\Omega$，满足高斯公式条件。”\n- 立刻写出：\n$$I = \\iiint_{\\Omega} \\left(\\frac{\\partial P}{\\partial x} + \\frac{\\partial Q}{\\partial y} + \\frac{\\partial R}{\\partial z}\\right)\\mathrm{d}v$$\n**边界条件**：若是“正方体**去掉一个面**（无盖盒子）”或“四面体仅三个侧面”，只需**补上缺少的那 1 个平面**再用高斯公式，工作量从算 5 个面骤降到算 1 个面！",
+      "stuck_steps_or_code": "最易卡壳点：==四面体/三棱锥拼合体算三重积分时，常忘记利用轮换对称性或先二后一公式导致定限算错！==\n- **高频组合体体积速记（考场省 5 分钟）**：\n  1. 正四面体/坐标四面体 $\\frac{x}{a}+\\frac{y}{b}+\\frac{z}{c}\\le 1\\,(x,y,z\\ge 0)$：体积 $V = \\frac{1}{6}abc$，且 $\\iiint x\\,\\mathrm{d}v = \\frac{a}{4}V = \\frac{a^2 bc}{24}$；\n  2. 圆锥体（底半径 $R$，高 $H$）：体积 $V = \\frac{1}{3}\\pi R^2 H$；\n  3. 旋转抛物面体 $z = H\\left(1 - \\frac{x^2+y^2}{R^2}\\right)$ 与 $z=0$ 所围体积：==$V = \\frac{1}{2}\\pi R^2 H$==（恰好是同底同高圆柱的一半！）。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：正方体有 12 条棱和 8 个尖角，法向量在棱边上不连续，所以正方体表面不光滑，不能直接用高斯公式，必须分成 6 个平面分别积分！",
+      "accurate_conclusion": "错！高斯公式的条件是**分片光滑**的闭曲面，有限条棱边和顶点的面积为 0，完全不影响公式成立！正方体、四面体、圆柱加圆锥拼合体都可以直接套用高斯公式；无盖正方体则只需补 1 个顶盖再减去顶盖积分。",
+      "mnemonic": "有棱有角分片光，高斯照用不慌张；少了一面就补面，莫拆六面硬手算。"
+    }
+  },
+  {
+    "id": "calc-surf-13",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "方向导数 $\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S$ 与抽象函数综合大题",
+    "difficulty": 4,
+    "frequency": "高频压轴",
+    "tags": ["方向导数", "拉普拉斯算子", "格林第一公式"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现 $\\oiint_{\\Sigma} \\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S$、$\\oiint_{\\Sigma} v\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S$，或者含有未知抽象二阶可微函数 $f(x), u(x,y,z)$ 与单位外法向量 $\\mathbf{n}$ 的点积。",
+      "direction_and_fallback": "核心翻译：**把外法向导数立刻写成梯度点乘法向量，再还原为第二类曲面积分套高斯公式！**\n$$\\frac{\\partial u}{\\partial n} = \\nabla u \\cdot \\mathbf{n} = u'_x\\cos\\alpha + u'_y\\cos\\beta + u'_z\\cos\\gamma$$\n从而：\n$$\\oiint_{\\Sigma} \\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S = \\oiint_{\\Sigma} u'_x\\,\\mathrm{d}y\\mathrm{d}z + u'_y\\,\\mathrm{d}z\\mathrm{d}x + u'_z\\,\\mathrm{d}x\\mathrm{d}y = \\iiint_{\\Omega} \\left(\\frac{\\partial^2 u}{\\partial x^2} + \\frac{\\partial^2 u}{\\partial y^2} + \\frac{\\partial^2 u}{\\partial z^2}\\right)\\mathrm{d}v$$",
+      "first_line_and_bounds": "规范起手第一行：\n1. 写出 $\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S = u'_x\\,\\mathrm{d}y\\mathrm{d}z + u'_y\\,\\mathrm{d}z\\mathrm{d}x + u'_z\\,\\mathrm{d}x\\mathrm{d}y$；\n2. 若是乘积形式 $v\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S$，对应 $P = v u'_x,\\; Q = v u'_y,\\; R = v u'_z$，用乘积求导法则展开散度：\n$$\\frac{\\partial (v u'_x)}{\\partial x} = v'_x u'_x + v u''_{xx}$$\n**边界条件**：务必确认 $u$ 在 $\\Omega$ 上具有**二阶**连续偏导数（因为高斯公式要再求一次偏导变成二阶偏导 $\\Delta u$）。",
+      "stuck_steps_or_code": "最易卡壳点：==看到 $\\oiint_{\\Sigma} u\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S$ 证明非负或恒为零（调和函数唯一性证明，数学一压轴最爱）时，套用格林第一恒等式一步到位！==\n```text\n【格林第一恒等式推导（3行拿满证明题）】\n∬(Σ) u (∂u/∂n) dS\n= ∬(Σ) (u·u'x) dydz + (u·u'y) dzdx + (u·u'z) dxdy\n= ∭(Ω) [ (u'x)² + (u'y)² + (u'z)² + u·(u''xx + u''yy + u''zz) ] dv\n= ∭(Ω) |∇u|² dv + ∭(Ω) u·Δu dv\n```\n==易错提醒==：如果题目条件给了 $\\Delta u = 0$（调和函数）且边界上 $u|_{\\Sigma} = 0$，左边为 $0$，右边只剩 $\\iiint_{\\Omega} |\\nabla u|^2\\,\\mathrm{d}v = 0 \\implies \\nabla u \\equiv \\mathbf{0} \\implies u \\equiv C = 0$！这三行是数学一证明题的黄金脚手架！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：看到 $\\oiint_{\\Sigma} \\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S$ 里面写着 $\\mathrm{d}S$，就以为它是第一类曲面积分，拼命想把 $\\mathrm{d}S$ 化成 $\\sqrt{1+z_x'^2+z_y'^2}\\,\\mathrm{d}x\\mathrm{d}y$，根本想不到用高斯公式！",
+      "accurate_conclusion": "大错！$\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S = (\\nabla u \\cdot \\mathbf{n})\\,\\mathrm{d}S$ 本质上就是**伪装成第一类的第二类曲面积分**！只要看到 $\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S$ 或者 $(\\mathbf{F}\\cdot\\mathbf{n})\\,\\mathrm{d}S$ 出现在闭曲面上，第一反应永远是高斯公式化为拉普拉斯算子 $\\Delta u$ 的三重积分！",
+      "mnemonic": "外法向导乘dS，本质就是二类积；高斯一变拉普拉斯，乘积求导出梯度方。"
+    }
+  },
+  {
+    "id": "calc-surf-14",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "致命禁区：什么时候能“先代曲面方程”，什么时候绝对不能代！",
+    "difficulty": 4,
+    "frequency": "冷门陷阱",
+    "tags": ["先代后算禁区", "高频扣分坑", "概念辨析"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "被积函数中出现了与曲面方程完全吻合的式子，例如在球面 $\\Sigma: x^2+y^2+z^2=R^2$ 上积分 $\\oiint_{\\Sigma} (x^2+y^2+z^2)x\\,\\mathrm{d}y\\mathrm{d}z + \\dots$，让人极想先把 $x^2+y^2+z^2$ 替换成 $R^2$ 再用高斯公式。",
+      "direction_and_fallback": "核心铁律（**数学一最容易一念之差全盘归零的生死线**）：\n- **情景 1：直接投影法 / 转为第一类曲面积分** $\\implies$ **可以**提前代入曲面方程化简！（因为积分始终只发生在曲面 $\\Sigma$ 本身上。）\n- **情景 2：准备使用高斯公式（把面积分转成体内三重积分 $\\iiint_{\\Omega}$）** $\\implies$ **原则上绝对不能先代曲面方程再求偏导！**\n  - **唯一例外**：如果把整个因子替换成**纯常数**（例如球面上把 $x^2+y^2+z^2$ 换成常数 $R^2$ 提到积分号外）——等等，这其实**可以**！为什么？因为 $I_{\\Sigma}$ 在曲面上确实恒等于 $R^2 \\oiint_{\\Sigma} x\\,\\mathrm{d}y\\mathrm{d}z$，你是在对**新的光滑函数 $R^2 x$** 用高斯公式，它的边界值与原函数完全一致！",
+      "first_line_and_bounds": "等等！仔细分清**能代**与**绝不能代**的真正分水岭：\n1. **曲面积分本身（高斯公式之前）**：因为积分只在 $\\Sigma$ 上进行，只要替换后的新被积函数 $\\tilde{P}, \\tilde{Q}, \\tilde{R}$ 在整个区域 $\\Omega$ 内依然**一阶偏导连续**，且在**所有构成闭曲面的每一片**（含补面！）上都与原函数相等，则**可以替换**！\n2. **最常见的致命翻车（绝对不能代！）**：\n   - **翻车 A（开放曲面补面时乱代！）**：原曲面是半球 $z=\\sqrt{1-x^2-y^2}$，你把 $x^2+y^2+z^2$ 换成 $1$ 后，再补底面 $z=0$ 用高斯公式——==错了！因为底面 $z=0$ 上 $x^2+y^2+z^2 \\ne 1$！==（不过如果你只对原曲面 $\\Sigma$ 换成了常数 $1$，相当于你构造了一个新积分 $J = \\iint_{\\Sigma} 1\\cdot x\\,\\mathrm{d}y\\mathrm{d}z$，只要后续补底面时也统一用这个新函数 $1\\cdot x$ 来补并减去它，反而是对的！但很多人补底面时却用回了原函数，直接算崩！）\n   - **翻车 B（已进入高斯公式求完偏导后，对体内三重积分代入边界方程！）**：把 $\\iiint_{\\Omega} (x^2+y^2+z^2)\\,\\mathrm{d}v$ 里的 $x^2+y^2+z^2$ 替换成 $R^2$——==大错特错！球体内部 $x^2+y^2+z^2 < R^2$！==",
+      "stuck_steps_or_code": "最易卡壳点：==为什么有人在球面 $\\Sigma: x^2+y^2+z^2=R^2$ 上把 $(x^2+y^2+z^2)x\\,\\mathrm{d}y\\mathrm{d}z$ 先换成 $R^2 x\\,\\mathrm{d}y\\mathrm{d}z$ 再用高斯公式算对了，换一题却算错了？==\n**两题对比彻底打通任督二脉**：\n- **合法例子（闭曲面整体成立且无奇点）**：\n  在整球面 $\\Sigma: x^2+y^2+z^2=R^2$ 上，计算 $I = \\oiint_{\\Sigma} (x^2+y^2+z^2)(x\\,\\mathrm{d}y\\mathrm{d}z+y\\,\\mathrm{d}z\\mathrm{d}x+z\\,\\mathrm{d}x\\mathrm{d}y)$：\n  - 方法 1（直接高斯）：散度 $= 5(x^2+y^2+z^2)$，$\\iiint_{\\Omega} 5r^2\\,\\mathrm{d}v = 5\\cdot 4\\pi \\int_0^R r^4\\,\\mathrm{d}r = 4\\pi R^5$；\n  - 方法 2（先在闭曲面上换常数再高斯）：$I = R^2 \\oiint_{\\Sigma} (x\\,\\mathrm{d}y\\mathrm{d}z+\\dots) = R^2 \\cdot 3 \\cdot \\frac{4}{3}\\pi R^3 = \\boxed{4\\pi R^5}$！（完全相等，因为闭曲面上两积分本来就相等！）\n- **非法翻车例子（换完引入奇点或破坏连续性 / 体内乱代）**：\n  1. 绝不能把 $z$ 换成 $\\sqrt{R^2-x^2-y^2}$ 后对整球用高斯（下半球是负根号且赤道处不可导！）；\n  2. 绝不能在已经转成 $\\iiint_{\\Omega}$ 后代入边界方程 $x^2+y^2+z^2=R^2$！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：既然老师说“曲面积分里可以把曲面方程代进去”，那我在球面 $x^2+y^2+z^2=1$ 上用完高斯公式得到 $\\iiint_{\\Omega} (x^2+y^2+z^2)\\,\\mathrm{d}v$ 时，也可以顺手把 $x^2+y^2+z^2$ 代成 $1$ 算体积！",
+      "accurate_conclusion": "彻底算错！曲面方程只在**二维边界曲面 $\\Sigma$** 上成立，一旦套用高斯公式进入**三维内部区域 $\\Omega$**，边界方程立即失效（球内满足 $x^2+y^2+z^2 \\le 1$ 而不是 $=1$）！此外，在曲面上做代数替换后再用高斯，必须确保替换后的新函数在**整个闭曲面（含所有补面）上一致且在体内光滑无奇点**。",
+      "mnemonic": "面内可代体内禁，换完新函数须光滑；补面务必用同式，进到三重绝不代！"
+    }
+  },
+  {
+    "id": "calc-surf-15",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲面积分投影定号与高斯公式挖洞补面",
+    "title": "高斯公式之后最后一公里：三重积分秒选坐标系防卡壳",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": ["三重积分收尾", "先二后一", "柱球坐标定限"],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "已用高斯公式把第二类曲面积分化为了三重积分 $\\iiint_{\\Omega} f(x,y,z)\\,\\mathrm{d}v$，区域 $\\Omega$ 为旋转抛物面、圆锥、球体或偏心球体，最后一步积分上下限总容易算错或漏雅可比因子。",
+      "direction_and_fallback": "核心选型决策树（3 秒锁定最快坐标系）：\n1. **被积函数仅含 $z$（如 $f(z)$ 或常数）且水平截面 $D_z$ 面积易算** $\\implies$ 首选**先二后一（截面法）**：$\\int_a^b f(z)\\cdot S(z)\\,\\mathrm{d}z$；\n2. **区域含圆柱/抛物面/圆锥且被积函数含 $x^2+y^2$** $\\implies$ 首选**柱面坐标**（雅可比 $= r$）；\n3. **区域为球/球壳/球冠锥体且被积函数含 $x^2+y^2+z^2$** $\\implies$ 首选**球面坐标**（雅可比 $= r^2\\sin\\varphi$）。",
+      "first_line_and_bounds": "规范起手第一行（三大坐标系雅可比与定限红线）：\n- **先二后一**：\n$$\\iiint_{\\Omega} f(z)\\,\\mathrm{d}v = \\int_{z_{\\min}}^{z_{\\max}} f(z)\\,S(z)\\,\\mathrm{d}z$$\n- **柱面坐标**：$\\mathrm{d}v = r\\,\\mathrm{d}r\\mathrm{d}\\theta\\mathrm{d}z$（先定 $z$ 上下曲面 $z_1(r)\\to z_2(r)$，再投 $D_{xy}$）；\n- **球面坐标**：$x=r\\sin\\varphi\\cos\\theta,\\; y=r\\sin\\varphi\\sin\\theta,\\; z=r\\cos\\varphi$，$\\mathrm{d}v =$ ==$r^2\\sin\\varphi\\,\\mathrm{d}r\\mathrm{d}\\varphi\\mathrm{d}\\theta$==。",
+      "stuck_steps_or_code": "最易卡壳点：==偏心球面 $x^2+y^2+z^2 \\le 2Rz$ 与锥面 $z=\\sqrt{x^2+y^2}$ 交界的球坐标定限！==\n1. **偏心球面方程转球坐标**：\n   $x^2+y^2+z^2 = 2Rz \\iff r^2 = 2R(r\\cos\\varphi) \\iff$ ==$r = 2R\\cos\\varphi$==（$\\varphi \\in [0, \\frac{\\pi}{2}]$，绝不是 $[0, \\pi]$！因为整个球都在 $z\\ge 0$ 上半空间）。\n2. **圆锥 $z = \\sqrt{x^2+y^2}$ 转球坐标**：\n   $r\\cos\\varphi = r\\sin\\varphi \\iff \\tan\\varphi = 1 \\iff$ ==$\\varphi = \\frac{\\pi}{4}$==（若为 $z = \\sqrt{3(x^2+y^2)}$，则 $\\cot\\varphi = \\sqrt{3} \\implies \\varphi = \\frac{\\pi}{6}$！）。\n3. **高频救命简化**：遇到偏心球体算 $\\iiint_{\\Omega} (x^2+y^2+z^2)\\,\\mathrm{d}v$ 且不涉锥面时，**平移坐标**令 $z = z' + R$ 把球心移回原点，再利用奇偶性消去 $2Rz'$ 项，比硬算 $\\int_0^{\\pi/2} \\cos^5\\varphi\\sin\\varphi\\,\\mathrm{d}\\varphi$ 快一倍！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：圆锥 $z = \\sqrt{3(x^2+y^2)}$ 斜率是 $\\sqrt{3}$，对应 $60^\\circ$，所以球坐标里极角 $\\varphi$ 的上限是 $\\frac{\\pi}{3}$！而且球坐标体积微元经常随手写成 $r\\sin\\varphi\\,\\mathrm{d}r\\mathrm{d}\\varphi\\mathrm{d}\\theta$。",
+      "accurate_conclusion": "两个高频送分坑！\n1. 球坐标的 $\\varphi$ 是**与 $+z$ 轴的夹角**（不是与 $xOy$ 平面的仰角！）。锥面 $z = \\sqrt{3}\\rho$ 仰角是 $60^\\circ$，所以与 $z$ 轴的夹角 $\\varphi = 90^\\circ - 60^\\circ = \\frac{\\pi}{6}$！\n2. 球坐标雅可比行列式是 **$r^2\\sin\\varphi$**（$r$ 有平方，量纲必须是长度的三次方：$r^2\\cdot\\mathrm{d}r$）！",
+      "mnemonic": "截面易算先二一，球微元r方乘正弦；φ角是与z轴夹，莫把仰角当φ限。"
+    }
+  }
+]

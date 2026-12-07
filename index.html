@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="2027考研408与数学一冲刺分步急救PWA：大题三阶脚手架 + 细微坑点翻转对照，适配手机竖屏单手操作。">
+  <meta name="theme-color" content="#F7F5F0" id="meta-theme-color">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="2027冲刺急救">
+  <title>2027 考研 408 &amp; 数学一 · 冲刺分步急救</title>
+
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon.svg">
+
+  <!-- KaTeX math rendering -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <!-- Highlight.js syntax highlighting (with built-in offline fallback in app.js) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.10.0/highlight.min.js" crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Compact Sticky Header -->
+    <header class="top-bar">
+      <div class="brand-block">
+        <div class="brand-row">
+          <h1 class="app-title">2027 冲刺急救</h1>
+          <span class="badge-tag">408 · 数一</span>
+        </div>
+        <div class="progress-summary" id="progress-summary" aria-live="polite">
+          <span class="progress-text" id="progress-text">正在加载题库…</span>
+          <div class="mini-progress-track" aria-hidden="true">
+            <div class="mini-progress-fill" id="mini-progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="btn-drawer" aria-label="打开题目目录与统计" title="题目目录与统计">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" y1="6" x2="20" y2="6"></line>
+            <line x1="4" y1="12" x2="15" y2="12"></line>
+            <line x1="4" y1="18" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        <button type="button" class="icon-btn" id="btn-theme" aria-label="切换护眼深色/浅色主题" title="切换护眼深色/浅色">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Compact Filter Strip (Subject + Mastery Status) -->
+    <section class="filter-strip" aria-label="科目与掌握状态筛选">
+      <div class="chip-row subject-row" id="subject-filters" role="tablist" aria-label="科目筛选"></div>
+      <div class="status-row-wrap">
+        <div class="chip-row status-row" id="status-filters" role="tablist" aria-label="掌握状态筛选">
+          <button type="button" class="status-chip is-active" data-status="all" id="filter-status-all">全部</button>
+          <button type="button" class="status-chip" data-status="unmastered" id="filter-status-unmastered">未掌握</button>
+          <button type="button" class="status-chip" data-status="stuck" id="filter-status-stuck">易卡壳</button>
+          <button type="button" class="status-chip" data-status="mastered" id="filter-status-mastered">已斩杀</button>
+        </div>
+        <button type="button" class="shuffle-btn" id="btn-shuffle" title="随机打乱当前筛选队列" aria-label="随机打乱当前队列">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+          <span>乱序</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Scrollable Study Stage -->
+    <main class="card-stage" id="card-stage">
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <h2 class="empty-title" id="empty-title">当前筛选条件下暂无卡片</h2>
+        <p class="empty-desc" id="empty-desc">切换其他科目或掌握状态，或等待后续定时任务扩充该专题。</p>
+        <button type="button" class="reset-filter-btn" id="btn-reset-filters">查看全部可用卡片</button>
+      </div>
+
+      <article class="study-card" id="study-card" hidden>
+        <!-- Card Meta + Mode Switcher -->
+        <div class="card-header">
+          <div class="card-meta-top">
+            <div class="meta-badges">
+              <span class="subject-pill" id="card-subject">操作系统</span>
+              <span class="freq-pill" id="card-freq">高频大题</span>
+            </div>
+            <span class="card-counter" id="card-counter">1 / 15</span>
+          </div>
+
+          <p class="card-topic" id="card-topic">专题名称</p>
+          <h2 class="card-title" id="card-title">卡片标题</h2>
+
+          <!-- Interactive Mode Switcher -->
+          <div class="mode-switch" id="mode-switch" role="tablist" aria-label="卡片交互模式">
+            <button type="button" class="mode-tab is-active" data-mode="scaffold" id="mode-tab-scaffold" role="tab" aria-selected="true">
+              大题脚手架
+            </button>
+            <button type="button" class="mode-tab" data-mode="trap" id="mode-tab-trap" role="tab" aria-selected="false">
+              细微坑点对比
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode A: Scaffold (3-click progressive reveal) -->
+        <div class="mode-panel scaffold-panel" id="scaffold-panel">
+          <div class="step-track" id="step-track" aria-label="脚手架展开进度">
+            <button type="button" class="step-node is-done" data-step="0">
+              <span class="step-dot">0</span>
+              <span class="step-label">题干特征</span>
+            </button>
+            <span class="step-line"></span>
+            <button type="button" class="step-node" data-step="1">
+              <span class="step-dot">1</span>
+              <span class="step-label">破题保底</span>
+            </button>
+            <span class="step-line"></span>
+            <button type="button" class="step-node" data-step="2">
+              <span class="step-dot">2</span>
+              <span class="step-label">起手边界</span>
+            </button>
+            <span class="step-line"></span>
+            <button type="button" class="step-node" data-step="3">
+              <span class="step-dot">3</span>
+              <span class="step-label">卡壳/代码</span>
+            </button>
+          </div>
+
+          <div class="scaffold-blocks" id="scaffold-blocks">
+            <section class="scaffold-block is-visible" id="scaffold-step-0" data-step="0">
+              <div class="block-label">
+                <span class="block-index">①</span>
+                <span>题干典型特征</span>
+                <span class="block-hint">默想思路，轻点下方逐步解锁</span>
+              </div>
+              <div class="rich-content" id="content-step-0"></div>
+            </section>
+
+            <section class="scaffold-block" id="scaffold-step-1" data-step="1" hidden>
+              <div class="block-label">
+                <span class="block-index">②</span>
+                <span>破题方向与暴力保底思路</span>
+              </div>
+              <div class="rich-content" id="content-step-1"></div>
+            </section>
+
+            <section class="scaffold-block" id="scaffold-step-2" data-step="2" hidden>
+              <div class="block-label">
+                <span class="block-index">③</span>
+                <span>规范起手第一行与边界条件</span>
+              </div>
+              <div class="rich-content" id="content-step-2"></div>
+            </section>
+
+            <section class="scaffold-block is-critical" id="scaffold-step-3" data-step="3" hidden>
+              <div class="block-label">
+                <span class="block-index">④</span>
+                <span>易卡壳计算变形 / 核心代码</span>
+              </div>
+              <div class="rich-content" id="content-step-3"></div>
+            </section>
+          </div>
+
+          <div class="tap-hint-bar" id="scaffold-tap-hint">
+            <span>轻点空白区或底部主按钮展开下一步</span>
+          </div>
+        </div>
+
+        <!-- Mode B: Trap Flip Card -->
+        <div class="mode-panel trap-panel" id="trap-panel" hidden>
+          <div class="flip-stage" id="flip-stage">
+            <div class="trap-face trap-front" id="trap-front">
+              <div class="trap-badge is-danger">考场常见错误直觉 / 陷阱题干</div>
+              <div class="rich-content trap-body" id="content-trap-front"></div>
+              <div class="flip-prompt">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 1l4 4-4 4"></path>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <path d="M7 23l-4-4 4-4"></path>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+                <span>先在脑中判断正误，轻点卡片翻转看防坑结论</span>
+              </div>
+            </div>
+
+            <div class="trap-face trap-back" id="trap-back" hidden>
+              <div class="trap-badge is-safe">准确结论与原理解析</div>
+              <div class="rich-content trap-body" id="content-trap-back"></div>
+              <div class="mnemonic-box">
+                <span class="mnemonic-label">一句话防坑口诀</span>
+                <p class="mnemonic-text" id="content-trap-mnemonic"></p>
+              </div>
+              <div class="flip-prompt">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 1l4 4-4 4"></path>
+                  <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                  <path d="M7 23l-4-4 4-4"></path>
+                  <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                </svg>
+                <span>轻点翻回正面陷阱题干</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tags Footer -->
+        <div class="card-tags" id="card-tags"></div>
+      </article>
+    </main>
+
+    <!-- Fixed One-Hand Thumb Dock -->
+    <footer class="thumb-dock" id="thumb-dock">
+      <div class="mastery-bar" role="group" aria-label="标记本题掌握状态">
+        <button type="button" class="mastery-btn" data-mark="unmastered" id="btn-mark-unmastered">
+          <span class="status-dot dot-unmastered"></span>
+          <span>未掌握</span>
+        </button>
+        <button type="button" class="mastery-btn" data-mark="stuck" id="btn-mark-stuck">
+          <span class="status-dot dot-stuck"></span>
+          <span>易卡壳</span>
+        </button>
+        <button type="button" class="mastery-btn" data-mark="mastered" id="btn-mark-mastered">
+          <span class="status-dot dot-mastered"></span>
+          <span>已斩杀</span>
+        </button>
+      </div>
+
+      <div class="nav-action-row">
+        <button type="button" class="nav-btn" id="btn-prev" aria-label="上一题">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+
+        <button type="button" class="primary-cta" id="btn-primary-action">
+          展开第 1 步：破题方向
+        </button>
+
+        <button type="button" class="nav-btn" id="btn-next" aria-label="下一题">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Slide-over Catalog & Stats Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="题目目录与学习统计" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <h2 class="drawer-title">冲刺目录与进度</h2>
+        <p class="drawer-sub" id="drawer-sub">本地自动保存于浏览器 localStorage</p>
+      </div>
+      <button type="button" class="icon-btn" id="btn-close-drawer" aria-label="关闭目录">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-stats" id="drawer-stats">
+      <div class="stat-cell">
+        <span class="stat-val" id="stat-total">0</span>
+        <span class="stat-key">总卡片</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-val is-unmastered" id="stat-unmastered">0</span>
+        <span class="stat-key">未掌握</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-val is-stuck" id="stat-stuck">0</span>
+        <span class="stat-key">易卡壳</span>
+      </div>
+      <div class="stat-cell">
+        <span class="stat-val is-mastered" id="stat-mastered">0</span>
+        <span class="stat-key">已斩杀</span>
+      </div>
+    </div>
+
+    <div class="drawer-search-wrap">
+      <input type="search" class="drawer-search" id="drawer-search" placeholder="搜索题干、考点、信号量、高斯公式…" autocomplete="off">
+    </div>
+
+    <div class="drawer-list" id="drawer-list"></div>
+
+    <div class="drawer-footer">
+      <div class="source-status" id="source-status"></div>
+      <button type="button" class="danger-link-btn" id="btn-reset-progress">清空本地学习进度</button>
+    </div>
+  </aside>
+
+  <!-- Toast feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
