@@ -343,6 +343,9 @@ html[data-theme="dark"] .subject-chip.is-active {
 
 .status-chip {
   flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   padding: 4px 10px;
   border-radius: 8px;
   font-size: 12px;
@@ -352,10 +355,20 @@ html[data-theme="dark"] .subject-chip.is-active {
   transition: all 0.15s ease;
 }
 
+.status-chip .chip-count {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .status-chip.is-active {
   background: var(--bg-subtle);
   color: var(--text-primary);
   font-weight: 600;
+}
+
+.status-chip.is-active .chip-count {
+  color: var(--text-primary);
 }
 
 .shuffle-btn {
@@ -911,6 +924,55 @@ html[data-theme="dark"] .step-node.is-done .step-dot {
   border-radius: 999px;
 }
 
+.card-footer-row {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-hairline);
+}
+
+.card-skip-btn {
+  align-self: flex-end;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  transition: all 0.15s ease;
+}
+
+.card-skip-btn:hover {
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: transparent;
+}
+
+.card-skip-btn:active {
+  transform: scale(0.96);
+}
+
+.card-skip-btn.is-restore {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+.card-skip-btn.is-restore:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .card-skip-btn.is-restore:hover {
+  color: #0b1615;
+}
+
 /* ==========================================================================
    Empty State
    ========================================================================== */
@@ -1257,12 +1319,25 @@ html[data-theme="dark"] .primary-cta {
   border: 1px solid var(--border-hairline);
 }
 
-.danger-link-btn {
+.drawer-footer-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.danger-link-btn,
+.restore-link-btn {
   align-self: flex-start;
   font-size: 12px;
   font-weight: 600;
   color: var(--danger);
   padding: 4px 2px;
+}
+
+.restore-link-btn {
+  color: var(--accent-text);
 }
 
 /* ==========================================================================

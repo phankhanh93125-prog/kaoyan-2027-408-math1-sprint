@@ -1,8 +1,9 @@
 # 2027 考研 408 & 数学一 · 冲刺分步急救 PWA
 
+> **在线访问（GitHub Pages）**：https://phankhanh93125-prog.github.io/kaoyan-2027-408-math1-sprint/
+
 纯前端手机竖屏单手急救网页应用，专为 **2027 考研计算机 408（数据结构 / 计组 / 操作系统 / 计网）** 与 **数学一（高数 / 线代 / 概率论）** 冲刺阶段设计。
 
-- **在线访问（GitHub Pages）**：https://phankhanh93125-prog.github.io/kaoyan-2027-408-math1-sprint/
 - **考点进度清单**：查看 [`SYLLABUS_TODO.md`](./SYLLABUS_TODO.md)（共 35 个细分专题，支持定时任务持续增量扩充）
 
 ## 核心特性
@@ -18,4 +19,4 @@
    - `data/math_calculus.json`（高等数学）
    - `data/math_linear.json`（线性代数）
    - `data/math_prob.json`（概率论与数理统计）
-   学习进度（未掌握 / 易卡壳 / 已斩杀）自动保存至浏览器 `localStorage`。
+   学习进度（未掌握 / 易卡壳 / 已斩杀）与跳过列表（`hiddenIds`，支持顶部「已跳过题型」随时恢复）均自动保存至浏览器 `localStorage`。

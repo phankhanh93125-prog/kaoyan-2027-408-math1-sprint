@@ -14,8 +14,8 @@
 
 ## 二、408 · 数据结构与操作系统（`data/ds_os.json`）
 
-- [ ] 数据结构：链表原地逆置/快慢指针与栈队列循环判空满边界 -> data/ds_os.json
-- [ ] 数据结构：二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换 -> data/ds_os.json
+- [x] 数据结构：链表原地逆置/快慢指针与栈队列循环判空满边界 -> data/ds_os.json
+- [x] 数据结构：二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换 -> data/ds_os.json
 - [ ] 数据结构：图的最短路径(Dijkstra/Floyd)、拓扑排序与AOE关键路径活动余量 -> data/ds_os.json
 - [ ] 数据结构：KMP算法next与nextval手算及模式匹配比较次数边界 -> data/ds_os.json
 - [ ] 数据结构：平衡二叉树(AVL)旋转、红黑树插入染色与B/B+树分裂合并冷门细节 -> data/ds_os.json

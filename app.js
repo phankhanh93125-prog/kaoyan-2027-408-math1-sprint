@@ -23,7 +23,8 @@
   const STORAGE_KEYS = {
     progress: 'kaoyan2027_progress_v1',
     theme: 'kaoyan2027_theme_v1',
-    prefs: 'kaoyan2027_prefs_v1'
+    prefs: 'kaoyan2027_prefs_v1',
+    hiddenIds: 'hiddenIds'
   };
 
   const STATUS_LABELS = {
@@ -37,6 +38,7 @@
     filteredCards: [],
     sourceStats: [],
     progress: {}, // { [cardId]: 'unmastered' | 'stuck' | 'mastered' }
+    hiddenIds: [], // string[] stored in localStorage['hiddenIds']
     subjectFilter: '全部',
     statusFilter: 'all',
     searchQuery: '',
@@ -61,6 +63,7 @@
       'btn-theme',
       'subject-filters',
       'status-filters',
+      'hidden-count',
       'btn-shuffle',
       'card-stage',
       'empty-state',
@@ -96,6 +99,8 @@
       'content-trap-back',
       'content-trap-mnemonic',
       'card-tags',
+      'btn-skip-card',
+      'btn-skip-card-text',
       'thumb-dock',
       'btn-mark-unmastered',
       'btn-mark-stuck',
@@ -114,6 +119,7 @@
       'drawer-list',
       'source-status',
       'btn-reset-progress',
+      'btn-restore-hidden',
       'toast'
     ];
     ids.forEach((id) => {
@@ -136,11 +142,27 @@
     }
 
     try {
+      const savedHidden = localStorage.getItem(STORAGE_KEYS.hiddenIds);
+      if (savedHidden) {
+        const parsedHidden = JSON.parse(savedHidden);
+        if (Array.isArray(parsedHidden)) {
+          state.hiddenIds = Array.from(
+            new Set(parsedHidden.filter((id) => typeof id === 'string' || typeof id === 'number').map(String))
+          );
+        }
+      }
+    } catch (_) {
+      state.hiddenIds = [];
+    }
+
+    try {
       const savedPrefs = localStorage.getItem(STORAGE_KEYS.prefs);
       if (savedPrefs) {
         const prefs = JSON.parse(savedPrefs);
         if (prefs.subjectFilter) state.subjectFilter = prefs.subjectFilter;
-        if (prefs.statusFilter) state.statusFilter = prefs.statusFilter;
+        if (['all', 'unmastered', 'stuck', 'mastered', 'hidden'].includes(prefs.statusFilter)) {
+          state.statusFilter = prefs.statusFilter;
+        }
         if (prefs.currentMode === 'scaffold' || prefs.currentMode === 'trap') {
           state.currentMode = prefs.currentMode;
         }
@@ -153,6 +175,14 @@
   function saveProgress() {
     try {
       localStorage.setItem(STORAGE_KEYS.progress, JSON.stringify(state.progress));
+    } catch (_) {
+      // ignore storage quota errors
+    }
+  }
+
+  function saveHiddenIds() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.hiddenIds, JSON.stringify(state.hiddenIds));
     } catch (_) {
       // ignore storage quota errors
     }
@@ -302,6 +332,10 @@
   function getCardStatus(cardId) {
     const st = state.progress[cardId];
     return st === 'stuck' || st === 'mastered' ? st : 'unmastered';
+  }
+
+  function isCardHidden(cardId) {
+    return state.hiddenIds.includes(cardId);
   }
 
   /* ========================================================================
@@ -518,10 +552,16 @@
     const query = state.searchQuery.trim().toLowerCase();
 
     let list = state.allCards.filter((card) => {
-      if (state.subjectFilter !== '全部' && card.subject !== state.subjectFilter) {
-        return false;
+      const hidden = isCardHidden(card.id);
+      if (state.statusFilter === 'hidden') {
+        if (!hidden) return false;
+      } else {
+        if (hidden) return false;
+        if (state.statusFilter !== 'all' && getCardStatus(card.id) !== state.statusFilter) {
+          return false;
+        }
       }
-      if (state.statusFilter !== 'all' && getCardStatus(card.id) !== state.statusFilter) {
+      if (state.subjectFilter !== '全部' && card.subject !== state.subjectFilter) {
         return false;
       }
       if (query) {
@@ -570,12 +610,18 @@
      Rendering UI
      ======================================================================== */
   function renderGlobalProgress() {
-    const total = state.allCards.length;
+    let total = 0;
     let mastered = 0;
     let stuck = 0;
     let unmastered = 0;
+    let hiddenCount = 0;
 
     state.allCards.forEach((card) => {
+      if (isCardHidden(card.id)) {
+        hiddenCount += 1;
+        return;
+      }
+      total += 1;
       const st = getCardStatus(card.id);
       if (st === 'mastered') mastered += 1;
       else if (st === 'stuck') stuck += 1;
@@ -590,11 +636,24 @@
     dom['stat-unmastered'].textContent = String(unmastered);
     dom['stat-stuck'].textContent = String(stuck);
     dom['stat-mastered'].textContent = String(mastered);
+
+    if (dom['hidden-count']) {
+      dom['hidden-count'].textContent = String(hiddenCount);
+    }
+    if (dom['btn-restore-hidden']) {
+      dom['btn-restore-hidden'].hidden = hiddenCount === 0;
+    }
   }
 
   function renderSubjectFilters() {
+    const showOnlyHidden = state.statusFilter === 'hidden';
     const counts = {};
+    let totalCount = 0;
+
     state.allCards.forEach((card) => {
+      const hidden = isCardHidden(card.id);
+      if (showOnlyHidden ? !hidden : hidden) return;
+      totalCount += 1;
       counts[card.subject] = (counts[card.subject] || 0) + 1;
     });
 
@@ -605,7 +664,7 @@
 
     dom['subject-filters'].innerHTML = subjects
       .map((subj) => {
-        const count = subj === '全部' ? state.allCards.length : counts[subj] || 0;
+        const count = subj === '全部' ? totalCount : counts[subj] || 0;
         const active = state.subjectFilter === subj ? 'is-active' : '';
         const empty = count === 0 && subj !== '全部' ? 'is-empty' : '';
         return (
@@ -644,6 +703,13 @@
       if (state.allCards.length === 0) {
         dom['empty-title'].textContent = '题库数据为空或加载失败';
         dom['empty-desc'].textContent = '请检查 data/ 目录下的 JSON 文件是否已就绪。';
+      } else if (state.statusFilter === 'hidden') {
+        dom['empty-title'].textContent =
+          state.subjectFilter === '全部'
+            ? '暂无已跳过的卡片'
+            : `“${state.subjectFilter}”下暂无已跳过的卡片`;
+        dom['empty-desc'].textContent =
+          '点击任意卡片底部的“这类题已不需要 / 彻底跳过”后，卡片会立即隐藏并归档到这里，可随时恢复。';
       } else {
         dom['empty-title'].textContent = `“${state.subjectFilter}”下暂无符合条件的卡片`;
         dom['empty-desc'].textContent =
@@ -685,6 +751,22 @@
     dom['card-tags'].innerHTML = card.tags
       .map((t) => `<span class="tag-pill">#${escapeHtml(t)}</span>`)
       .join('');
+
+    // Render skip / restore button on the card
+    const hidden = isCardHidden(card.id);
+    if (dom['btn-skip-card'] && dom['btn-skip-card-text']) {
+      dom['btn-skip-card'].classList.toggle('is-restore', hidden);
+      dom['btn-skip-card-text'].textContent = hidden
+        ? '恢复本题型（移出已跳过）'
+        : '这类题已不需要 / 彻底跳过';
+      dom['btn-skip-card'].setAttribute(
+        'aria-label',
+        hidden ? '恢复本题型到正常题库' : '这类题已不需要，彻底跳过并隐藏该卡片'
+      );
+      dom['btn-skip-card'].title = hidden
+        ? '恢复该卡片至正常学习队列'
+        : '这类题已不需要，点击彻底跳过并隐藏';
+    }
 
     if (state.currentMode === 'scaffold' && card.scaffold) {
       dom['scaffold-panel'].hidden = false;
@@ -809,13 +891,14 @@
     dom['drawer-list'].innerHTML = list
       .map((card, idx) => {
         const st = getCardStatus(card.id);
+        const hiddenTag = isCardHidden(card.id) ? '已跳过 · ' : '';
         const currentClass = idx === state.currentIndex ? 'is-current' : '';
         return (
           `<button type="button" class="drawer-item ${currentClass}" data-jump-index="${idx}">` +
             `<span class="status-dot dot-${st} drawer-item-dot"></span>` +
             `<span class="drawer-item-body">` +
               `<div class="drawer-item-title">${idx + 1}. ${escapeHtml(card.title)}</div>` +
-              `<div class="drawer-item-meta">${escapeHtml(card.subject)} · ${escapeHtml(STATUS_LABELS[st])} · ${escapeHtml(card.frequency)}</div>` +
+              `<div class="drawer-item-meta">${escapeHtml(card.subject)} · ${hiddenTag}${escapeHtml(STATUS_LABELS[st])} · ${escapeHtml(card.frequency)}</div>` +
             `</span>` +
           `</button>`
         );
@@ -884,6 +967,37 @@
     showToast(`已标记为「${STATUS_LABELS[status]}」`);
   }
 
+  function toggleSkipCard() {
+    const card = state.filteredCards[state.currentIndex];
+    if (!card) return;
+
+    if (isCardHidden(card.id)) {
+      state.hiddenIds = state.hiddenIds.filter((id) => id !== card.id);
+      saveHiddenIds();
+      applyFilters(false);
+      showToast('已恢复该卡片到正常题库');
+    } else {
+      if (!state.hiddenIds.includes(card.id)) {
+        state.hiddenIds.push(card.id);
+      }
+      saveHiddenIds();
+      applyFilters(false);
+      showToast('已彻底跳过（可在顶部“已跳过题型”恢复）');
+    }
+  }
+
+  function restoreAllHiddenCards() {
+    if (!state.hiddenIds.length) return;
+    if (!window.confirm('确认恢复全部已跳过的卡片到正常题库吗？')) return;
+    state.hiddenIds = [];
+    saveHiddenIds();
+    if (state.statusFilter === 'hidden') {
+      state.statusFilter = 'all';
+    }
+    applyFilters(true);
+    showToast('已恢复全部已跳过卡片');
+  }
+
   function openDrawer() {
     dom['drawer-backdrop'].hidden = false;
     dom['drawer'].classList.add('is-open');
@@ -927,6 +1041,14 @@
       const btn = e.target.closest('.status-chip');
       if (!btn) return;
       state.statusFilter = btn.dataset.status;
+      if (state.statusFilter === 'hidden' && state.subjectFilter !== '全部') {
+        const hasHiddenInSubject = state.allCards.some(
+          (c) => isCardHidden(c.id) && c.subject === state.subjectFilter
+        );
+        if (!hasHiddenInSubject) {
+          state.subjectFilter = '全部';
+        }
+      }
       applyFilters(true);
     });
 
@@ -991,6 +1113,10 @@
       }
     });
 
+    if (dom['btn-skip-card']) {
+      dom['btn-skip-card'].addEventListener('click', toggleSkipCard);
+    }
+
     // Bottom Dock controls
     dom['btn-primary-action'].addEventListener('click', handlePrimaryAction);
     dom['btn-prev'].addEventListener('click', () => stepNavigate(-1));
@@ -1026,6 +1152,10 @@
       applyFilters(false);
       showToast('已清空本地学习进度');
     });
+
+    if (dom['btn-restore-hidden']) {
+      dom['btn-restore-hidden'].addEventListener('click', restoreAllHiddenCards);
+    }
 
     // Horizontal Swipe Gestures for One-Hand Navigation
     dom['card-stage'].addEventListener(

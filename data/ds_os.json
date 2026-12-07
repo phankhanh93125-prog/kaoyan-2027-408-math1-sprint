@@ -7,7 +7,12 @@
     "title": "生产者-消费者模型与 P/V 次序死锁铁律",
     "difficulty": 3,
     "frequency": "必考母题",
-    "tags": ["PV操作", "同步互斥", "临界区", "408真题母题"],
+    "tags": [
+      "PV操作",
+      "同步互斥",
+      "临界区",
+      "408真题母题"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干出现“共享缓冲区容量为 $N$”、“A 类进程不断放入产品、B 类进程不断取出消费”或“流水线相邻两工序经由有界缓冲衔接”，且对缓冲区读写须互斥。",
@@ -29,7 +34,11 @@
     "title": "多类物品水果盘模型（容量=1 vs 容量=N 边界）",
     "difficulty": 3,
     "frequency": "高频大题",
-    "tags": ["多生产者多消费者", "水果盘", "互斥省略边界"],
+    "tags": [
+      "多生产者多消费者",
+      "水果盘",
+      "互斥省略边界"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干出现“共享盘子容量为 $N$（或 1），父亲只放苹果、母亲只放橘子，儿子只吃橘子、女儿只吃苹果”等多类资源共用同一容量上限的场景。",
@@ -51,7 +60,11 @@
     "title": "读者-写者问题：读者优先 vs 读写公平（防写者饥饿）",
     "difficulty": 4,
     "frequency": "必考母题",
-    "tags": ["读者写者", "写者饥饿", "计数信号量模板"],
+    "tags": [
+      "读者写者",
+      "写者饥饿",
+      "计数信号量模板"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干出现“允许多个 A 类进程同时读/同时过桥，但 B 类进程必须独占，A 与 B 互斥”，且追问“如何防止 B 类进程饥饿（读写公平）”。",
@@ -73,7 +86,11 @@
     "title": "哲学家进餐问题：防死锁三种标准方案与最优代码",
     "difficulty": 3,
     "frequency": "高频大题",
-    "tags": ["哲学家进餐", "死锁预防", "AND型互斥"],
+    "tags": [
+      "哲学家进餐",
+      "死锁预防",
+      "AND型互斥"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干出现“$N$ 个进程围成一圈，每个进程需要同时占有左右两份相邻临界资源（筷子/工具/相邻路段）”且明确要求“避免死锁”。",
@@ -95,7 +112,11 @@
     "title": "吸烟者问题（单生产者供应多种组合资源）",
     "difficulty": 3,
     "frequency": "高频大题",
-    "tags": ["组合资源", "同步唤醒", "单生产者多消费者"],
+    "tags": [
+      "组合资源",
+      "同步唤醒",
+      "单生产者多消费者"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干出现“一个供应者每次随机提供三种材料中的两种（组合 A/B/C），三个消费者分别缺对应两种材料，消费完后再通知供应者放下一批”。",
@@ -117,7 +138,11 @@
     "title": "理发师睡眠问题（有界等待 + 满员直接离开）",
     "difficulty": 4,
     "frequency": "高频大题",
-    "tags": ["理发师问题", "条件分支PV", "共享计数锁"],
+    "tags": [
+      "理发师问题",
+      "条件分支PV",
+      "共享计数锁"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干出现“有 $N$ 张等候椅，顾客来时若有空椅就坐下等待叫号，**若无空椅则直接离开（不阻塞）**；无顾客时服务员休眠”。",
@@ -139,7 +164,11 @@
     "title": "单行道/独木桥双向互斥（同向并发、异向互斥）",
     "difficulty": 4,
     "frequency": "高频大题",
-    "tags": ["独木桥", "对称读者写者", "同向并发"],
+    "tags": [
+      "独木桥",
+      "对称读者写者",
+      "同向并发"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干出现“一座窄桥/一条单行道，允许同方向多辆车同时通行，但南北两个方向不能同时上桥”，常附带“防止某一方向长期饥饿”或“桥上最多同时容纳 $K$ 辆车”。",
@@ -161,7 +190,11 @@
     "title": "408真题母题：缓冲区奇偶数并发计数（精准唤醒）",
     "difficulty": 3,
     "frequency": "必考母题",
-    "tags": ["408真题2009", "奇偶分流", "条件V操作"],
+    "tags": [
+      "408真题2009",
+      "奇偶分流",
+      "条件V操作"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干出现“进程 P1 生成随机正整数通过 `put()` 放入容量为 $N$ 的缓冲区；P2 调用 `getodd()` 仅取奇数并统计；P3 调用 `geteven()` 仅取偶数并统计”（2009年 408 真题经典原型）。",
@@ -183,7 +216,11 @@
     "title": "408真题母题：前驱图（DAG）多进程同步标准套路",
     "difficulty": 2,
     "frequency": "必考母题",
-    "tags": ["前驱图", "408真题2017/2020/2022", "DAG同步"],
+    "tags": [
+      "前驱图",
+      "408真题2017/2020/2022",
+      "DAG同步"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干给出多个并发进程/线程（如 A、B、C、D、E）以及它们之间严格的执行先后依赖关系（如“E 必须在 B 和 C 都完成后执行，B、C 必须在 A 完成后执行”）。",
@@ -205,7 +242,11 @@
     "title": "408真题母题：博物馆限流单向门 & 银行取号叫号",
     "difficulty": 3,
     "frequency": "高频大题",
-    "tags": ["408真题2011/2013", "双层资源嵌套", "取号叫号"],
+    "tags": [
+      "408真题2011/2013",
+      "双层资源嵌套",
+      "取号叫号"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干出现两类高频 408 真题变体：\n1) 博物馆最多容纳 500 人，出入口仅一扇门且每次只允许 1 人通过（2013 风格）；\n2) 银行有 1 台取号机、10 个空座位、多名营业员，顾客取号等座位再等叫号（2011 风格）。",
@@ -227,7 +268,11 @@
     "title": "数量差约束模型（A与B件数差不超过M与K）",
     "difficulty": 4,
     "frequency": "高频压轴",
-    "tags": ["差值约束", "不等式转信号量", "压轴变体"],
+    "tags": [
+      "差值约束",
+      "不等式转信号量",
+      "压轴变体"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干出现不等式约束：“仓库存有 A、B 两类零件，要求任意时刻库存满足 $-K \\le \\text{num}(A) - \\text{num}(B) \\le M$”（例如：A 比 B 至多多 $M$ 件，B 比 A 至多多 $K$ 件）。",
@@ -249,7 +294,11 @@
     "title": "信号量物理含义与取值范围极限计算",
     "difficulty": 2,
     "frequency": "冷门陷阱",
-    "tags": ["信号量取值范围", "阻塞队列", "408选择题高频"],
+    "tags": [
+      "信号量取值范围",
+      "阻塞队列",
+      "408选择题高频"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干出现“系统中有 $n$ 个进程共享某类资源，信号量 $S$ 初值为 $k$（或某段并发代码中有若干 P/V 操作），问运行过程中 $S$ 的取值范围、当前等待进程数或最大并发进程数”。",
@@ -271,7 +320,11 @@
     "title": "最小不死锁资源数公式（鸽巢原理极限边界）",
     "difficulty": 2,
     "frequency": "必考母题",
-    "tags": ["死锁边界", "鸽巢原理", "408高频计算"],
+    "tags": [
+      "死锁边界",
+      "鸽巢原理",
+      "408高频计算"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干出现“系统有 $n$ 个并发进程，各自最多需要 $k_i$（或统一需要 $k$）个同类不可剥夺资源，问至少需要多少个资源才能保证绝不死锁（或最多多少个进程不会死锁）”。",
@@ -293,7 +346,11 @@
     "title": "银行家算法安全序列手算与不安全状态辨析",
     "difficulty": 3,
     "frequency": "必考母题",
-    "tags": ["银行家算法", "安全序列", "死锁避免"],
+    "tags": [
+      "银行家算法",
+      "安全序列",
+      "死锁避免"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干给出进程矩阵 `Max`、`Allocation`（或 `Need`）和向量 `Available`，要求判断当前状态是否安全、写出所有安全序列，或判断进程 $P_i$ 发出请求 `Request_i` 后系统是否批准分配。",
@@ -315,7 +372,11 @@
     "title": "资源分配图（RAG）化简判死锁与环路充要条件陷阱",
     "difficulty": 3,
     "frequency": "冷门陷阱",
-    "tags": ["资源分配图", "死锁检测", "环路充要条件"],
+    "tags": [
+      "资源分配图",
+      "死锁检测",
+      "环路充要条件"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干给出进程圆圈与资源方框（方框内有若干圆点代表同类资源实例数），带“进程→资源（请求边）”与“资源→进程（分配边）”，要求判断是否死锁或判断“图中有环是否必死锁”。",
@@ -327,6 +388,811 @@
       "wrong_intuition": "考场直觉：死锁的四个必要条件里有一条是“循环等待”，所以只要在资源分配图里找到了一个闭环，系统就一定死锁了！",
       "accurate_conclusion": "错！**多实例资源图中，有环不一定死锁**！当同类资源存在多个实例时，环外的一个未阻塞进程运行结束并释放该类资源实例，就能打破环内进程的等待。因此：无环必无死锁；单实例时“有环 $\\iff$ 死锁”；多实例时必须用**资源分配图化简法**判定，有环只是必要条件。",
       "mnemonic": "无环必不死，单点有环必死锁；多点有环先化简，环外释放能破局。"
+    }
+  },
+  {
+    "id": "ds-list-01",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "顺序表按位插入/删除边界与平均移动次数",
+    "difficulty": 2,
+    "frequency": "基础必拿",
+    "tags": [
+      "顺序表",
+      "插入删除",
+      "时间复杂度",
+      "408基础选择"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干考察长为 $n$ 的顺序表在第 $i$ 个位序（$1$-based）插入或删除元素，询问合法范围、循环移动方向或等概率下的平均移动次数。",
+      "direction_and_fallback": "核心思路：**紧盯“位序 $i$ 从 1 开始、数组下标从 0 开始”的差 1 关系**，并区分插入有 $n+1$ 个空位、删除只有 $n$ 个元素。\n- **插入平均移动次数**：$\\frac{1}{n+1}\\sum_{k=0}^{n} k = \\frac{n}{2}$；\n- **删除平均移动次数**：$\\frac{1}{n}\\sum_{k=0}^{n-1} k = \\frac{n-1}{2}$。\n- **保底思路**：代一个小表长 $n=3$，手算每个位置移动次数再求平均，10 秒绝不背错公式。",
+      "first_line_and_bounds": "规范起手必须先写合法性与判满/判空检查：\n1. **插入位置合法范围**：$1 \\le i \\le L.\\text{length} + 1$（允许插在表尾之后！），且需判满 `L.length >= MaxSize`；\n2. **删除位置合法范围**：$1 \\le i \\le L.\\text{length}$（不能删空位）。",
+      "stuck_steps_or_code": "最易卡壳点：==插入必须**从后往前**移动（防止覆盖未移动数据），删除必须**从前往后**移动！==\n```c\nbool ListInsert(SqList &L, int i, ElemType e) {\n  if (i < 1 || i > L.length + 1) return false; // 位序非法\n  if (L.length >= MaxSize) return false;       // 表满\n  for (int j = L.length; j >= i; j--) {        // 从后往前搬移\n    L.data[j] = L.data[j - 1];\n  }\n  L.data[i - 1] = e;                           // 第 i 位对应下标 i-1\n  L.length++;\n  return true;\n}\n\nbool ListDelete(SqList &L, int i, ElemType &e) {\n  if (i < 1 || i > L.length) return false;     // 位序非法\n  e = L.data[i - 1];                           // 先保存被删元素\n  for (int j = i; j < L.length; j++) {         // 从前往后前移\n    L.data[j - 1] = L.data[j];\n  }\n  L.length--;\n  return true;\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：长度为 $n$ 的顺序表一共有 $n$ 个元素，所以插入和删除在等概率下平均移动的元素个数应该都是 $\\frac{n}{2}$ 或都是 $\\frac{n-1}{2}$！",
+      "accurate_conclusion": "错！插入有 $n+1$ 个合法插入位置（含第 $n+1$ 个表尾位置，移动 0 次），分子是 $\\frac{n(n+1)}{2}$，除以 $n+1$ 得 $\\frac{n}{2}$；删除只有 $n$ 个合法位置，分子是 $\\frac{(n-1)n}{2}$，除以 $n$ 得 $\\frac{n-1}{2}$！两者相差 $\\frac{1}{2}$。",
+      "mnemonic": "插有n加一空位，平均移动二分之n；删只有n个元素，平均移动n减一除二。"
+    }
+  },
+  {
+    "id": "ds-list-02",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "带头结点 vs 不带头结点单链表的判空与操作统一",
+    "difficulty": 2,
+    "frequency": "基础必拿",
+    "tags": [
+      "单链表",
+      "头结点",
+      "边界判空",
+      "408基础"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干或代码大题要求对单链表进行插入、删除、合并或遍历，需要判断空表条件以及函数参数是否需要传引用 `&L`。",
+      "direction_and_fallback": "核心对比：\n- **带头结点 `L`**：头结点不存有效数据（有时可用于存表长），首个有效结点是 `L->next`；**判空条件为 `L->next == NULL`**。\n- **不带头结点 `L`**：`L` 直接指向第一个数据结点；**判空条件为 `L == NULL`**。\n- **保底思路**：408 算法大题**若未声明，默认按带头结点单链表处理**，写 `LNode *p = L->next;` 即可统一第 1 个结点与后续结点的操作逻辑。",
+      "first_line_and_bounds": "规范起手第一行：\n1. 带头结点按位插入找第 $i-1$ 个结点时，循环起点为 `LNode *p = L; int j = 0;`（将头结点视为第 $0$ 个结点，插入第 $1$ 位也能统一找到前驱 `L`）；\n2. 不带头结点在 $i=1$ 插入或删除首结点时，==必须特判 `i == 1` 并修改头指针 `L` 本身==（函数形参必须写 `LinkList &L`）。",
+      "stuck_steps_or_code": "最易卡壳点：==带头结点遍历数据结点时指针起点是 `L->next`，而寻找删除前驱时起点是 `L`！==\n```c\n// 带头结点：判断为空表\nbool IsEmptyWithHead(LinkList L) {\n  return L->next == NULL;\n}\n\n// 带头结点：按位查找第 i 个结点（i=0 返回头结点，i>=1 返回第 i 个数据结点）\nLNode* GetElem(LinkList L, int i) {\n  if (i < 0) return NULL;\n  LNode *p = L;\n  int j = 0;\n  while (p != NULL && j < i) {\n    p = p->next;\n    j++;\n  }\n  return p;\n}\n```\n注意：`GetElem(L, i - 1)` 配合前驱判断，就能把第 $1$ 位和中间位的插入删除写进同一段代码里，不再漏判头指针改变。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：带头结点只是为了方便遍历，对时间复杂度、指针修改和空表判断没影响，写 `if (L == NULL) return;` 就足够判空了。",
+      "accurate_conclusion": "错！对带头结点的单链表，`L` 本身永远指向头结点而不为 `NULL`！若只写 `if (L == NULL)`，空表会直接穿透进循环，访问 `L->next->data` 引发空指针崩溃；正确判空条件必须是 `L->next == NULL`。",
+      "mnemonic": "有头判空Lnext空，无头判空L为空；有头操作全统一，无头首删必改L。"
+    }
+  },
+  {
+    "id": "ds-list-03",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "单链表头插法与尾插法建表防断链铁律",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "头插法",
+      "尾插法",
+      "防断链",
+      "单链表建表"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求按输入序列建立单链表、实现链式逆序重排，或将两个有序链表原地归并为一个有序链表（归并通常用尾插法保持原序或头插法逆序）。",
+      "direction_and_fallback": "核心口诀：\n- **头插法**：新结点永远插在头结点 `L` 之后，**生成链表的顺序与输入顺序相反**（天生自带逆置效果）；\n- **尾插法**：额外维护一个尾指针 `r` 始终指向当前最后一个结点，**生成链表的顺序与输入顺序一致**。\n- **保底思路**：所有链表改链题在写指针赋值前，先在草稿纸画 3 个方框连箭头，写完两句立刻检查“谁的 `next` 先被改了，改之前有没有被保存”。",
+      "first_line_and_bounds": "规范起手第一行：\n- 头插法初始化：`L = (LinkList)malloc(sizeof(LNode)); L->next = NULL;`（==必须先置 `L->next = NULL`==，否则成野指针！）；\n- 尾插法初始化：`L = (LinkList)malloc(sizeof(LNode)); L->next = NULL; LNode *r = L;`（尾指针初始指向头结点）。",
+      "stuck_steps_or_code": "最易卡壳点：==头插两行顺序写反会成自环丢链；尾插结束后漏写 `r->next = NULL` 会导致遍历越界！==\n```c\n// 头插法插入新结点 s 到头结点 L 之后\ns->next = L->next;   // 1. 先连后继（保住原链表）\nL->next = s;         // 2. 再改前驱（连上新结点）\n\n// 尾插法插入新结点 s 到尾指针 r 之后\nr->next = s;         // 1. 原表尾指向 s\ns->next = NULL;      // 2. 新表尾置空\nr = s;               // 3. 尾指针后移\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：往头结点 `L` 后面插入新结点 `s`，把头结点指向 `s` 再把 `s` 指向后面，写成 `L->next = s; s->next = L->next;` 逻辑挺顺畅的。",
+      "accurate_conclusion": "彻底断链并死循环！第一句 `L->next = s` 执行后，`L->next` 已经变成了 `s`，原有后续结点的地址彻底丢失；第二句 `s->next = L->next` 等价于 `s->next = s`，形成自己指自己的死环！必须先连 `s->next = L->next` 再改 `L->next = s`。",
+      "mnemonic": "头插先连后继再改头，顺序颠倒成死环；尾插随手置空尾指针，保序归并全靠它。"
+    }
+  },
+  {
+    "id": "ds-list-04",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "单链表原地逆置双模板：头插法 vs 三指针迭代法",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "原地逆置",
+      "三指针",
+      "头插逆置",
+      "408大题高频模块"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求**原地（空间复杂度 $O(1)$）**反转整个单链表，或者反转单链表的后半段（如 2019 408 链表重排大题核心子步骤）。",
+      "direction_and_fallback": "核心两套稳妥方案：\n1. **头插逆置法（带头结点首选）**：先拆下头结点令 `p = L->next; L->next = NULL;`，再把 `p` 沿链表逐个用头插法插回 `L` 后面；\n2. **三指针就地反转法（不带头结点或局部子段反转首选）**：维护 `pre = NULL, cur = head, nxt`，逐个将 `cur->next = pre` 翻转箭头。\n- **保底思路**：题目有头结点就用**头插逆置法**，代码最短最稳；只给某段子链首指针就用**三指针法**。",
+      "first_line_and_bounds": "规范起手与边界：\n- 使用头插逆置法时，第一句必写：\n  `LNode *p = L->next, *q; L->next = NULL;`\n- 空表或单结点表（`L->next == NULL` 或 `L->next->next == NULL`）在上述模板下都能安全运行，无崩溃风险。",
+      "stuck_steps_or_code": "最易卡壳点：==断链前忘记用临时指针 `q` 保存 `p->next`，或者忘记写 `L->next = NULL` 导致原首结点和次结点互指形成环！==\n```c\n// 模板一：带头结点原地逆置（头插法）\nvoid ReverseList_HeadInsert(LinkList L) {\n  LNode *p = L->next;\n  LNode *q;\n  L->next = NULL;          // 关键：先摘空头结点，防止原首结点形成环\n  while (p != NULL) {\n    q = p->next;           // 关键：先暂存下一结点\n    p->next = L->next;\n    L->next = p;\n    p = q;\n  }\n}\n\n// 模板二：三指针原地逆置（无头结点或从 head 开始的局部链表，返回新表头）\nLNode* ReverseList_ThreePtr(LNode *head) {\n  LNode *pre = NULL, *cur = head, *nxt = NULL;\n  while (cur != NULL) {\n    nxt = cur->next;       // 1. 存后继\n    cur->next = pre;       // 2. 改指向\n    pre = cur;             // 3. pre 前移\n    cur = nxt;             // 4. cur 前移\n  }\n  return pre;              // 循环结束时 cur 为 NULL，pre 指向新表头\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：用头插法逆置单链表 `L`，直接 `p = L->next; while (p) { q = p->next; p->next = L->next; L->next = p; p = q; }`，反正 `L->next` 一直在更新，不用专门置 `NULL` 吧？",
+      "accurate_conclusion": "必成死环！第一轮 `p` 就是原来的第 1 个结点，若未提前执行 `L->next = NULL`，那么 `p->next = L->next` 就是让第 1 个结点指向它自己（`p->next = p`）！后面输出链表时会无限卡死在首结点！",
+      "mnemonic": "头插逆置先置空，断链之前先存q；三指针法返pre，画图检查不成环。"
+    }
+  },
+  {
+    "id": "ds-list-05",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "快慢指针模板：找链表中间结点与倒数第 k 个结点",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "快慢指针",
+      "2009真题",
+      "倒数第k个结点",
+      "中间结点"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求**只遍历链表一次**（$O(n)$ 时间、$O(1)$ 空间），查找链表中间结点，或查找链表倒数第 $k$ 个结点（2009 年 408 真题第一道算法大题原型）。",
+      "direction_and_fallback": "核心双指针技巧：\n1. **找中间结点**：`fast` 每次走 2 步，`slow` 每次走 1 步；\n2. **找倒数第 $k$ 个结点**：`p` 和 `q` 初始都指首元结点 `L->next`，让 `p` 先走 $k$ 步（用计数器控制即可，无需拆两段循环），之后 `p` 和 `q` 同步各走 1 步，当 `p == NULL` 时 `q` 正好指向倒数第 $k$ 个！\n- **暴力保底思路**：若考试卡在单遍扫描边界，先遍历一遍求长度 `len`，再从头走 `len - k` 步，时间仍是 $O(n)$，也能拿 10 至 12 分保底分！",
+      "first_line_and_bounds": "规范起手与边界检查：\n- 查找倒数第 $k$ 个结点必须检查 `if (k <= 0 || L == NULL) return 0;`，且若链表总长不足 $k$（`count < k`），返回 `0` 表示查找失败；\n- 快慢指针循环条件必须把 `fast != NULL` 写在 `fast->next != NULL` **前面**（利用 `&&` 短路求值防空指针异常）。",
+      "stuck_steps_or_code": "最易卡壳点：==偶数长度链表找中间结点时，“下中位”还是“上中位”取决于 `while` 条件！==\n```c\n// 1. 找中间结点（奇数返回正中；偶数4个结点返回第3个“下中位”）\nLNode* FindMid(LinkList L) {\n  LNode *slow = L->next, *fast = L->next;\n  while (fast != NULL && fast->next != NULL) {\n    slow = slow->next;\n    fast = fast->next->next;\n  }\n  return slow;\n}\n\n// 2. 查找倒数第 k 个结点（2009年 408 真题：单遍扫描，成功返回1并输出，失败返回0）\nint Search_k(LinkList list, int k) {\n  if (k <= 0 || list == NULL) return 0;\n  LNode *p = list->next, *q = list->next;\n  int count = 0;\n  while (p != NULL) {\n    if (count < k) {\n      count++;           // p 先走满 k 步期间，q 保持不动\n    } else {\n      q = q->next;       // p、q 保持间距 k 同步后移\n    }\n    p = p->next;\n  }\n  if (count < k) return 0;   // 关键边界：总长度不足 k\n  printf(\"%d\", q->data);\n  return 1;\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：为了让 `p` 和 `q` 拉开距离 `k`，我先用 `for (int i=0; i<k; i++) p = p->next;` 让 `p` 先走 $k$ 步，接着再 `while (p != NULL)` 同步走，不用判 `p` 提前变 `NULL`。",
+      "accurate_conclusion": "危险！如果链表长度小于 $k$（例如只有 3 个结点却查倒数第 5 个），`for` 循环里 `p` 已经变成 `NULL` 还在继续执行 `p = p->next` 直接崩溃！必须在 `for` 循环内部加上 `if (p == NULL) return 0;`，或直接使用单循环计数器写法并在最后判断 `count < k`。",
+      "mnemonic": "快走两步慢一步，判空务必放前头；倒数第k先走k，莫忘判短防空指针。"
+    }
+  },
+  {
+    "id": "ds-list-06",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "双指针同步对齐法找两链表公共后缀起点（2012真题）",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "公共结点",
+      "2012真题",
+      "双指针对齐",
+      "单链表"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出两个带头结点的单链表 `str1` 和 `str2`（如单词存储），它们在某一结点之后共享相同的物理存储后缀（Y 字形结构），要求找出**共同后缀的起始结点**。",
+      "direction_and_fallback": "核心思路：**算长度差 + 长链先走对齐 + 同步判指针地址相等**。\n1. 分别遍历 `str1` 和 `str2` 算出表长 `m` 和 `n`；\n2. 让长表指针先走 `|m - n|` 步，使两指针到表尾的距离完全相等；\n3. 两指针同步后移，第一个满足 **`p == q`** 的结点即为公共后缀起始位置。\n- **保底思路**：408 允许写出求表长辅助函数 `Length(LinkList L)` 再调用，分步写逻辑清晰最不易漏分。",
+      "first_line_and_bounds": "规范起手第一行：\n- 先写 `int Length(LinkList L)` 计算有效结点个数；\n- 用 `LNode *p = str1->next, *q = str2->next;` 跳过头结点开始对齐；\n- 若两表根本没有公共后缀，循环同步走到 `NULL` 结束，返回 `NULL`。",
+      "stuck_steps_or_code": "最易卡壳点：==判定公共结点的条件必须是指针地址相等 `p == q`，绝不能写成数据域相等 `p->data == q->data`！==\n```c\nint Length(LinkList L) {\n  int len = 0;\n  LNode *p = L->next;\n  while (p != NULL) {\n    len++;\n    p = p->next;\n  }\n  return len;\n}\n\nLNode* FindCommonSuffix(LinkList str1, LinkList str2) {\n  int m = Length(str1);\n  int n = Length(str2);\n  LNode *p = str1->next;\n  LNode *q = str2->next;\n  while (m > n) { p = p->next; m--; }   // str1 更长则 p 先走\n  while (n > m) { q = q->next; n--; }   // str2 更长则 q 先走\n  while (p != NULL && p != q) {         // 比较指针地址 p != q\n    p = p->next;\n    q = q->next;\n  }\n  return p;                             // 无公共后缀时 p 为 NULL\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：两个单词 `loading` 和 `being` 公共后缀是 `ing`，所以在同步遍历的 `while` 条件里应该比较字符内容 `p->data != q->data`。",
+      "accurate_conclusion": "大错特错！题目明说是“共享存储空间”的物理公共结点，不同位置的字母也可能恰好相同（比如两个单词开头或中间有同字母但指针并不相连）。公共后缀起点是物理地址首次重合的结点，必须判断 **`p == q`**！",
+      "mnemonic": "先求两长求差值，长链先走再齐步；共用节点看地址，p等于q非data。"
+    }
+  },
+  {
+    "id": "ds-list-07",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "单链表删结点不跳过与绝对值去重模板（2015真题）",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "链表删除",
+      "2015真题",
+      "空间换时间",
+      "前驱指针"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求从单链表中删除满足条件的所有结点（如值等于 `x` 的结点，或 2015 年 408 真题“保留绝对值首次出现的结点，删除后续绝对值重复的结点，且已知 $|\\text{data}| \\le n$”）。",
+      "direction_and_fallback": "核心建模：**前驱站位法 + 空间换时间辅助数组**。\n- 由于单链表删除结点 `q` 必须知道它的前驱 `p`，最简洁的写法是让工作指针 `p` 站在前驱上，考察 **`q = p->next`**；\n- 若要求 $O(m)$ 时间去重且值域有限 $|\\text{data}| \\le n$，立刻申请长为 **`n + 1`** 的辅助数组 `visited` 记录是否出现过！\n- **保底思路**：实在忘记辅助数组动态分配语法时，可用 `int visited[n + 1]` 并在开头清零（说明清楚），或者双循环暴力对比保底拿基本结构分。",
+      "first_line_and_bounds": "规范起手与边界：\n1. `int *visited = (int *)malloc(sizeof(int) * (n + 1));` 并全部初始化为 `0`（或直接 `calloc(n + 1, sizeof(int))`）；\n2. `LNode *p = L;`（从头结点开始，`p` 始终充当待检结点 `q = p->next` 的前驱）；\n3. 函数返回前记得 `free(visited);` 体现良好工程习惯。",
+      "stuck_steps_or_code": "最易卡壳点：==删除 `q` 之后，`p` 绝不能后移 `p = p->next`，否则会漏检紧挨着的下一个结点！==\n```c\nvoid RemoveDupAbs(LinkList L, int n) {\n  int *visited = (int *)calloc(n + 1, sizeof(int));\n  LNode *p = L;\n  while (p->next != NULL) {\n    LNode *q = p->next;\n    int val = q->data >= 0 ? q->data : -q->data;\n    if (visited[val] == 0) {\n      visited[val] = 1;       // 首次出现，保留并后移 p\n      p = p->next;\n    } else {\n      p->next = q->next;      // 已出现：摘除 q 并释放，p 原地不动\n      free(q);\n    }\n  }\n  free(visited);\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：题干给了绝对值不超过 $n$，那辅助数组大小直接申请 `n`（即 `malloc(sizeof(int) * n)`），而且每次 `while` 循环末尾习惯性写一句 `p = p->next;` 多工整。",
+      "accurate_conclusion": "两个经典扣分坑！\n1. 数组下标从 `0` 到 `n` 一共需要 **`n + 1`** 个单元，开大小 `n` 在 `|data| == n` 时直接数组越界！\n2. 当发生删除操作时，`p->next` 已经自动更新成了原本的下下个结点，如果此时还把 `p` 往后移一步，就会直接跳过新上来的 `p->next` 导致连续重复结点删不干净！",
+      "mnemonic": "绝对值不超过n开n加一，删除用p探pnext；删完p原地不动，保留才把p后移。"
+    }
+  },
+  {
+    "id": "ds-list-08",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "链表分段交错重排与回文检测三步曲（2019真题）",
+    "difficulty": 4,
+    "frequency": "高频大题",
+    "tags": [
+      "2019真题",
+      "快慢指针",
+      "链表合并",
+      "回文链表"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求将链表 $a_1 \\to a_2 \\to a_3 \\to a_4 \\to a_5 \\to a_6$ 原地重排为首尾交错顺序 $a_1 \\to a_6 \\to a_2 \\to a_5 \\to a_3 \\to a_4$（2019 年 408 真题），或用 $O(1)$ 空间判断单链表是否为回文串。",
+      "direction_and_fallback": "核心三段式脚手架（把大题拆成 3 个纯熟基本功，步骤分稳拿）：\n1. **快慢指针找中点 `p`**：令前半段含 $\\lceil n/2 \\rceil$ 个结点；\n2. **原地逆置后半段**：以 `p->next` 为起点逆置后半段（用头插法插回 `p` 之后或三指针反转），并**把前后两段彻底断开**；\n3. **交错归并 / 逐对比较**：从前半段首节点 `s` 和后半段首节点 `r` 各取一个交替串起（或对比 `data` 是否一致）。",
+      "first_line_and_bounds": "规范起手与边界检查：\n- 快慢指针从头结点 `p = L, q = L` 出发时，写出：\n  `while (q->next != NULL) { p = p->next; q = q->next; if (q->next != NULL) q = q->next; }`\n  这样无论是奇数还是偶数长度，后半段起点 `p->next` 的长度始终 $\\le$ 前半段长度，绝不会越界！\n- 逆置后半段后**务必保证前半段末尾置 `NULL`**！",
+      "stuck_steps_or_code": "最易卡壳点：==后半段拆出逆置后，若忘记断开前半段末尾 `p->next = NULL`，最后合并时链表会首尾成环死循环！==\n```c\nvoid ReorderList(LinkList L) {\n  if (L == NULL || L->next == NULL) return;\n  LNode *p = L, *q = L;\n  while (q->next != NULL) {      // 1. 找中点 p（偶数个时停在前一半末尾）\n    p = p->next;\n    q = q->next;\n    if (q->next != NULL) q = q->next;\n  }\n  LNode *r = p->next;            // 后半段首元结点\n  p->next = NULL;                // 关键：彻底切断前后两段\n  // 2. 三指针原地逆置后半段 r\n  LNode *pre = NULL, *cur = r, *nxt;\n  while (cur != NULL) {\n    nxt = cur->next;\n    cur->next = pre;\n    pre = cur;\n    cur = nxt;\n  }\n  r = pre;                       // r 现指向逆置后的后半段首结点\n  // 3. 交错合并前半段 s 与后半段 r\n  LNode *s = L->next;\n  while (r != NULL) {\n    nxt = r->next;               // 暂存 r 的后继\n    r->next = s->next;           // r 插到 s 后面\n    s->next = r;\n    s = r->next;                 // s 跳到原前半段的下一个\n    r = nxt;\n  }\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：合并交错链表的时候只需要 `while (s != NULL && r != NULL)`，不用把前半段末尾 `p->next = NULL` 断开，反正 `r` 先走完循环就结束了。",
+      "accurate_conclusion": "大错！如果不提前写 `p->next = NULL`，前半段最后一个结点 `p` 的 `next` 依然连着原链表中点后面的结点（它恰好是逆置后半段的最后一个结点 `tail_r`）！在合并最后一个 `r` 结点时执行 `r->next = s->next` 就会把它自己指回自己或指成环！",
+      "mnemonic": "重排回文三步走：快慢找中必断链，后半逆置再交替，暂存后继不成环。"
+    }
+  },
+  {
+    "id": "ds-list-09",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "双链表插入与删除指针修改次序（先连后断防丢链）",
+    "difficulty": 2,
+    "frequency": "基础必拿",
+    "tags": [
+      "双链表",
+      "指针顺序",
+      "408基础选择"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "选择/填空题给出带指针域 `prior`、`next` 的双链表，要求写出在结点 `p` 之后插入 `s`（或删除 `p` 的后继 `q`）的正确赋值语句顺序。",
+      "direction_and_fallback": "核心铁律：**先把新结点 `s` 的前后指针接好，并让原后继指回 `s`，最后一步才改 `p->next = s`！**\n- 因为 `p->next` 是通往后面整个链表的唯一入口，只要还没改 `p->next`，原后继就永远不会丢失！\n- **保底思路**：选择题四个选项对比时，一眼先找 **`p->next = s` 这一句在哪里**——只要它排在 `s->next = p->next` 或 `p->next->prior = s` 之前，该选项直接排除！",
+      "first_line_and_bounds": "规范起手与非循环边界：\n- 对于**非循环双链表**，执行 `p->next->prior = s` 前**必须确保 `p->next != NULL`**（尾插时 `p->next` 为空，不能直接解引用 `prior`）；\n- 对于**循环双链表**，`p->next` 永不为空（表尾的 `next` 是头结点），无需判空即可直接写 4 句。",
+      "stuck_steps_or_code": "最易卡壳点：==`p->next = s` 绝不能早于 `s->next = p->next` 和 `p->next->prior = s` 执行！==\n```c\n// 1. 在 p 之后插入结点 s（非循环双链表安全写法）\ns->next = p->next;             // 第1步：先连 s 的后继\nif (p->next != NULL) {\n  p->next->prior = s;          // 第2步：原后继的前驱改指 s\n}\ns->prior = p;                  // 第3步：连 s 的前驱\np->next = s;                   // 第4步（必须最后）：断开并改 p->next\n\n// 2. 删除 p 的后继结点 q\nLNode *q = p->next;\nif (q != NULL) {\n  p->next = q->next;\n  if (q->next != NULL) {\n    q->next->prior = p;\n  }\n  free(q);\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：为了在 `p` 后面插入 `s`，顺着从左往右的视觉顺序写：`p->next = s; s->prior = p; s->next = p->next; p->next->prior = s;` 多直观。",
+      "accurate_conclusion": "第一句就把 `p->next` 覆盖成了 `s`！后面再写 `s->next = p->next` 等于让 `s->next` 指向 `s` 自己，原来的后半段链表彻底丢失且内存泄漏！只要记住“**改 `p->next` 放最后**”就能秒杀一切顺序选择题。",
+      "mnemonic": "双链插入四句话，pnext修改放最后；非循环要判后继空，否则解引用必报错。"
+    }
+  },
+  {
+    "id": "ds-list-10",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "循环单/双链表与仅设尾指针时的 O(1) 操作选型",
+    "difficulty": 2,
+    "frequency": "基础必拿",
+    "tags": [
+      "循环链表",
+      "尾指针",
+      "时间复杂度",
+      "408高频选择"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "选择题询问：“对长度为 $n$ 的链表，若最常执行的操作是删除表尾结点 / 在表头表尾插入 / 查找前驱，应选用哪种链表结构才能达到 $O(1)$ 时间复杂度？”",
+      "direction_and_fallback": "核心对照结论（408 选择题送分考点）：\n1. **仅设头指针 `L` 的循环单链表**：表头插删 $O(1)$，找表尾需要从头走到尾 **$O(n)$**；\n2. **仅设尾指针 `R` 的循环单链表**：表头（`R->next`）插删、表尾（`R`）插入都是 **$O(1)$**，==但**删除表尾结点 `R` 依然是 $O(n)$**==（因为单链表无法在 $O(1)$ 内找到 `R` 的前驱！）；\n3. **带头结点的循环双链表 `L`**：表头（`L->next`）与表尾（`L->prior`）的插入和删除**全部都是 $O(1)$**！",
+      "first_line_and_bounds": "循环链表判空与边界条件（带头结点）：\n- 循环单链表（设头指针 `L`）：空表条件 `L->next == L`；\n- 循环单链表（设尾指针 `R`）：空表条件 `R->next == R`（此时 `R == L`）；\n- 循环双链表（设头指针 `L`）：空表条件 `L->next == L && L->prior == L`。",
+      "stuck_steps_or_code": "最易卡壳点：==“仅设尾指针 `R` 的循环单链表，删除最后一个结点是 $O(1)$ 还是 $O(n)$？”==\n- **答案是 $O(n)$**！虽然你手里直接拿着尾指针 `R`，但删除 `R` 必须修改 `R` 的**前驱结点 `pre`** 的 `next` 指针（令 `pre->next = R->next` 并把尾指针更新为 `R = pre`），单向链只能从 `R->next` 绕一圈找到 `pre`，耗时 $O(n)$！\n- **同理对比**：如果问“最常做**链式队列**（表尾入、表头出）且只用单链表”，选**仅设尾指针的循环单链表**就能实现入队出队全 $O(1)$（无需删尾！）；若还要**删表尾**，必须选**带头结点的循环双链表**。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：既然已经专门设了指向最后一个结点的尾指针 `R`，那删除表尾元素直接操作 `R` 不就是 $O(1)$ 吗？",
+      "accurate_conclusion": "错！拿到 `R` 只代表能找到尾结点本身，但单链表删除一个结点**必须知道它的直接前驱**。要找 `R` 的前驱只能沿着 `R->next` 走完整个链表，时间复杂度为 $O(n)$！只有循环双链表能通过 `L->prior->prior` 在 $O(1)$ 内拿到尾结点的前驱。",
+      "mnemonic": "尾指单环头尾插O1，删尾找不到前驱仍On；删尾想O1选循环双，队列仅尾指单环足矣。"
+    }
+  },
+  {
+    "id": "ds-list-11",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "顺序栈 top=-1 与 top=0 及共享栈的判空判满边界",
+    "difficulty": 2,
+    "frequency": "基础必拿",
+    "tags": [
+      "顺序栈",
+      "共享栈",
+      "边界条件",
+      "408基础选择"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出顺序栈数组 `S.data[0..MaxSize-1]` 或两栈共享数组 `data[0..MaxSize-1]`，询问栈顶指针初值、判满条件、出栈/入栈自增自减顺序或元素个数表达式。",
+      "direction_and_fallback": "核心两套标准对比（审题第一秒先确认 `top` 初始指向哪里！）：\n1. **方式 A（`top = -1`，王道/408 默认最常用）**：`top` 指向**当前栈顶元素**。\n   - 判空：`top == -1`；判满：`top == MaxSize - 1`；元素数：`top + 1`；\n   - 入栈：`data[++top] = x`（**先加后写**）；出栈：`x = data[top--]`（**先读后减**）。\n2. **方式 B（`top = 0`）**：`top` 指向**下一个可插入的空位置**。\n   - 判空：`top == 0`；判满：`top == MaxSize`；元素数：`top`；\n   - 入栈：`data[top++] = x`（**先写后加**）；出栈：`x = data[--top]`（**先减后读**）。",
+      "first_line_and_bounds": "两栈共享顺序存储空间边界（0 号栈从左向右长，1 号栈从右向左长）：\n- 初始空栈：`top0 = -1`，`top1 = MaxSize`；\n- 0 号栈判空：`top0 == -1`；1 号栈判空：`top1 == MaxSize`；\n- **公共栈满条件**：==`top0 + 1 == top1`==（即 `top1 - top0 == 1`，两栈顶指针紧挨着！）。",
+      "stuck_steps_or_code": "最易卡壳点：==`++top` 与 `top++` 写反会导致覆盖栈顶元素或读到未初始化垃圾值！==\n```c\n// 共享栈入栈操作（stackNum = 0 或 1）\nbool PushShared(SharedStack &S, int stackNum, ElemType x) {\n  if (S.top0 + 1 == S.top1) return false;    // 栈满：两栈顶相邻\n  if (stackNum == 0) {\n    S.data[++S.top0] = x;                    // 0号栈向右生长\n  } else if (stackNum == 1) {\n    S.data[--S.top1] = x;                    // 1号栈向左生长（先减后写）\n  } else {\n    return false;\n  }\n  return true;\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：共享栈的两端分别往中间压栈，当两个栈顶指针撞到一起 `top0 == top1` 时才算栈满；或者栈从 `top = MaxSize` 向下生长时栈满也是 `top == 0`。",
+      "accurate_conclusion": "全错！\n1. 因为 `top0` 和 `top1` 都指向各自的**栈顶实有元素**，若等到 `top0 == top1` 就说明最后压入的元素把对方栈顶元素直接覆盖了！正确判满条件是 **`top0 + 1 == top1`**。\n2. 若题干改成单栈从数组高端 `MaxSize` 向下生长（空栈 `top = MaxSize`），则元素存在 `[top .. MaxSize-1]`，判满是 `top == 0` 而不是 `top == -1`。",
+      "mnemonic": "负一指栈顶先加后写，零指空位先写后加；共享相邻即满栈，top0加一等于top1。"
+    }
+  },
+  {
+    "id": "ds-list-12",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "合法出栈序列手算判定与卡特兰数计数公式",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "出栈序列",
+      "卡特兰数",
+      "栈的性质",
+      "408必考选择"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出入栈顺序（如 $1, 2, 3, 4, 5$ 或 $a, b, c, d$），询问四个选项中哪个不可能是合法的出栈序列，或者询问总共有多少种不同的合法出栈序列、最少需要多大容量的栈。",
+      "direction_and_fallback": "核心两招秒杀：\n1. **合法性 3 秒口算判别法**：对于出栈序列中的任意一个元素 $x$，**在 $x$ 之后出栈的所有比 $x$ 更早入栈（即编号比 $x$ 小）的元素，必须严格按降序排列**！只要发现任意一组三个元素满足 $a < b < c$ 且出栈顺序为“先出 $c$、再出 $a$、最后出 $b$”，立刻判定**非法**！\n2. **卡特兰数计数公式**（$n$ 个不同元素按顺序进栈）：\n$$C_n = \\frac{1}{n+1}\\binom{2n}{n}$$",
+      "first_line_and_bounds": "考场常考卡特兰数速记表（建议直接记住前 5 项，计算 0 失误）：\n- $n = 1 \\implies 1$\n- $n = 2 \\implies 2$\n- $n = 3 \\implies 5$\n- $n = 4 \\implies 14$\n- $n = 5 \\implies 42$\n**变体边界**：如果题干明确“某一个元素必须第几个出栈”，或者“先全部入栈完毕再出栈”，不能直接套卡特兰数，需分段模拟！",
+      "stuck_steps_or_code": "最易卡壳点：==问“进栈序列 $1,2,3,4$，给定合法出栈序列 $3,2,4,1$，最少需要多大容量的栈？”以及“问某特定位置元素能否取到某值”==\n1. **最小栈容量求法**（一步不错手推法）：\n   - 出 `3` 前：进 `1, 2, 3`（当前深度 **3**），出 `3`（剩 `1, 2`）；\n   - 出 `2`（剩 `1`）；\n   - 出 `4` 前：进 `4`（当前深度 **2**），出 `4`（剩 `1`）；\n   - 出 `1`（栈空）。\n   - 过程中出现过的最大深度为 ==**3**==，故栈容量至少为 `3`。\n2. **固定首元素非法变形**：如入栈 $1,2,3,4,5$，出栈若第 1 个出 `4`，那么 `1,2,3` 此时全在栈内，后续只要 `1,2,3` 保持 `3` 在 `2` 前、`2` 在 `1` 前即可（`5` 可随时插在中间）。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：只要元素出栈序列整体看上去有升有降就行；或者把 $n=4$ 个元素算成 $4! = 24$ 种出栈顺序，忘了限制条件。",
+      "accurate_conclusion": "错！栈只能后进先出，一旦较大元素 $c$ 出栈，当时已压在它底下的所有较小元素在栈内已经锁死了相对顺序（大的在顶、小的在底），不可能出现小元素反而先于中等元素弹出！总数是卡特兰数 $C_4 = 14$，绝不是全排列 $24$。",
+      "mnemonic": "先出大号后小降，大后先小后中必非法；n个入栈卡特兰，一二五十四四十二。"
+    }
+  },
+  {
+    "id": "ds-list-13",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "中缀转后缀表达式手工步骤与后缀求值操作数顺序",
+    "difficulty": 3,
+    "frequency": "高频大题",
+    "tags": [
+      "逆波兰式",
+      "中缀转后缀",
+      "表达式求值",
+      "栈的应用"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出中缀表达式（如 `a + b * (c - d) - e / f`），要求写出对应的后缀表达式（逆波兰式）、前/后缀求值过程，或询问转换过程中运算符栈的最大深度。",
+      "direction_and_fallback": "核心手工两法（**推荐加括号法检验 + 栈法过过程**）：\n1. **栈法（考试问“栈内变化/最大深度”必用）**：\n   - 操作数：直接输出；\n   - `(`：直接入栈；\n   - `)`：连续弹栈输出，直到弹出对应的 `(`（`(` 不输出）；\n   - 运算符 `op`：将栈顶所有**优先级高于或等于 `op`** 的运算符弹出输出（遇到 `(` 停止），再将 `op` 入栈；\n   - 扫描完：弹出栈内全部剩余运算符。\n2. **加括号移动法（10 秒检验结果）**：按运算顺序给每步加满括号，把每对括号内的运算符直接移到该右括号外面并去掉括号！",
+      "first_line_and_bounds": "边界与左结合约定：\n- 四则运算符均为**左结合**，因此当栈顶运算符与当前运算符**同级**（如栈顶 `+` 遇到 `-`，或 `*` 遇到 `/`）时，==必须先弹出栈顶再入栈当前运算符==（保证从左到右算！）；\n- **栈外 `(` 最高，栈内 `(` 最低**（进栈后绝不被其他运算符弹出，直到遇到 `)`）。",
+      "stuck_steps_or_code": "最易卡壳点：==后缀表达式求值时，弹出的**第一个**操作数是右操作数 `right`，**第二个**才是左操作数 `left`！==\n- 以 `6 2 / 3 -` 为例：\n  1. 压入 `6`，压入 `2`；\n  2. 遇到 `/`：先弹出 `right = 2`，再弹出 `left = 6`，计算 ==`left / right = 6 / 2 = 3`==（写反成 `2 / 6` 直接全错！），将 `3` 压栈；\n  3. 压入 `3`；\n  4. 遇到 `-`：先弹出 `right = 3`，再弹出 `left = 3`，计算 `3 - 3 = 0`。\n- **手算例验证** `a + b * (c - d) - e / f`：\n  1. `a` 输出；`+` 入栈；`b` 输出；`*` 比 `+` 高入栈；`(` 入栈；`c` 输出；`-` 入栈；`d` 输出；\n  2. `)` 弹出 `-` 输出并消掉 `(`；\n  3. 遇到 `-`，栈顶 `*` 和 `+` 优先级均 $\\ge -$，依次弹出 `*`、`+` 输出，再将 `-` 入栈；\n  4. `e` 输出；`/` 入栈；`f` 输出；结束弹出 `/`, `-`。\n  5. 结果：`a b c d - * + e f / -`。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：转后缀遇到同级运算符（比如栈顶是 `-`，当前读到 `+`），优先级一样没必要弹，直接压进去；或者算后缀 `8 2 -` 时先弹出谁就拿谁减谁。",
+      "accurate_conclusion": "双重大坑！\n1. 同级不弹出栈顶会导致左结合变成右结合（例如 `a - b + c` 变成 `a b c + -`，算成了 `a - (b + c)`！）；\n2. 减法和除法不满足交换律，后缀求值先弹出的一定是**减数 / 除数（右操作数）**，后弹出的是**被减数 / 被除数（左操作数）**！",
+      "mnemonic": "同级必弹保左结，括号内低外最高；后缀求值先pop右，左减右来左除右。"
+    }
+  },
+  {
+    "id": "ds-list-14",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "循环队列三种判空满方案与元素个数通用公式",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "循环队列",
+      "判空判满",
+      "队列长度",
+      "408必考选择"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出容量为 `MaxSize` 的循环队列数组 `data[0..MaxSize-1]`，队头指针 `front` 指向队头元素、队尾指针 `rear` 指向队尾元素的**下一个空闲位置**（初值均为 0），询问判满、判空或队列长度。",
+      "direction_and_fallback": "核心三套判空/判满标准方案：\n1. **牺牲 1 个存储单元（408 最常见默认方案）**：\n   - 判空：`front == rear`\n   - 判满：`(rear + 1) % MaxSize == front`\n   - 最多容纳元素个数：**`MaxSize - 1`**\n2. **增设 `size` 计数器变量**：\n   - 判空：`size == 0`；判满：`size == MaxSize`；最多容纳 **`MaxSize`**。\n3. **增设 `tag` 标志位**（入队成功置 `1`，出队成功置 `0`）：\n   - 判空：`front == rear && tag == 0`；\n   - 判满：`front == rear && tag == 1`；最多容纳 **`MaxSize`**。",
+      "first_line_and_bounds": "循环队列任意状态下当前元素个数通用公式：\n$$\\text{Count} = (\\text{rear} - \\text{front} + \\text{MaxSize}) \\bmod \\text{MaxSize}$$\n**边界提示**：必须加上 `+ MaxSize` 再取模！因为在 C/C++ 中，当 `rear < front`（指针回绕）时，`rear - front` 为负数，直接 `% MaxSize` 会得到负长度！",
+      "stuck_steps_or_code": "最易卡壳点：==出队/入队后指针必须取模回绕，不能直接写 `rear++`！==\n```c\n// 标准方案（牺牲1个单元，front指向队头，rear指向队尾下一空位）\nbool EnQueue(SqQueue &Q, ElemType x) {\n  if ((Q.rear + 1) % MaxSize == Q.front) return false; // 判满\n  Q.data[Q.rear] = x;\n  Q.rear = (Q.rear + 1) % MaxSize;                     // 模运算回绕\n  return true;\n}\n\nbool DeQueue(SqQueue &Q, ElemType &x) {\n  if (Q.front == Q.rear) return false;                 // 判空\n  x = Q.data[Q.front];\n  Q.front = (Q.front + 1) % MaxSize;\n  return true;\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：容量为 `MaxSize` 的数组做牺牲一格的循环队列，能存 `MaxSize` 个元素；求元素个数直接写成 `abs(rear - front)` 或者 `(rear - front) % MaxSize` 就够了。",
+      "accurate_conclusion": "两个高频送分错！\n1. 牺牲 1 个单元后最大容量只能存 **`MaxSize - 1`** 个元素；\n2. 当 `rear = 1, front = 5, MaxSize = 6` 时，实际元素在 `5, 0` 共 **2 个**，但 `abs(1 - 5) = 4` 全错！必须用 **`(rear - front + MaxSize) % MaxSize`** 才永远正确！",
+      "mnemonic": "牺牲一格满rear加一取模等于front，最多存M减一；算长度尾减头加M再取模。"
+    }
+  },
+  {
+    "id": "ds-list-15",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "链表原地逆置/快慢指针与栈队列循环判空满边界",
+    "title": "循环队列“rear指向队尾元素本身”的入队出队及计数陷阱",
+    "difficulty": 3,
+    "frequency": "高频易错",
+    "tags": [
+      "循环队列变体",
+      "指针含义",
+      "408高频选择坑"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干故意修改常规定义：数组 `Q[0..m-1]`（或 `Q[0..MaxSize-1]`）中，`front` 指向队头元素，**而 `rear` 指向当前队尾元素本身**（不是队尾下一个空位！），询问初值、入队操作、元素个数或判空/判满条件。",
+      "direction_and_fallback": "核心应对：**绝不死背，直接用小容量 $m = 6$ 代入 0 个、1 个、回绕 2 个元素现场验证！**\n- 当 `front` 指队头、`rear` 指**实有队尾元素**时：\n  1. **入队顺序**：必须**先移动 `rear`，再写入数据** (`rear = (rear + 1) % m; Q[rear] = x;`)；\n  2. **元素个数**：当队列非空时（例如 1 个元素在 0 号位：`front = 0, rear = 0`），元素个数公式比常规多 `+1`：\n     $$\\text{Count} = (\\text{rear} - \\text{front} + 1 + m) \\bmod m$$",
+      "first_line_and_bounds": "以“牺牲 1 格”为例对比两种常见初值约定（假设数组大小 $m$）：\n- 空队列：设 `front = 0, rear = m - 1`（使得入第 1 个元素在 `0` 号位后，刚好 `front = 0, rear = 0`！）；\n- 此时空队满足 `(rear + 1) % m == front`，满队（存 $m-1$ 个，在 `0..m-2`）满足 `(rear + 2) % m == front`；\n- 若题干用 `size` 判空满（`size == 0` / `size == m`），`front = 0, rear = m - 1` 时第一次入队同样 `rear = (rear + 1) % m = 0`，此时 `front = 0, rear = 0` 恰好指向唯一的第 1 个元素！",
+      "stuck_steps_or_code": "最易卡壳点：==看到 `front = 0, rear = 0` 到底代表“空”还是“有 1 个元素”？==\n- **一眼识破法则**：看 `rear` 指向什么！\n  - 若 `rear` 指**下一个空位**：`front = 0, rear = 0` 表示空（0 个元素）；\n  - 若 `rear` 指**队尾元素本身**：如果此时队列非空且只有一个元素在 `0` 号位，那恰恰就是 `front == rear == 0`！此时再套 `(rear - front + m) % m` 会算出 0，必须套 **`(rear - front + 1 + m) % m`** 才能算出 1！\n```c\n// rear 指向队尾元素本身、带 size 变量的循环队列\nbool EnQueue_TailPtr(SqQueue &Q, ElemType x) {\n  if (Q.size == MaxSize) return false;\n  Q.rear = (Q.rear + 1) % MaxSize;   // 先移动 rear，再赋值\n  Q.data[Q.rear] = x;\n  Q.size++;\n  return true;\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：不管题目怎么定义 `front` 和 `rear`，循环队列的元素个数公式永远背死 `(rear - front + m) % m`，而且入队永远都是 `Q[rear] = x; rear = (rear + 1) % m;`。",
+      "accurate_conclusion": "一旦题目改成“**`rear` 指向队尾元素本身**”（408 真题多次考过此变形！），套老公式必错！此时 `Q[rear]` 里已经装着旧队尾元素，直接写 `Q[rear] = x` 会把旧队尾覆盖掉，必须**先移指针后写入**；算非空队列长度也必须用 `(rear - front + 1 + m) % m`（若题干给的是 `front` 指前一个空位、`rear` 指队尾元素，则又回到无 `+1` 的公式，**现场用 1 个元素手代验算最可靠**！）。",
+      "mnemonic": "审清指针指实还是指空，入队指实先移再写；元素个数代一格手验，十秒验证永不错。"
+    }
+  },
+  {
+    "id": "ds-tree-01",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "二叉树结点数与度数三大核心公式手算（n0 = n2 + 1）",
+    "difficulty": 2,
+    "frequency": "基础必拿",
+    "tags": [
+      "二叉树性质",
+      "度与结点数",
+      "408基础选择"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "选择/填空题给出二叉树的总结点数、叶结点数、度为 1 或度为 2 的结点数中的若干条件，求另一类结点数或总结点数；或给出树高 $h$ 求最多/最少结点数。",
+      "direction_and_fallback": "核心三条方程联立（所有树/二叉树度数计算题一网打尽）：\n1. **按度数相加**：$n = n_0 + n_1 + n_2$\n2. **按边数相等**（$n$ 个结点有 $n-1$ 条边）：$n - 1 = 0\\cdot n_0 + 1\\cdot n_1 + 2\\cdot n_2$\n3. **两式相减必背推论**：\n$$n_0 = n_2 + 1$$\n- **层级极限**：第 $i$ 层（$i \\ge 1$）至多 $2^{i-1}$ 个结点；高为 $h$ 的二叉树至多有 $2^h - 1$ 个结点（满二叉树），至少有 $h$ 个结点（单枝树）。",
+      "first_line_and_bounds": "规范推导起手式：\n- 看到二叉树求结点数，先写出：\n  `n = n0 + n1 + n2` 与 `n0 = n2 + 1`（从而等价于 `n = 2 * n2 + 1 + n1` 或 `n = 2 * n0 - 1 + n1`）；\n- **注意一般 $m$ 叉树的推广**（选择高频延伸）：$n - 1 = \\sum_{i=1}^m i \\cdot n_i$ 与 $n = \\sum_{i=0}^m n_i$ 联立，可推叶结点数 $n_0 = 1 + \\sum_{i=2}^m (i-1)n_i$。",
+      "stuck_steps_or_code": "最易卡壳点：==高为 $h$ 且只有度为 0 和 2 的二叉树（正则二叉树），结点数最少和最多分别是多少？==\n1. **最多**：满二叉树 $2^h - 1$；\n2. **最少**：除根外每层只有 2 个结点（一个当叶子、一个继续生 2 个），共 **$2h - 1$** 个结点！\n3. **例题速算**：已知某二叉树有 $n_2 = 15$ 个度为 2 的结点，$n_1 = 8$ 个度为 1 的结点，则叶结点 $n_0 = 15 + 1 = 16$，总结点数 $n = 16 + 8 + 15 = 39$。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：看到题干说“一棵深度为 $h$ 的二叉树中只含有度为 0 和度为 2 的结点”，就以为这棵树一定是满二叉树，最少结点数也是 $2^h - 1$。",
+      "accurate_conclusion": "错！没有度为 1 的结点（即正则/严格二叉树）不代表每一层都必须填满！第 2 层到第 $h$ 层每层可以只有 2 个结点（左边是叶子、右边继续往下分叉），此时总结点数最少只有 $1 + 2(h - 1) = 2h - 1$ 个！",
+      "mnemonic": "叶子总比度二多一，总节点等于二倍叶子减一加度一；缺度一最少每层俩，不是满二叉。"
+    }
+  },
+  {
+    "id": "ds-tree-02",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "完全二叉树下标定位、树高与奇偶结点数推 n1",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "完全二叉树",
+      "顺序存储",
+      "408高频选择"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出**完全二叉树**的总结点数 $n$（如 699、767、1000 个结点），询问树高、叶结点数 $n_0$、度为 1 的结点数 $n_1$，或者按层序从 1（或 0）编号后求某结点的双亲/左右孩子下标。",
+      "direction_and_fallback": "核心三板斧：\n1. **奇偶定 $n_1$ 秒杀法**：完全二叉树中 $n_1$ **只能是 0 或 1**！由 $n = 2n_2 + 1 + n_1$：\n   - 若 $n$ 为**奇数** $\\implies n_1 = 0$；\n   - 若 $n$ 为**偶数** $\\implies n_1 = 1$！\n   之后立刻解出 $n_2 = (n - 1 - n_1)/2$ 和 $n_0 = n_2 + 1 = \\lceil n/2 \\rceil$！\n2. **高度公式**：$h = \\lfloor \\log_2 n \\rfloor + 1$（或 $\\lceil \\log_2(n+1) \\rceil$）。\n3. **1-based 编号父子关系**：双亲 $\\lfloor i/2 \\rfloor$，左孩子 $2i$（存在当且仅当 $2i \\le n$），右孩子 $2i+1$（存在当且仅当 $2i+1 \\le n$）。",
+      "first_line_and_bounds": "起手检查编号起点（**选择题头号细节坑**）：\n- **若根结点编号为 1**（最常见）：最后一个非叶分支结点编号为 $\\lfloor n/2 \\rfloor$，第 1 个叶结点为 $\\lfloor n/2 \\rfloor + 1$；\n- **若根结点编号为 0**（C 数组下标从 0 开始！）：\n  - 双亲：$\\lfloor (i - 1)/2 \\rfloor$（$i > 0$）；\n  - 左孩子：$2i + 1$（存在条件 $2i + 1 < n$）；\n  - 右孩子：$2i + 2$（存在条件 $2i + 2 < n$）；\n  - 最后一个分支结点：$\\lfloor n/2 \\rfloor - 1$。",
+      "stuck_steps_or_code": "最易卡壳点：==求具有 $n$ 个结点的完全二叉树中，第 $k$ 个结点的右孩子或判断第 $k$ 个结点是不是叶结点！==\n- **手算例（$n = 768$ 个结点）**：\n  1. $n = 768$ 为偶数 $\\implies n_1 = 1$；\n  2. $n_0 = \\lceil 768 / 2 \\rceil = 384$，$n_2 = 384 - 1 = 383$；\n  3. 高度 $h$：$2^9 - 1 = 511 < 768 \\le 1023 = 2^{10} - 1 \\implies h = 10$；\n  4. 若 $1$-based 编号，最后一个分支结点是 $768 / 2 = 384$（它只有左孩子 $768$ 没有右孩子！），编号 $385 \\sim 768$ 全是叶结点（共 $768 - 384 = 384$ 个，完全吻合！）。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：题干说“完全二叉树存在数组 `A[0..n-1]` 中，根存在 `A[0]`”，顺手就按常规背的公式回答结点 `i` 的左孩子是 `2i`、双亲是 `i/2`。",
+      "accurate_conclusion": "下标全错！`2i` 和 `i/2` 仅适用于根结点存在 **`A[1]`**（1-based）的情况！如果根结点存在 `A[0]`，则左孩子是 **`2i + 1`**、右孩子是 **`2i + 2`**、双亲是 **`(i - 1) / 2`**（整除）。考试看清根是 0 还是 1，拿 `i = 1` 试一下立刻不会错！",
+      "mnemonic": "奇零偶一求度一，叶数是n除二上取整；一基双亲i除二，零基孩子二i加一二。"
+    }
+  },
+  {
+    "id": "ds-tree-03",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "二叉树递归大题万能起手式（树高/分支统计/对称判别）",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "递归模板",
+      "二叉树大题",
+      "树高统计",
+      "起手式"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "408 算法大题要求用代码实现二叉树的常规统计或判定：如求树高、求度为 2/度为 1/叶结点个数、交换左右子树、判断两棵树是否相似/对称、求值为 `x` 的结点深度等。",
+      "direction_and_fallback": "核心思路：**分清“后序汇总返回值”与“先序向下传参数”两类万能递归骨架**。\n- **求树高 / 结点统计 / 判对称** $\\implies$ 用**后序自底向上汇总**：先递归算左子树结果 `lh`、右子树结果 `rh`，再在当前结点合并返回；\n- **带深度条件 / 查找路径 / 交换子树** $\\implies$ 用**先序自顶向下**：在递归参数里多带一个 `int depth`（或先处理当前结点再递归左右）。\n- **保底思路**：只要题目没强迫写非递归，**树类大题一律优先写递归**，逻辑最清晰、拿满思路分与边界分！",
+      "first_line_and_bounds": "规范起手第一行（所有递归树算法通用安全防线）：\n1. 先写**空树递归出口** `if (T == NULL) return 0;`（或返回 `true`/`false`）；\n2. 若涉及叶子结点特判，第二句写 `if (T->lchild == NULL && T->rchild == NULL)` 后接处理逻辑；\n3. **注意结构体指针判空**：在访问 `T->lchild` 之前，`T` 自身一定已经在第一行保证了非空。",
+      "stuck_steps_or_code": "最易卡壳点：==求左右子树高度时切勿在返回表达式里重复调用多次 `TreeHeight(T->lchild)`，否则时间复杂度会退化成指数级！必须先用局部变量 `lh` 和 `rh` 保存递归返回值！==\n```c\n// 模板1：求二叉树高度（局部变量存结果，严格 O(n)）\nint TreeHeight(BiTree T) {\n  if (T == NULL) return 0;\n  int lh = TreeHeight(T->lchild);\n  int rh = TreeHeight(T->rchild);\n  return (lh > rh ? lh : rh) + 1;\n}\n\n// 模板2：统计度为 1 的结点个数\nint CountDeg1(BiTree T) {\n  if (T == NULL) return 0;\n  int cur = ((T->lchild != NULL) ^ (T->rchild != NULL)) ? 1 : 0;\n  return cur + CountDeg1(T->lchild) + CountDeg1(T->rchild);\n}\n\n// 模板3：判断两棵树是否互为镜像对称\nbool IsMirror(BiTree p, BiTree q) {\n  if (p == NULL && q == NULL) return true;\n  if (p == NULL || q == NULL) return false;\n  if (p->data != q->data) return false;\n  return IsMirror(p->lchild, q->rchild) && IsMirror(p->rchild, q->lchild);\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：求二叉树高度时写三目运算符 `return TreeHeight(T->lchild) > TreeHeight(T->rchild) ? TreeHeight(T->lchild) + 1 : TreeHeight(T->rchild) + 1;` 一行搞定还省局部变量。",
+      "accurate_conclusion": "严重的时间复杂度扣分坑！三目运算符里条件判断计算了一次，分支返回值里又重复递归调用了一次，每深入一层就把调用次数翻倍，最坏情况退化为 $O(2^n)$！任何递归结果要用到两次以上，**必须先用 `int lh = TreeHeight(T->lchild); int rh = TreeHeight(T->rchild);` 存下来**。",
+      "mnemonic": "递归首行必判空，返回值存变量防翻倍；自底汇总用后序，带深下传用先序。"
+    }
+  },
+  {
+    "id": "ds-tree-04",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "二叉树层序遍历队列模板与求树高/最大宽度变形",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "层序遍历",
+      "树的最大宽度",
+      "非递归求树高",
+      "队列应用"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求**非递归求二叉树高度**、求**二叉树最大宽度**（某层最多结点数）、求每层最右/最左结点、从下到上层序遍历或判定是否为完全二叉树。",
+      "direction_and_fallback": "核心建模：**顺序队列（数组队列）+ 分层界定哨兵 `last`**！\n- 在数组顺序队列中，令 `front = -1, rear = -1`（`front` 指向刚出队位置，`rear` 指向队尾实有元素）；\n- 设 `last = 0` 记录**当前层最后一个结点在队列数组中的下标**；\n- 每当 `front == last` 时，说明当前层刚全部出队完毕，此时队列中剩下从 `front + 1` 到 `rear` 的元素恰好就是**下一层的全部结点**，个数为 **`rear - front`**！",
+      "first_line_and_bounds": "规范起手第一行：\n1. 判空：`if (T == NULL) return 0;`（极易漏写！空树如果把 `NULL` 压进队列会导致死循环或崩溃）；\n2. 定义队列：`BiTree Q[MaxSize]; int front = -1, rear = -1; int last = 0, level = 0, maxWidth = 0;`；\n3. 根结点入队：`Q[++rear] = T;`（此时 `rear = 0`，`last = 0`）。",
+      "stuck_steps_or_code": "最易卡壳点：==更新最大宽度与层数切换的时机是在 `if (front == last)` 处，而且千万别把空指针孩子入队！==\n```c\n// 非递归层序模板：同时算出二叉树高度 level 与最大宽度 maxWidth\nint LevelOrderStats(BiTree T, int &maxWidth) {\n  if (T == NULL) { maxWidth = 0; return 0; }\n  BiTree Q[MaxSize];\n  int front = -1, rear = -1;\n  Q[++rear] = T;\n  int last = 0, level = 0;\n  maxWidth = 1;\n  while (front < rear) {\n    BiTree p = Q[++front];\n    if (p->lchild != NULL) Q[++rear] = p->lchild;\n    if (p->rchild != NULL) Q[++rear] = p->rchild;\n    if (front == last) {              // 本层最后1个结点刚出队完毕\n      level++;\n      last = rear;                    // 下一层最后1个结点的下标就是当前 rear\n      int nextWidth = rear - front;   // 下一层实际入队的结点数\n      if (nextWidth > maxWidth) maxWidth = nextWidth;\n    }\n  }\n  return level;\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：求最大宽度只要在出队循环里记录队列最多有多少个元素不就行了，干嘛还要单独记每一层的 `last` 边界？",
+      "accurate_conclusion": "大错！当第 $k$ 层还没有全部出队完时，前面已经出队的结点把第 $k+1$ 层的孩子都压进了队列里，此时队列中同时混杂了第 $k$ 层的后半部分和第 $k+1$ 层的前半部分，总长度会**大于**真实单层最大宽度！必须用 `last` 在每层结束时准确切分计算 `rear - front`。",
+      "mnemonic": "层序先判空树停，空孩子不许进队列；last哨兵切开层，front碰last层数增。"
+    }
+  },
+  {
+    "id": "ds-tree-05",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "二叉树非递归先序与中序遍历栈模板（访问时机对比）",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "非递归遍历",
+      "先序遍历",
+      "中序遍历",
+      "栈模板"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求写出二叉树的非递归先序/中序遍历代码，或选择题给出非递归遍历过程询问某时刻栈的状态、入栈出栈顺序与输出序列的关系。",
+      "direction_and_fallback": "核心认知：**非递归先序与非递归中序的栈轨迹完全一模一样，唯一区别仅仅是 `visit(p)` 放在“入栈前”还是“出栈后”！**\n- 通用外层循环条件：**`while (p != NULL || !IsEmpty(S))`**；\n- `if (p != NULL)`：一路向左走到底（先序在这里访问 `p`，然后压栈并走左孩子）；\n- `else`：左边走不通了，弹出栈顶 `p`（中序在这里访问 `p`），然后转向右孩子 `p = p->rchild;`。",
+      "first_line_and_bounds": "规范起手第一行：\n- `InitStack(S); BiTree p = T;`\n- **核心边界**：外层循环条件是 **`p != NULL || !IsEmpty(S)`**（逻辑或！）。当根结点刚出栈准备进入右子树时，栈暂时空了但 `p` 非空；当向左走到 `NULL` 时，`p` 空了但栈非空。两者都必须继续循环！",
+      "stuck_steps_or_code": "最易卡壳点：==把中序遍历写完出栈后忘了写 `p = p->rchild;`，或者在 `else` 里继续访问左孩子导致死循环！==\n```c\n// 非递归先序遍历\nvoid PreOrder_NonRec(BiTree T) {\n  SqStack S; InitStack(S);\n  BiTree p = T;\n  while (p != NULL || !IsEmpty(S)) {\n    if (p != NULL) {\n      visit(p);          // 先序：入栈前访问\n      Push(S, p);\n      p = p->lchild;\n    } else {\n      Pop(S, p);\n      p = p->rchild;\n    }\n  }\n}\n\n// 非递归中序遍历\nvoid InOrder_NonRec(BiTree T) {\n  SqStack S; InitStack(S);\n  BiTree p = T;\n  while (p != NULL || !IsEmpty(S)) {\n    if (p != NULL) {\n      Push(S, p);\n      p = p->lchild;\n    } else {\n      Pop(S, p);\n      visit(p);          // 中序：出栈后立刻访问\n      p = p->rchild;\n    }\n  }\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：既然要先循环压栈根结点，那 `while (!IsEmpty(S))` 前先 `Push(S, T)` 就好了，干嘛要多写一个 `p != NULL ||` 这么麻烦？",
+      "accurate_conclusion": "对于中序遍历，如果先硬把 `T` 压栈再用 `while (!IsEmpty(S))` 直接在顶部弹出就无法区分左子树是否已经走完，容易重复压左子树陷入死循环！而“单指针 `p` + `while (p || !IsEmpty(S))`”是 408 教材标准写法，先序和中序仅差一行位置，背 1 套送 2 题！",
+      "mnemonic": "先序中序同骨架，p不空或栈不空；先序压栈前访问，中序弹出右转前。"
+    }
+  },
+  {
+    "id": "ds-tree-06",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "非递归后序遍历（最近访问指针 r 法）与栈内祖先性质",
+    "difficulty": 4,
+    "frequency": "必考母题",
+    "tags": [
+      "非递归后序",
+      "最近访问指针",
+      "祖先路径",
+      "408高频压轴"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求写出二叉树非递归后序遍历代码，或者大题要求：**求二叉树中从根结点到指定结点 `x` 的路径 / 求两个结点的最近公共祖先（LCA） / 选择题问后序访问到某结点时栈内元素的含义**。",
+      "direction_and_fallback": "核心破题：\n1. **为什么后序难？** 左子树走完回到栈顶 `p` 时，**还不能弹出并访问 `p`**，必须先判断 `p` 的右子树是否存在且尚未被访问过！\n2. **标准解法**：引入指针 `r` 记录**最近刚刚被访问过的结点**。\n   - 若 `p->rchild != NULL && p->rchild != r`：说明右子树还没访问，转向右子树；\n   - 否则（右空，或右子树刚访问完）：弹出 `p`、访问 `p`、令 `r = p`、**且务必重置 `p = NULL`**！\n3. **黄金推论（高频考点！）**：非递归后序遍历过程中，==当访问（弹出）结点 `x` 的瞬间，栈内自底向上存放的所有结点正好是从根到 `x` 的全部祖先！==",
+      "first_line_and_bounds": "规范起手第一行：\n- `InitStack(S); BiTree p = T, r = NULL;`\n- **核心边界**：取栈顶检查右子树时必须用 **`GetTop(S, p)`**（只读不弹），只有确定右子树空或已访问过（`p->rchild == r`）时才真正执行 `Pop(S, p)`！",
+      "stuck_steps_or_code": "最易卡壳点：==弹出并访问 `p` 之后如果忘记写 `p = NULL;`，下一轮 `if (p != NULL)` 会再次把刚刚弹出的 `p` 和它的左子树重新压栈造成无限死循环！==\n```c\nvoid PostOrder_NonRec(BiTree T) {\n  SqStack S; InitStack(S);\n  BiTree p = T, r = NULL;\n  while (p != NULL || !IsEmpty(S)) {\n    if (p != NULL) {\n      Push(S, p);\n      p = p->lchild;                         // 一路向左压栈\n    } else {\n      GetTop(S, p);                          // 只读栈顶，暂不弹出\n      if (p->rchild != NULL && p->rchild != r) {\n        p = p->rchild;                       // 右子树存在且未访，转右子树\n      } else {\n        Pop(S, p);                           // 此时弹出才安全\n        visit(p);\n        r = p;                               // 记录最近访问过的结点\n        p = NULL;                            // 关键：必须置 NULL 以继续弹栈\n      }\n    }\n  }\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：1) 后序刚访问完 `p` 后不用写 `p = NULL`，反正下轮去读栈顶就好了；2) 栈中在后序访问到某结点时存的应该是它的左兄弟或待访问子孙。",
+      "accurate_conclusion": "全错！\n1. 若不写 `p = NULL`，此时 `p` 依然指向刚出栈的那个结点，下一轮进 `if (p != NULL)` 会立刻把它自己和它左子树又全部压入栈，陷入死循环！\n2. 后序是“左-右-根”，一个结点在左右子树全走完才出栈，所以在它出栈前，**所有比它先出栈的子孙已经弹光，留在栈里的全都是它的直系祖先**！（先序和中序都不具备此性质，因为先序根早早出栈了，中序左子树的根出完也会提前出栈。）",
+      "mnemonic": "后序右空或等于r才出栈，出完必置p为空；访问瞬间栈里全祖先，找路径LCA直接拿。"
+    }
+  },
+  {
+    "id": "ds-tree-07",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "遍历序列还原二叉树与前+后唯一性/计数规则",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "序列还原",
+      "前序中序",
+      "前序后序",
+      "408高频选择"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出两种遍历序列（如前+中、后+中、层+中）要求还原二叉树并求第三种遍历；或问“哪两种组合能唯一确定二叉树”、“满足前序等于后序/前序与后序互逆的二叉树形态”。",
+      "direction_and_fallback": "核心结论：**只要有中序（前+中、后+中、层+中），必能唯一确定二叉树！**\n- **还原三步法**：\n  1. 从前序第 1 个 / 后序最后 1 个 / 层序第 1 个确定**根结点**；\n  2. 到**中序序列**里找到该根结点，左边切出左子树集合，右边切出右子树集合；\n  3. 按左右集合大小对应切分前序/后序/层序，递归还原左右子树。\n- **无中序（前+后）**：不能唯一确定，因为**只有一个孩子时无法分辨它是左孩子还是右孩子**！",
+      "first_line_and_bounds": "前序与后序的经典选择题边界结论：\n1. **所有非空结点都只有左孩子或都只有右孩子（单枝树 / 度为 2 的结点数为 0）** $\\iff$ **前序序列与后序序列恰好互为逆序**；\n2. **已知前序序列和后序序列，求能构造出多少棵不同的二叉树**：\n   - 统计满足“前序中 `A` 紧邻在 `B` 前面（`AB`），且后序中 `B` 紧邻在 `A` 前面（`BA`）”的结点 `A` 的个数 $k$（这说明 `B` 是 `A` 唯一的孩子！）；\n   - 每个这样的单孩子既可以当左孩子也可以当右孩子，共有 **$2^k$** 棵不同二叉树。",
+      "stuck_steps_or_code": "最易卡壳点：==层序 + 中序怎么手动还原？（先序/后序左右子树是一段连续区间，而层序里左右子树的元素是交错混在一起的！）==\n- **层序 + 中序手算防错法**：\n  1. 先在中序序列里按**根**划出左子集 $L$ 和右子集 $R$；\n  2. 从层序序列中**依次抽取属于 $L$ 的元素（保持原相对顺序）**组成左子树的层序序列，抽取属于 $R$ 的组成右子树的层序序列；\n  3. 各自取第一个元素作为左、右子树的根，逐层切分绝不会错！\n- **补充计数**：仅给定一个长度为 $n$ 的前序序列（不限形态），能画出 $\\frac{1}{n+1}\\binom{2n}{n}$ 棵不同形状的二叉树。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：前序给出了根（第一个），后序也给出了根（最后一个），左右子树应该也能切出来，或者误以为只有“所有结点度为 0 或 2”时前序+后序才不唯一。",
+      "accurate_conclusion": "恰好记反了！正是当**所有结点度为 0 或 2**（不存在度为 1 的单孩子结点）时，前序 + 后序**反而能唯一确定**二叉树！只有当存在**度为 1 的结点**时，那个独生子在“前序+后序”下分不清左右，才会不唯一（$k$ 个单孩子就有 $2^k$ 种形状）。",
+      "mnemonic": "有中序必唯一，前后层定根中划分；前后双缺中序遇独子不唯一，k个单子二k种。"
+    }
+  },
+  {
+    "id": "ds-tree-08",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "线索二叉树标志域与中序线索化构建代码",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "线索二叉树",
+      "中序线索化",
+      "空链域",
+      "408大题/选择"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干考察线索二叉树的指针与标志位（`ltag, rtag`）含义、$n$ 个结点的空指针域个数，或要求手绘/编写中序线索化构建代码。",
+      "direction_and_fallback": "核心基础与构造模板：\n1. **空链域规律**：$n$ 个结点的二叉链表共有 $2n$ 个指针域，使用了 $n-1$ 条树边，还剩 **$n + 1$ 个空链域**用于存放前驱/后继线索；\n2. **标志位定义（408 固定约定）**：\n   - `ltag == 0`：指左孩子；`ltag == 1`：指**前驱线索**；\n   - `rtag == 0`：指右孩子；`rtag == 1`：指**后继线索**。\n3. **线索化核心**：用一个指针 `pre` 始终滞后 `p` 一步，记录刚刚访问过的前驱结点；当前结点 `p` 处理左线索，`pre` 处理右线索！",
+      "first_line_and_bounds": "规范起手与收尾边界（**90% 的同学写代码会忘掉最后一步！**）：\n1. 全局或引用指针 `ThreadNode *pre = NULL;` 必须在主调用函数 `CreateInThread(T)` 中初始化为 `NULL`；\n2. 递归遍历结束后，序列的最后一个结点 `pre` 的右线索还未处理，**必须手动补写收尾**：\n   `if (pre != NULL && pre->rchild == NULL) { pre->rtag = 1; }`（等价于 `pre->rchild = NULL; pre->rtag = 1;`）。",
+      "stuck_steps_or_code": "最易卡壳点：==在**先序线索化**时，必须先判断 `if (p->ltag == 0)` 才能递归左孩子，否则 `lchild` 刚被改成前驱指针后又立刻递归回去，造成死循环！==\n```c\nvoid InThread(ThreadTree p, ThreadNode *&pre) {\n  if (p == NULL) return;\n  InThread(p->lchild, pre);              // 1. 线索化左子树\n  if (p->lchild == NULL) {               // 2. 左空则建立前驱线索\n    p->lchild = pre;\n    p->ltag = 1;\n  }\n  if (pre != NULL && pre->rchild == NULL) { // 3. 为前驱结点建立后继线索\n    pre->rchild = p;\n    pre->rtag = 1;\n  }\n  pre = p;                               // 4. 更新 pre 为当前结点\n  InThread(p->rchild, pre);              // 5. 线索化右子树\n}\n\nvoid CreateInThread(ThreadTree T) {\n  ThreadNode *pre = NULL;\n  if (T != NULL) {\n    InThread(T, pre);\n    if (pre->rchild == NULL) pre->rtag = 1; // 收尾：处理最后一个结点的右标志\n  }\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：先序线索化的代码和中序线索化一样，只需要把处理线索的几行代码移到递归左右子树前面就行，递归照写 `PreThread(p->lchild, pre)`。",
+      "accurate_conclusion": "先序线索化这么写必死循环！因为先序先访问并线索化了当前结点 `p`，如果 `p` 原来没有左孩子，它的 `p->lchild` 此时已经被改写成了指向父辈前驱 `pre`，接着无脑调用 `PreThread(p->lchild)` 就会又跳回 `pre` 无限循环！必须加上 **`if (p->ltag == 0) PreThread(p->lchild, pre);`**。",
+      "mnemonic": "tag零孩子一线索，n节点有n加一空；线索完别忘末节点，先序递归先判tag零。"
+    }
+  },
+  {
+    "id": "ds-tree-09",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "中序线索二叉树手算连线与找前驱/后继标准代码",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "中序前驱后继",
+      "线索二叉树手算",
+      "无栈遍历"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出一棵普通二叉树，要求画出其中序（或先序/后序）线索二叉树、写出某指定结点的 `lchild, ltag, rchild, rtag` 值，或写出不借助栈利用线索遍历中序二叉树的代码。",
+      "direction_and_fallback": "核心手算与代码法则：\n- **10 秒手画线索绝不出错法**：\n  1. 先按对应遍历规则（如中序）把所有结点排成一排线性序列；\n  2. 挨个看原树：凡是左孩子为空的，虚线连向序列里的**左邻居**（若在队首则指向 `NULL`）；凡是右孩子为空的，虚线连向序列里的**右邻居**（若在队尾则指向 `NULL`）；\n  3. **已有实线孩子的指针绝不要改动！**\n- **中序找后继/前驱代码逻辑**：\n  - 找后继：`rtag == 1` 直接读 `rchild`；`rtag == 0` 则去**右子树的最左下角结点**（`FirstNode(p->rchild)`）；\n  - 找前驱：`ltag == 1` 直接读 `lchild`；`ltag == 0` 则去**左子树的最右下角结点**（`LastNode(p->lchild)`）。",
+      "first_line_and_bounds": "起手函数边界：\n- 写 `FirstNode(p)` 时，**循环条件必须是 `while (p->ltag == 0) p = p->lchild;`**，绝不能写 `while (p->lchild != NULL)`！因为在线索树里，左下角叶子的 `lchild` 已经变成了指向前驱的非空线索，写 `!= NULL` 会沿着线索一路往回跑飞！",
+      "stuck_steps_or_code": "最易卡壳点：==把 `p->ltag == 0` 误判成 `p->lchild != NULL`！==\n```c\n// 求以 p 为根的中序子树第一个结点（最左下结点）\nThreadNode* FirstNode(ThreadNode *p) {\n  while (p->ltag == 0) p = p->lchild;  // 只能判 ltag == 0，绝不能判 != NULL\n  return p;\n}\n\n// 求结点 p 在中序序列中的直接后继\nThreadNode* NextNode(ThreadNode *p) {\n  if (p->rtag == 0) return FirstNode(p->rchild); // 有右子树：右子树最左下\n  return p->rchild;                              // rtag == 1：直接就是后继线索\n}\n\n// 利用线索实现空间 O(1) 的中序遍历（不用栈、不用递归）\nvoid InOrder_Thread(ThreadTree T) {\n  if (T == NULL) return;\n  for (ThreadNode *p = FirstNode(T); p != NULL; p = NextNode(p)) {\n    visit(p);\n  }\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：画线索二叉树时觉得某个结点虽然已经有右孩子了，但顺便把它的直接后继也画一根虚线过去；或者写 `FirstNode` 时习惯写 `while (p->lchild != NULL)`。",
+      "accurate_conclusion": "两个经典错！\n1. 每个结点只有 `lchild` 和 `rchild` 两个指针域！只有当原本孩子指针**为空**时才能借用来存线索；原本有左/右孩子的结点（`tag == 0`）指针依然指孩子，其前驱/后继需要通过找左子树最右下 / 右子树最左下间接定位！\n2. 在线索二叉树里叶结点的指针通常非空（装着前驱/后继），循环往下找孩子只能判断 **`ltag == 0` / `rtag == 0`**。",
+      "mnemonic": "先列序列再补空，有孩实线绝对不动；往下找孩判tag零，后继右子树最左下。"
+    }
+  },
+  {
+    "id": "ds-tree-10",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "先序/中序/后序线索二叉树前后继可否 O(1) 查找辨析",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "线索前驱后继",
+      "先序线索",
+      "后序线索",
+      "408高频选择"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "选择题询问：“在先序（或后序）线索二叉树中，如果不借助栈也不使用三叉链表（无父指针 `parent`），能否直接找到任意结点的前驱或后继？在 `rtag == 0` / `ltag == 0` 时如何定位？”",
+      "direction_and_fallback": "核心对照总表（**考场 3 秒秒杀结论**）：\n1. **中序线索二叉树**：**前驱、后继都能**直接找！\n2. **先序线索二叉树**（根-左-右）：\n   - **能找后继**：若 `rtag == 1` 返回 `rchild`；若 `rtag == 0`（有右孩子），**若 `ltag == 0`（有左孩子）则后继是 `lchild`，否则后继是 `rchild`**！\n   - **不能找前驱**：当 `ltag == 0`（有左孩子）时，其先序前驱可能是双亲或双亲左子树的最后一个结点，没有父指针找不到！\n3. **后序线索二叉树**（左-右-根）：\n   - **能找前驱**：若 `ltag == 1` 返回 `lchild`；若 `ltag == 0`（有左孩子），**若 `rtag == 0`（有右孩子）则前驱是 `rchild`，否则前驱是 `lchild`**！\n   - **不能找后继**：当 `rtag == 0`（有右孩子）时，其后序后继在父辈方向（父结点或父右子树首结点），没有父指针找不到！",
+      "first_line_and_bounds": "先序找后继与后序找前驱的边界特例：\n- **先序找后继**：假设结点 $p$ 有右孩子（`rtag == 0`），不要直接返回 `p->rchild`！因为先序顺序是“根 $\\to$ 左 $\\to$ 右”，**只要左子树存在（`ltag == 0`），下一个紧接着访问的必然是左孩子 `p->lchild`**，没有左孩子才轮到 `p->rchild`；\n- **后序找前驱**：对称地，顺序是“左 $\\to$ 右 $\\to$ 根”，紧挨在 $p$ 前面的**有右孩子先看右孩子 `p->rchild`，无右孩子才看左孩子 `p->lchild`**！",
+      "stuck_steps_or_code": "最易卡壳点：==为什么后序线索树找“后继”需要三叉链表（父指针 `parent`），而找到父结点 `f` 后又怎么分情况？==\n- 若需在三叉链表下找结点 `p` 的**后序后继**：\n  1. 若 `p->rtag == 1`：直接是 `p->rchild`；\n  2. 若 `p` 是根结点：无后继（`NULL`）；\n  3. 若 `p` 是父结点 `f` 的**右孩子**，或 `p` 是左孩子且 `f` **无右孩子**：后继是 **`f`**；\n  4. 若 `p` 是 `f` 的**左孩子**且 `f` **有右孩子**：后继是 `f` 右子树按**后序遍历的第一个结点**（从 `f->rchild` 出发，能往左走往左走，不能往左就往右走，直到叶子！）。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：先序线索二叉树既然 `rtag == 0` 就说明有右孩子，那它的直接后继肯定就是 `p->rchild` 呀；而且三种线索树应该都能找前驱和后继。",
+      "accurate_conclusion": "双错！\n1. 先序是“根-左-右”，根结点后面紧跟着先访问的是**左孩子**（只要 `ltag == 0`），左子树全空才去右孩子！\n2. 二叉链表没有向上指的父指针，导致：**先序线索树不能直接找前驱，后序线索树不能直接找后继**（记忆技巧：先序先去子孙那儿回不来找前面父辈，后序最后才在根这儿找不到上面父辈）。",
+      "mnemonic": "中序前后都能找；先序能后不能前，先看左孩再右孩；后序能前不能后，先看右孩再左孩。"
+    }
+  },
+  {
+    "id": "ds-tree-11",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "树、森林与二叉树互转手算（左孩子右兄弟表示法）",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "树与二叉树转换",
+      "森林转换",
+      "孩子兄弟表示法",
+      "408基础"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出一般树或包含 $m$ 棵树的森林图（或给出存储结构为“孩子兄弟表示法”的二叉树），要求画出转换后的二叉树，或把一棵二叉树还原回森林。",
+      "direction_and_fallback": "核心三步手画法（**左孩子右兄弟，100% 精准无差**）：\n1. **树转二叉树**：\n   - **加线**：同一双亲的所有亲兄弟之间依次连水平线；\n   - **抹线**：对每个结点，只保留它与**第一个（最左）孩子**的连线，抹掉它与其他孩子的连线；\n   - **旋转**：顺时针旋转 45 度整理，**左斜线变左孩子，水平线变右孩子**。\n2. **森林转二叉树**：先分别把每棵树转成二叉树，再把第 2 棵、第 3 棵直至第 $m$ 棵树的根依次挂在前一棵树根结点的 **`rchild`（右孩子）** 上！",
+      "first_line_and_bounds": "转换边界与还原口诀：\n- **单棵树**转成的二叉树，**根结点的右子树必然为空**（因为这棵树只有一个根，没有右边的兄弟树！）；\n- **二叉树还原为森林**：从根结点出发，沿着 **`rchild` 右脊柱**不断断开右指针（沿着右链依次拆出每一棵树的根），再对每棵二叉树把“右孩子连回原双亲”即可还原！",
+      "stuck_steps_or_code": "最易卡壳点：==森林转换中，树 $T_2$ 的根是作为 $T_1$ 根的右孩子，而 $T_1$ 第一个孩子的右兄弟依然是 $T_1$ 内部的孩子，别把整个森林的叶子都往根的右边挂！==\n- **代码结构对应（孩子兄弟法结构体）**：\n```c\ntypedef struct CSNode {\n  ElemType data;\n  struct CSNode *firstchild;   // 对应二叉树的 lchild（第一个孩子）\n  struct CSNode *nextsibling;  // 对应二叉树的 rchild（右兄弟）\n} CSNode, *CSTree;\n```\n记牢这 2 个英文名字：**`firstchild` = 左孩子，`nextsibling` = 右孩子**，看代码还是手画都绝不会搞反！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：把一棵有 3 个孩子的树转成二叉树后，根结点还是有左孩子和右孩子，或者把二叉树还原成一般树时只要根结点有右孩子就说明它肯定是一棵多分支树而不是森林。",
+      "accurate_conclusion": "恰好相反！\n1. **单棵树**转成的二叉树，根结点绝对**没有右子树**（因为根没有兄弟）；\n2. 反过来，如果一棵二叉树的根结点**有右子树**，那它还原回去必然是一个**至少包含两棵树的森林**（`root->rchild` 是第二棵树的树根），绝不可能是单棵树！",
+      "mnemonic": "左孩右兄连兄弟，抹除长子外连线；单树根必无右子，根有右子必森林。"
+    }
+  },
+  {
+    "id": "ds-tree-12",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "森林与二叉树遍历对应关系及空指针/叶结点数量推算",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "森林遍历",
+      "空指针计算",
+      "叶结点对应",
+      "408高频选择"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "选择题询问：“森林的先序/中序遍历对应转换后二叉树的哪种遍历？”或者经典计算题：“已知森林 $F$ 有 $n$ 个结点、$k$ 个非叶结点（或 3 棵树有各自结点数），问转换后二叉树中**左指针域为空**或**右指针域为空**的结点各有多少个？”",
+      "direction_and_fallback": "核心两条铁律（**每年 408 选择题高频常客**）：\n1. **遍历严格等价关系**：\n   - 树先根遍历 $\\equiv$ 二叉树**先序**遍历；\n   - 树后根遍历 $\\equiv$ 二叉树**中序**遍历；\n   - 森林先序遍历 $\\equiv$ 二叉树**先序**遍历；\n   - 森林中序遍历（即依次对每棵树做后根遍历）$\\equiv$ 二叉树**中序**遍历。\n2. **空指针域语义翻译**：\n   - 二叉树中 `lchild == NULL` $\\iff$ 该结点在森林中**没有孩子（即森林的叶结点）**！\n   - 二叉树中 `rchild == NULL` $\\iff$ 该结点在森林中**没有右兄弟（是其双亲的最后一个孩子，或森林里最后一棵树的根）**！",
+      "first_line_and_bounds": "经典数量推算公式（设森林 $F$ 共有 $m$ 棵树、$n$ 个结点、$k$ 个非叶分支结点）：\n1. **转换后二叉树中左链域为空的个数** = **森林中的叶结点总数** = $n - k$；\n2. **转换后二叉树中右链域为空的个数** = **$k + 1$**！（推导：森林中每一个非叶结点，它的孩子里恰好有最后 1 个孩子没有右兄弟，贡献 1 个；外加全部 $m$ 棵树的根里，最后一棵树的根没有右兄弟，再贡献 1 个，合计 $k + 1$，**与森林有几棵树 $m$ 无关**！）。",
+      "stuck_steps_or_code": "最易卡壳点：==已知森林有 3 棵树，结点数分别为 $n_1, n_2, n_3$，但没告诉你叶结点数 $k$，怎么直接算右指针为空的个数？还是问“右子树为空的结点数”？==\n- 若题目直接问森林中分支结点（非叶）数为 $k$，右空指针数秒答 **$k + 1$**；\n- 若题干反过来给转换后二叉树有 $L$ 个结点左链域为空，那森林中**非叶结点数就是 $n - L$**，于是右链域为空必为 $(n - L) + 1$！\n- **特例速验**：设森林 2 棵树：树1 `A(B, C)`，树2 `D`。总结点 $n=4$，非叶只有 `A`（$k=1$）。转二叉树：`A` 左孩 `B`、右孩 `D`；`B` 右孩 `C`。检查空指针：无左孩的 `{B, C, D}` 共 3 个（$=4-1$）；无右孩的 `{C, D}` 共 **2 个**（$= k + 1 = 1 + 1$）！100% 吻合！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：森林转成二叉树后，总共有 3 棵独立的树，每棵树的树根都应该没有右兄弟，所以右指针为空的结点数应该等于 $k + 3$（非叶结点数 + 森林中树的棵数）。",
+      "accurate_conclusion": "算多了！3 棵树的树根在转换时是**连成兄弟链**的：第 1 棵树根的 `rchild` 指向第 2 棵树的根，第 2 棵指向第 3 棵，**只有最后第 3 棵树的根**才没有右兄弟！因此不管森林里有多少棵树，所有树根加起来总共只贡献 **1** 个 `rchild == NULL`，总数永远是 **$k + 1$**！",
+      "mnemonic": "先根先序后根中，森林中序即二叉中；左空对应森林叶，右空永远非叶加一。"
+    }
+  },
+  {
+    "id": "ds-tree-13",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "哈夫曼树手算构造与“非叶权值和 = WPL”双验法",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "哈夫曼树",
+      "WPL计算",
+      "最优二叉树",
+      "408必考"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出 $n$ 个带权叶子结点（如 `{2, 3, 5, 7, 11}`），要求构造哈夫曼树、求带权路径长度 WPL、总结点数或非叶结点数。",
+      "direction_and_fallback": "核心构建与速验规则：\n1. **构造方法**：每次从森林中选**根权值最小的两棵树**合并，新根权值为两者之和，重复 $n - 1$ 次直到合成一棵树；\n2. **结构性质**：标准（2 叉）哈夫曼树**不存在度为 1 的结点**（$n_1 = 0$），因此：\n   - 非叶结点（度为 2）总数：$n_2 = n - 1$；\n   - 哈夫曼树总结点数：**$2n - 1$**。\n3. **WPL 双重检验**：\n   - **定义法**：$\\text{WPL} = \\sum_{i=1}^{n} w_i \\cdot l_i$（$l_i$ 为根到叶的**边数**）；\n   - **秒算检验法**：==$\\text{WPL}$ 严格等于所有 $(n-1)$ 个新合成的非叶分支结点的权值之和！==",
+      "first_line_and_bounds": "路径长度 $l_i$ 边界细节：\n- 根结点的深度（路径长度）为 **0**，第 2 层（根的直接孩子）路径长度为 **1**；\n- 若某权值较小的结点在第 4 层，它的路径长度 $l_i = 3$（千万别把层数 $4$ 直接乘上去！）。",
+      "stuck_steps_or_code": "最易卡壳点：==合并过程中新产生的中间和如果比未使用的原始权值还小，下一轮必须先合并那个中间和，不能只按原数组从小到大盲目相加！==\n- **例题双验演练**（权值 `{2, 3, 5, 7, 11}`）：\n  1. 选最小 `2, 3` $\\to$ 合成 **`5`**；余 `{5, 5, 7, 11}`\n  2. 选最小 `5, 5` $\\to$ 合成 **`10`**；余 `{7, 10, 11}`\n  3. 选最小 `7, 10` $\\to$ 合成 **`17`**；余 `{11, 17}`\n  4. 选最小 `11, 17` $\\to$ 合成 **`28`**。\n- **检验 1（非叶之和）**：$5 + 10 + 17 + 28 =$ ==**60**==；\n- **检验 2（叶权乘边数）**：画出层次图逐叶验证：\n  - 根 `28`（边数 0）；孩子 `11`（**边数 1**）与 `17`（边数 1）；\n  - `17` 孩子 `7`（**边数 2**）与 `10`（边数 2）；\n  - `10` 孩子原叶 `5`（**边数 3**）与合成 `5`（边数 3）；\n  - 合成 `5` 孩子 `2`（**边数 4**）与 `3`（**边数 4**）！\n  - 算定义法：$2\\times 4 + 3\\times 4 + 5\\times 3 + 7\\times 2 + 11\\times 1 = 8 + 12 + 15 + 14 + 11 =$ ==**60**==！\n  利用“非叶权值和 = WPL”在草稿纸上一眼就能把数错深度的失误查出来！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：算哈夫曼树 WPL 时图快直接拿权值乘“所在层数”（根算第 1 层），或者把原数组排好序后像累加器一样依次往后加而不看新合成的结点权值。",
+      "accurate_conclusion": "两个经典错！\n1. **带权路径长度乘的是边数（根深度为 0）**，不是层数！乘层数会多出 $\\sum w_i$；\n2. 每次合并产生的新权值必须放回集合重新比大小。做完后**用“所有合成的新分支结点权值相加”核对一遍 WPL**，若和定义法对不上说明一定画错了层数或算错了乘法！",
+      "mnemonic": "每次挑俩最小和，放回重排再挑俩；非叶之和等WPL，双法核对绝不差。"
+    }
+  },
+  {
+    "id": "ds-tree-14",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "2014 408真题母题：代码计算二叉树叶结点 WPL",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "2014真题",
+      "WPL代码",
+      "二叉树递归",
+      "层序计算"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "算法大题给出二叉树结点结构（含 `weight`, `left`, `right` 三个域），要求设计高效算法求该二叉树所有**叶结点**的带权路径长度之和 $\\text{WPL}$（2014 年 408 算法大题真题）。",
+      "direction_and_fallback": "核心两套满分模板：\n1. **先序递归传深度法（代码极短、最推荐！）**：\n   - 递归函数多带一个参数 `deep`（根调用时传 **`deep = 0`**！）；\n   - 遇到空结点返回 `0`；遇到叶结点返回 `root->weight * deep`；否则返回左右子树 `wpl_PreOrder(root->left, deep + 1) + wpl_PreOrder(root->right, deep + 1)` 之和！\n2. **层序遍历法（非递归保底思路）**：用 `last` 哨兵记录当前层数 `deep`（初值 `0`），出队时若为叶结点就累加 `p->weight * deep`。",
+      "first_line_and_bounds": "规范起手第一行：\n- 主入口函数必须包一层单参接口 `int WPL(BiTree root)`，内部调用 `return wpl_PreOrder(root, 0);`；\n- **核心边界**：\n  1. 起始深度必须传 **`0`**，不能传 `1`；\n  2. 非叶结点自己的 `weight` 域（即使非零）**绝不能累加进 WPL**，只有 `left == NULL && right == NULL` 的叶结点才计入！",
+      "stuck_steps_or_code": "最易卡壳点：==主函数调用 `wpl_PreOrder(root, 1)` 导致深度多算 1，或者只判断 `if (root->left == NULL)` 而忘了 `&& root->right == NULL`！==\n```c\ntypedef struct BiTNode {\n  int weight;\n  struct BiTNode *left, *right;\n} BiTNode, *BiTree;\n\nint wpl_PreOrder(BiTree root, int deep) {\n  if (root == NULL) return 0;                        // 空结点返回 0\n  if (root->left == NULL && root->right == NULL) {   // 仅叶结点累加\n    return root->weight * deep;\n  }\n  return wpl_PreOrder(root->left, deep + 1) +\n         wpl_PreOrder(root->right, deep + 1);\n}\n\nint WPL(BiTree root) {\n  return wpl_PreOrder(root, 0);                      // 根结点深度必须为 0\n}\n```"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：求 WPL 的时候从根开始递归，根算第 1 层所以传入 `deep = 1`；或者觉得树里所有结点的 `weight * deep` 都要加起来才算带权路径长度。",
+      "accurate_conclusion": "全错！\n1. WPL 的定义是**叶结点权值 $\\times$ 根到该叶结点的路径边数**，根结点到自己的边数为 **0**，所以根结点初始深度必须传入 **`0`**！\n2. WPL 只对**叶结点**求和，非叶结点即使题目里也存了辅助权值，在写递归判断时也必须跳过，只在 `left == NULL && right == NULL` 时累加！",
+      "mnemonic": "真题WPL传深零，空返零来叶才乘；非叶只管往下传，累加非叶必扣分。"
+    }
+  },
+  {
+    "id": "ds-tree-15",
+    "subject": "数据结构",
+    "category": "408",
+    "topic": "二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换",
+    "title": "哈夫曼前缀编码判定、不唯一性与 k 叉树补虚结点",
+    "difficulty": 3,
+    "frequency": "高频易错",
+    "tags": [
+      "哈夫曼编码",
+      "前缀码",
+      "k叉哈夫曼",
+      "408高频选择"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "选择题考察：给出几个 0/1 编码集合判断哪个是合法前缀编码；或问哈夫曼编码是否唯一、比定长编码节省多少比特；或给出 $k$ 叉哈夫曼树（如三叉树）求虚结点补充个数与 WPL。",
+      "direction_and_fallback": "核心三大高频考点：\n1. **前缀编码充要条件**：集合内**没有任何一个编码是另一个编码的前缀** $\\iff$ 在编码二叉树中，**所有字符全部落在叶子结点上**（非叶分支点不对应字符），译码无二义性！\n2. **唯一性辨析**：哈夫曼树的形态和具体 0/1 编码**不唯一**（左右子树可交换、同权合并顺序可不同），但**最小 WPL 的数值永远唯一**！\n3. **$k$ 叉哈夫曼补虚结点公式**：每次 $k$ 叉合并减少 $k - 1$ 个结点，最后剩 1 个根，故要求总结点数 $n'$ 满足 $(n' - 1) \\bmod (k - 1) = 0$。若 $(n - 1) \\bmod (k - 1) = r \\ne 0$，则需补 **`k - 1 - r`** 个权值为 **`0`** 的虚结点！",
+      "first_line_and_bounds": "定长 vs 变长（哈夫曼）编码对比边界：\n- 若共有 $n$ 种不同字符，定长编码每个字符需要 **$\\lceil \\log_2 n \\rceil$** 比特（如 5 种字符至少用 3 位定长编码）；\n- 压缩比 / 节省存储计算：定长总比特 $= (\\sum w_i)\\cdot \\lceil \\log_2 n \\rceil$，变长总比特 $= \\text{WPL}$。",
+      "stuck_steps_or_code": "最易卡壳点：==三叉哈夫曼树（$k=3$）有 6 个权值 `{2, 3, 4, 5, 6, 7}` 时需要补几个 0 结点？记住“补了的 0 结点一定要在第一轮就拿去参与合并”，绝不能留到最后一层！==\n1. **计算补充虚结点数**：$n = 6, k = 3$，$(6 - 1) \\bmod (3 - 1) = 5 \\bmod 2 = 1 \\ne 0$，需要补 ==$3 - 1 - 1 = 1$== 个权值为 `0` 的虚结点！\n2. **第一轮合并**：把 `{0, 2, 3, 4, 5, 6, 7}` 中最小的 3 个 **`0, 2, 3`** 合并成 **`5`**，余下 `{4, 5, 5, 6, 7}`（共 5 个）；\n3. **第二轮合并**：选最小的 3 个 **`4, 5, 5`** 合并成 **`14`**，余下 `{6, 7, 14}`（共 3 个）；\n4. **第三轮合并**：选 **`6, 7, 14`** 合并成 **`27`**。\n5. **验证 WPL**：非叶权值和 $= 5 + 14 + 27 = 46$！（补的 `0` 放在最深层权值为 0 不增加 WPL，但帮它拉低了其他大权值的深度！）"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：1) 编码 `{0, 01, 10, 11}` 里没有任何两个完全相同的码字，应该可以无二义译码；2) 三叉哈夫曼遇到不够整除时，先按每次选 3 个合完，最后剩下 2 个再凑合合并成一个根！",
+      "accurate_conclusion": "全错！\n1. `0` 是 `01` 的前缀！收到 `01` 时译码器无法判断是 `0` 还是 `01`，因此非前缀编码无法唯一译码。\n2. 如果最后剩下 2 个才两两合并（把空缺留在了离根最近的第 1 层），就会让高权值结点白白多深 1 层，算出来的 WPL **不是最小**！必须一开始就在最深处补足权值为 0 的虚结点再统一每次选 $k$ 个最小合并。",
+      "mnemonic": "前缀互不包含全落叶，码不唯一WPL唯一；k叉缺枝先补零，n减一除k减一余r补k减一减r。"
     }
   }
 ]

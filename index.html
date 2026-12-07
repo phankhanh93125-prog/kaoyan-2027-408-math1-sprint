@@ -69,6 +69,10 @@
           <button type="button" class="status-chip" data-status="unmastered" id="filter-status-unmastered">未掌握</button>
           <button type="button" class="status-chip" data-status="stuck" id="filter-status-stuck">易卡壳</button>
           <button type="button" class="status-chip" data-status="mastered" id="filter-status-mastered">已斩杀</button>
+          <button type="button" class="status-chip status-chip-hidden" data-status="hidden" id="filter-status-hidden">
+            <span>已跳过题型</span>
+            <span class="chip-count" id="hidden-count">0</span>
+          </button>
         </div>
         <button type="button" class="shuffle-btn" id="btn-shuffle" title="随机打乱当前筛选队列" aria-label="随机打乱当前队列">
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -223,8 +227,18 @@
           </div>
         </div>
 
-        <!-- Tags Footer -->
-        <div class="card-tags" id="card-tags"></div>
+        <!-- Tags & Skip Action Footer -->
+        <div class="card-footer-row">
+          <div class="card-tags" id="card-tags"></div>
+          <button type="button" class="card-skip-btn" id="btn-skip-card" title="这类题已不需要，点击彻底跳过并隐藏">
+            <svg class="skip-icon" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path>
+              <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path>
+              <line x1="1" y1="1" x2="23" y2="23"></line>
+            </svg>
+            <span id="btn-skip-card-text">这类题已不需要 / 彻底跳过</span>
+          </button>
+        </div>
       </article>
     </main>
 
@@ -308,7 +322,10 @@
 
     <div class="drawer-footer">
       <div class="source-status" id="source-status"></div>
-      <button type="button" class="danger-link-btn" id="btn-reset-progress">清空本地学习进度</button>
+      <div class="drawer-footer-actions">
+        <button type="button" class="danger-link-btn" id="btn-reset-progress">清空本地学习进度</button>
+        <button type="button" class="restore-link-btn" id="btn-restore-hidden" hidden>恢复全部已跳过题型</button>
+      </div>
     </div>
   </aside>
 
