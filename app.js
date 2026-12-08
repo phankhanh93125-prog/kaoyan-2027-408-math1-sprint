@@ -47,6 +47,7 @@
     currentMode: 'scaffold', // 'scaffold' | 'trap'
     scaffoldStep: 0, // 0..3
     trapFlipped: false,
+    selectedQuizOption: null,
     touchStartX: 0,
     touchStartY: 0,
     touchIgnore: false
@@ -63,6 +64,7 @@
       'btn-theme',
       'subject-filters',
       'status-filters',
+      'concrete-count',
       'hidden-count',
       'btn-shuffle',
       'card-stage',
@@ -79,6 +81,16 @@
       'mode-switch',
       'mode-tab-scaffold',
       'mode-tab-trap',
+      'concrete-section',
+      'concrete-problem-wrap',
+      'content-concrete-problem',
+      'interactive-check-wrap',
+      'content-quiz-question',
+      'quiz-options',
+      'quiz-explanation',
+      'quiz-exp-verdict',
+      'btn-quiz-retry',
+      'content-quiz-explanation',
       'scaffold-panel',
       'step-track',
       'scaffold-blocks',
@@ -160,7 +172,7 @@
       if (savedPrefs) {
         const prefs = JSON.parse(savedPrefs);
         if (prefs.subjectFilter) state.subjectFilter = prefs.subjectFilter;
-        if (['all', 'unmastered', 'stuck', 'mastered', 'hidden'].includes(prefs.statusFilter)) {
+        if (['all', 'unmastered', 'stuck', 'mastered', 'concrete', 'hidden'].includes(prefs.statusFilter)) {
           state.statusFilter = prefs.statusFilter;
         }
         if (prefs.currentMode === 'scaffold' || prefs.currentMode === 'trap') {
@@ -300,6 +312,25 @@
       raw.trap &&
       (raw.trap.wrong_intuition || raw.trap.accurate_conclusion || raw.trap.mnemonic)
     );
+    const concreteProblem =
+      typeof raw.concrete_problem === 'string' && raw.concrete_problem.trim()
+        ? raw.concrete_problem.trim()
+        : '';
+    const rawCheck = raw.interactive_check;
+    const interactiveCheck =
+      rawCheck &&
+      typeof rawCheck === 'object' &&
+      Array.isArray(rawCheck.options) &&
+      rawCheck.options.length > 0
+        ? {
+            question: String(rawCheck.question || '卡点破局一步：下一步该如何处理？'),
+            options: rawCheck.options.map((opt) => String(opt)),
+            answer_index: Number.isInteger(rawCheck.answer_index)
+              ? rawCheck.answer_index
+              : Number(rawCheck.answer_index) || 0,
+            explanation: String(rawCheck.explanation || '')
+          }
+        : null;
 
     return {
       id,
@@ -311,6 +342,9 @@
       frequency: raw.frequency || '高频考点',
       tags: Array.isArray(raw.tags) ? raw.tags : [],
       defaultMode: raw.default_mode === 'trap' ? 'trap' : 'scaffold',
+      concreteProblem,
+      interactiveCheck,
+      hasConcrete: Boolean(concreteProblem || interactiveCheck),
       scaffold: hasScaffold
         ? {
             trigger_features: raw.scaffold.trigger_features || '',
@@ -555,6 +589,8 @@
       const hidden = isCardHidden(card.id);
       if (state.statusFilter === 'hidden') {
         if (!hidden) return false;
+      } else if (state.statusFilter === 'concrete') {
+        if (hidden || !card.hasConcrete) return false;
       } else {
         if (hidden) return false;
         if (state.statusFilter !== 'all' && getCardStatus(card.id) !== state.statusFilter) {
@@ -570,6 +606,8 @@
           card.topic,
           card.subject,
           card.tags.join(' '),
+          card.concreteProblem || '',
+          card.interactiveCheck ? card.interactiveCheck.question : '',
           card.scaffold ? card.scaffold.trigger_features : '',
           card.trap ? card.trap.wrong_intuition : ''
         ]
@@ -601,9 +639,12 @@
     savePrefs();
   }
 
-  function resetCardInteractionState() {
+  function resetCardInteractionState(keepQuiz = false) {
     state.scaffoldStep = 0;
     state.trapFlipped = false;
+    if (!keepQuiz) {
+      state.selectedQuizOption = null;
+    }
   }
 
   /* ========================================================================
@@ -614,6 +655,7 @@
     let mastered = 0;
     let stuck = 0;
     let unmastered = 0;
+    let concreteCount = 0;
     let hiddenCount = 0;
 
     state.allCards.forEach((card) => {
@@ -622,6 +664,7 @@
         return;
       }
       total += 1;
+      if (card.hasConcrete) concreteCount += 1;
       const st = getCardStatus(card.id);
       if (st === 'mastered') mastered += 1;
       else if (st === 'stuck') stuck += 1;
@@ -637,6 +680,9 @@
     dom['stat-stuck'].textContent = String(stuck);
     dom['stat-mastered'].textContent = String(mastered);
 
+    if (dom['concrete-count']) {
+      dom['concrete-count'].textContent = String(concreteCount);
+    }
     if (dom['hidden-count']) {
       dom['hidden-count'].textContent = String(hiddenCount);
     }
@@ -647,12 +693,14 @@
 
   function renderSubjectFilters() {
     const showOnlyHidden = state.statusFilter === 'hidden';
+    const showOnlyConcrete = state.statusFilter === 'concrete';
     const counts = {};
     let totalCount = 0;
 
     state.allCards.forEach((card) => {
       const hidden = isCardHidden(card.id);
       if (showOnlyHidden ? !hidden : hidden) return;
+      if (showOnlyConcrete && !card.hasConcrete) return;
       totalCount += 1;
       counts[card.subject] = (counts[card.subject] || 0) + 1;
     });
@@ -693,6 +741,95 @@
       .join('');
   }
 
+  function renderConcreteSection(card) {
+    const section = dom['concrete-section'];
+    if (!section) return;
+
+    if (!card.hasConcrete) {
+      section.hidden = true;
+      return;
+    }
+
+    section.hidden = false;
+
+    if (card.concreteProblem) {
+      dom['concrete-problem-wrap'].hidden = false;
+      dom['content-concrete-problem'].innerHTML = renderRichContent(card.concreteProblem);
+    } else {
+      dom['concrete-problem-wrap'].hidden = true;
+      dom['content-concrete-problem'].innerHTML = '';
+    }
+
+    const check = card.interactiveCheck;
+    if (check && check.options.length > 0) {
+      dom['interactive-check-wrap'].hidden = false;
+      dom['content-quiz-question'].innerHTML = renderRichContent(check.question);
+      dom['quiz-options'].innerHTML = check.options
+        .map((rawOpt, idx) => {
+          const fallbackLetter = String.fromCharCode(65 + idx);
+          const match = rawOpt.match(/^\s*([A-Za-z])\s*[.、:：]\s*([\s\S]*)$/);
+          const key = match ? match[1].toUpperCase() : fallbackLetter;
+          const body = match ? match[2] : rawOpt;
+          return (
+            `<button type="button" class="quiz-option-btn" data-opt-index="${idx}">` +
+              `<span class="quiz-opt-key">${escapeHtml(key)}</span>` +
+              `<span class="quiz-opt-content rich-content">${renderRichContent(body)}</span>` +
+            `</button>`
+          );
+        })
+        .join('');
+      updateQuizFeedback(card, false);
+    } else {
+      dom['interactive-check-wrap'].hidden = true;
+      dom['quiz-options'].innerHTML = '';
+      dom['quiz-explanation'].hidden = true;
+    }
+  }
+
+  function updateQuizFeedback(card, scrollIntoView) {
+    const check = card && card.interactiveCheck;
+    if (!check) return;
+
+    const selected = state.selectedQuizOption;
+    const answerIdx = check.answer_index;
+    const buttons = dom['quiz-options'].querySelectorAll('.quiz-option-btn');
+
+    if (selected === null) {
+      buttons.forEach((btn) => {
+        btn.classList.remove('is-answered', 'is-correct', 'is-wrong', 'is-dimmed');
+      });
+      dom['quiz-explanation'].hidden = true;
+      dom['quiz-explanation'].classList.remove('is-right', 'is-wrong');
+      return;
+    }
+
+    const isRight = selected === answerIdx;
+    buttons.forEach((btn) => {
+      const idx = Number(btn.dataset.optIndex);
+      btn.classList.add('is-answered');
+      btn.classList.toggle('is-correct', idx === answerIdx);
+      btn.classList.toggle('is-wrong', !isRight && idx === selected);
+      btn.classList.toggle('is-dimmed', idx !== answerIdx && idx !== selected);
+    });
+
+    const answerLetter = String.fromCharCode(65 + Math.max(0, answerIdx));
+    dom['quiz-exp-verdict'].textContent = isRight
+      ? `回答正确 · 精准破局（选 ${answerLetter}）`
+      : `踩坑了 · 正确答案应为 ${answerLetter}`;
+    dom['content-quiz-explanation'].innerHTML = renderRichContent(
+      check.explanation || '请结合下方分步脚手架核对完整推导。'
+    );
+    dom['quiz-explanation'].classList.toggle('is-right', isRight);
+    dom['quiz-explanation'].classList.toggle('is-wrong', !isRight);
+    dom['quiz-explanation'].hidden = false;
+
+    if (scrollIntoView) {
+      requestAnimationFrame(() => {
+        dom['quiz-explanation'].scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+    }
+  }
+
   function renderCurrentCard() {
     const list = state.filteredCards;
 
@@ -710,6 +847,13 @@
             : `“${state.subjectFilter}”下暂无已跳过的卡片`;
         dom['empty-desc'].textContent =
           '点击任意卡片底部的“这类题已不需要 / 彻底跳过”后，卡片会立即隐藏并归档到这里，可随时恢复。';
+      } else if (state.statusFilter === 'concrete') {
+        dom['empty-title'].textContent =
+          state.subjectFilter === '全部'
+            ? '暂无已含具体母题的卡片'
+            : `“${state.subjectFilter}”下暂无已含具体母题的卡片`;
+        dom['empty-desc'].textContent =
+          '可先点击顶部“全部”科目查看已升级具体母题的卡片，其余科目将在后续批次陆续完成具体化改造。';
       } else {
         dom['empty-title'].textContent = `“${state.subjectFilter}”下暂无符合条件的卡片`;
         dom['empty-desc'].textContent =
@@ -746,6 +890,9 @@
     dom['mode-tab-trap'].classList.toggle('is-active', state.currentMode === 'trap');
     dom['mode-tab-scaffold'].setAttribute('aria-selected', String(state.currentMode === 'scaffold'));
     dom['mode-tab-trap'].setAttribute('aria-selected', String(state.currentMode === 'trap'));
+
+    // Concrete mother problem & interactive check (if present on this card)
+    renderConcreteSection(card);
 
     // Render tags
     dom['card-tags'].innerHTML = card.tags
@@ -898,7 +1045,7 @@
             `<span class="status-dot dot-${st} drawer-item-dot"></span>` +
             `<span class="drawer-item-body">` +
               `<div class="drawer-item-title">${idx + 1}. ${escapeHtml(card.title)}</div>` +
-              `<div class="drawer-item-meta">${escapeHtml(card.subject)} · ${hiddenTag}${escapeHtml(STATUS_LABELS[st])} · ${escapeHtml(card.frequency)}</div>` +
+              `<div class="drawer-item-meta">${escapeHtml(card.subject)} · ${card.hasConcrete ? '含母题 · ' : ''}${hiddenTag}${escapeHtml(STATUS_LABELS[st])} · ${escapeHtml(card.frequency)}</div>` +
             `</span>` +
           `</button>`
         );
@@ -945,7 +1092,7 @@
     if (state.currentMode === mode) return;
 
     state.currentMode = mode;
-    resetCardInteractionState();
+    resetCardInteractionState(true);
     savePrefs();
     renderCurrentCard();
   }
@@ -1048,9 +1195,40 @@
         if (!hasHiddenInSubject) {
           state.subjectFilter = '全部';
         }
+      } else if (state.statusFilter === 'concrete' && state.subjectFilter !== '全部') {
+        const hasConcreteInSubject = state.allCards.some(
+          (c) => !isCardHidden(c.id) && c.hasConcrete && c.subject === state.subjectFilter
+        );
+        if (!hasConcreteInSubject) {
+          state.subjectFilter = '全部';
+        }
       }
       applyFilters(true);
     });
+
+    if (dom['quiz-options']) {
+      dom['quiz-options'].addEventListener('click', (e) => {
+        const btn = e.target.closest('.quiz-option-btn');
+        if (!btn) return;
+        e.stopPropagation();
+        const card = state.filteredCards[state.currentIndex];
+        if (!card || !card.interactiveCheck) return;
+        const optIdx = Number(btn.dataset.optIndex);
+        if (Number.isNaN(optIdx)) return;
+        state.selectedQuizOption = optIdx;
+        updateQuizFeedback(card, true);
+      });
+    }
+
+    if (dom['btn-quiz-retry']) {
+      dom['btn-quiz-retry'].addEventListener('click', (e) => {
+        e.stopPropagation();
+        const card = state.filteredCards[state.currentIndex];
+        if (!card || !card.interactiveCheck) return;
+        state.selectedQuizOption = null;
+        updateQuizFeedback(card, false);
+      });
+    }
 
     dom['btn-shuffle'].addEventListener('click', () => {
       state.isShuffled = !state.isShuffled;

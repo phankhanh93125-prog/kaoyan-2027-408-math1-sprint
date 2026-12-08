@@ -69,6 +69,10 @@
           <button type="button" class="status-chip" data-status="unmastered" id="filter-status-unmastered">未掌握</button>
           <button type="button" class="status-chip" data-status="stuck" id="filter-status-stuck">易卡壳</button>
           <button type="button" class="status-chip" data-status="mastered" id="filter-status-mastered">已斩杀</button>
+          <button type="button" class="status-chip status-chip-concrete" data-status="concrete" id="filter-status-concrete">
+            <span>已含具体母题</span>
+            <span class="chip-count" id="concrete-count">0</span>
+          </button>
           <button type="button" class="status-chip status-chip-hidden" data-status="hidden" id="filter-status-hidden">
             <span>已跳过题型</span>
             <span class="chip-count" id="hidden-count">0</span>
@@ -125,6 +129,29 @@
             </button>
           </div>
         </div>
+
+        <!-- Concrete Mother Problem & Interactive One-Hand Check (Optional) -->
+        <section class="concrete-section" id="concrete-section" hidden>
+          <div class="concrete-problem-wrap" id="concrete-problem-wrap" hidden>
+            <div class="concrete-header">
+              <span class="concrete-badge">真题具体母题</span>
+              <span class="concrete-subhint">先看具体题干再点选破局</span>
+            </div>
+            <div class="rich-content concrete-problem-body" id="content-concrete-problem"></div>
+          </div>
+
+          <div class="interactive-check-wrap" id="interactive-check-wrap" hidden>
+            <div class="quiz-question rich-content" id="content-quiz-question"></div>
+            <div class="quiz-options" id="quiz-options" role="group" aria-label="破局选项"></div>
+            <div class="quiz-explanation" id="quiz-explanation" hidden>
+              <div class="quiz-exp-top">
+                <span class="quiz-exp-verdict" id="quiz-exp-verdict">解析</span>
+                <button type="button" class="quiz-retry-btn" id="btn-quiz-retry">重选</button>
+              </div>
+              <div class="rich-content quiz-exp-body" id="content-quiz-explanation"></div>
+            </div>
+          </div>
+        </section>
 
         <!-- Mode A: Scaffold (3-click progressive reveal) -->
         <div class="mode-panel scaffold-panel" id="scaffold-panel">
