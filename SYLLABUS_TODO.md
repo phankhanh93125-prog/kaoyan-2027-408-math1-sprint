@@ -49,10 +49,10 @@
 
 ## 五、数学一 · 线性代数（`data/math_linear.json`）
 
-- [ ] 线代：抽象行列式递推/加边法、伴随矩阵/分块矩阵求逆与矩阵秩的经典不等式 -> data/math_linear.json
-- [ ] 线代：含参线性方程组通解结构、同解与公共解判定及向量组等价/极大无关组证明 -> data/math_linear.json
-- [ ] 线代：特征值特征向量反推、矩阵相似对角化充要条件与实对称矩阵正交相似对角化 -> data/math_linear.json
-- [ ] 线代：二次型配方法/正交变换化标准形、正负惯性指数合同判定与正定矩阵判别 -> data/math_linear.json
+- [x] 线代：抽象行列式递推/加边法、伴随矩阵/分块矩阵求逆与矩阵秩的经典不等式 -> data/math_linear.json
+- [x] 线代：含参线性方程组通解结构、同解与公共解判定及向量组等价/极大无关组证明 -> data/math_linear.json
+- [x] 线代：特征值特征向量反推、矩阵相似对角化充要条件与实对称矩阵正交相似对角化 -> data/math_linear.json
+- [x] 线代：二次型配方法/正交变换化标准形、正负惯性指数合同判定与正定矩阵判别 -> data/math_linear.json
 
 ## 六、数学一 · 概率论与数理统计（`data/math_prob.json`）
 
