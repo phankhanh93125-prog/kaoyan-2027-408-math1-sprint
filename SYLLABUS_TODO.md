@@ -16,11 +16,11 @@
 
 - [x] 数据结构：链表原地逆置/快慢指针与栈队列循环判空满边界 -> data/ds_os.json
 - [x] 数据结构：二叉树非递归遍历、线索二叉树前后继与哈夫曼WPL/树森林转换 -> data/ds_os.json
-- [ ] 数据结构：图的最短路径(Dijkstra/Floyd)、拓扑排序与AOE关键路径活动余量 -> data/ds_os.json
-- [ ] 数据结构：KMP算法next与nextval手算及模式匹配比较次数边界 -> data/ds_os.json
-- [ ] 数据结构：平衡二叉树(AVL)旋转、红黑树插入染色与B/B+树分裂合并冷门细节 -> data/ds_os.json
-- [ ] 数据结构：散列表开放定址/拉链法ASL成功失败计算与装填因子陷阱 -> data/ds_os.json
-- [ ] 数据结构：快排划分变体、堆排序建堆调整、归并稳定性与外部排序败者树/置换选择 -> data/ds_os.json
+- [x] 数据结构：图的最短路径(Dijkstra/Floyd)、拓扑排序与AOE关键路径活动余量 -> data/ds_os.json
+- [x] 数据结构：KMP算法next与nextval手算及模式匹配比较次数边界 -> data/ds_os.json
+- [x] 数据结构：平衡二叉树(AVL)旋转、红黑树插入染色与B/B+树分裂合并冷门细节 -> data/ds_os.json
+- [x] 数据结构：散列表开放定址/拉链法ASL成功失败计算与装填因子陷阱 -> data/ds_os.json
+- [x] 数据结构：快排划分变体、堆排序建堆调整、归并稳定性与外部排序败者树/置换选择 -> data/ds_os.json
 - [x] 数据结构：408历年高频算法代码大题母题（双指针合并/循环移位/中位数/主元素/Partition/最小正整数/三元组/表达式树/顺序BST/图邻接矩阵） -> data/ds_os.json
 - [x] 操作系统：CPU调度周转/带权周转计算、多级反馈队列与内核/用户级线程切换 -> data/ds_os.json
 - [x] 操作系统：请求分页多级页表地址变换、TLB/Cache/缺页中断联合时延与页面置换抖动 -> data/ds_os.json
@@ -28,15 +28,15 @@
 
 ## 三、408 · 计算机组成原理与计算机网络（`data/coa_net.json`）
 
-- [ ] 计组：IEEE 754浮点数规格化/非规格化/舍入与定点加减溢出标志位(OF/CF/SF/ZF) -> data/coa_net.json
-- [ ] 计组：Cache直接/全相联/组相联地址拆分、脏位写回、LRU替换与总容量位宽计算 -> data/coa_net.json
-- [ ] 计组：指令系统寻址方式(变址/基址/相对转移PC偏移)与RISC/CISC定长变长编码 -> data/coa_net.json
-- [ ] 计组：五段流水线数据旁路/load-use阻塞、控制冒险与硬布线/微程序控制字段长度 -> data/coa_net.json
-- [ ] 计组：总线突发传输带宽、多重中断屏蔽字/响应时序与DMA周期窃取计算 -> data/coa_net.json
-- [ ] 计网：物理层奈奎斯特/香农定理、曼彻斯特编码与CSMA/CD争用期最短帧长/退避算法 -> data/coa_net.json
-- [ ] 计网：滑动窗口(GBN/SR)序号空间与窗口上限、交换机自学习表与VLAN/STP冷门细节 -> data/coa_net.json
-- [ ] 计网：CIDR路由聚合/最长前缀匹配、IP分片MF/片偏移、ARP跨网段封装与NAT映射表 -> data/coa_net.json
-- [ ] 计网：TCP拥塞控制(慢开始/拥塞避免/快恢复ssthresh)、流量控制与三次握手/TIME_WAIT状态机 -> data/coa_net.json
+- [x] 计组：IEEE 754浮点数规格化/非规格化/舍入与定点加减溢出标志位(OF/CF/SF/ZF) -> data/coa_net.json
+- [x] 计组：Cache直接/全相联/组相联地址拆分、脏位写回、LRU替换与总容量位宽计算 -> data/coa_net.json
+- [x] 计组：指令系统寻址方式(变址/基址/相对转移PC偏移)与RISC/CISC定长变长编码 -> data/coa_net.json
+- [x] 计组：五段流水线数据旁路/load-use阻塞、控制冒险与硬布线/微程序控制字段长度 -> data/coa_net.json
+- [x] 计组：总线突发传输带宽、多重中断屏蔽字/响应时序与DMA周期窃取计算 -> data/coa_net.json
+- [x] 计网：物理层奈奎斯特/香农定理、曼彻斯特编码与CSMA/CD争用期最短帧长/退避算法 -> data/coa_net.json
+- [x] 计网：滑动窗口(GBN/SR)序号空间与窗口上限、交换机自学习表与VLAN/STP冷门细节 -> data/coa_net.json
+- [x] 计网：CIDR路由聚合/最长前缀匹配、IP分片MF/片偏移、ARP跨网段封装与NAT映射表 -> data/coa_net.json
+- [x] 计网：TCP拥塞控制(慢开始/拥塞避免/快恢复ssthresh)、流量控制与三次握手/TIME_WAIT状态机 -> data/coa_net.json
 
 ## 四、数学一 · 高等数学（`data/math_calculus.json`）
 
