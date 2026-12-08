@@ -7,7 +7,11 @@
     "title": "第二类曲面积分“一投二代三定号”标准起手模板",
     "difficulty": 3,
     "frequency": "必考母题",
-    "tags": ["投影法", "定号法则", "基础计算"],
+    "tags": [
+      "投影法",
+      "定号法则",
+      "基础计算"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干给出**非封闭、单值显式曲面** $\\Sigma: z = z(x,y)$（或 $x=x(y,z)$），明确指明取**上侧/下侧**（或前/后、右/左侧），且被积式仅含单项如 $\\iint_{\\Sigma} R(x,y,z)\\,\\mathrm{d}x\\mathrm{d}y$，或高斯公式补面后的底面计算。",
@@ -29,7 +33,11 @@
     "title": "三合一“转换投影法”（合一法）免算三个投影面",
     "difficulty": 4,
     "frequency": "高频大题",
-    "tags": ["合一法", "转换投影", "法向量技巧"],
+    "tags": [
+      "合一法",
+      "转换投影",
+      "法向量技巧"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干给出**非封闭曲面** $z = z(x,y)$（如旋转抛物面、斜平面、锥面），而被积式同时包含 $P\\,\\mathrm{d}y\\mathrm{d}z + Q\\,\\mathrm{d}z\\mathrm{d}x + R\\,\\mathrm{d}x\\mathrm{d}y$ 三项，若分开投影到 $yOz$、$zOx$ 面会重叠极难算，且补面用高斯公式反而更麻烦。",
@@ -51,7 +59,11 @@
     "title": "两类曲面积分互化（方向余弦 $\\cos\\alpha,\\cos\\beta,\\cos\\gamma$ 秒杀法）",
     "difficulty": 3,
     "frequency": "高频大题",
-    "tags": ["两类互化", "方向余弦", "球面锥面"],
+    "tags": [
+      "两类互化",
+      "方向余弦",
+      "球面锥面"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干出现**球面** $x^2+y^2+z^2=R^2$、**柱面** $x^2+y^2=R^2$ 或**平面** $Ax+By+Cz=D$，且被积函数形如 $f(r)(x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x + z\\,\\mathrm{d}x\\mathrm{d}y)$，或明确给出了**单位法向量** $\\mathbf{n} = (\\cos\\alpha, \\cos\\beta, \\cos\\gamma)$。",
@@ -73,7 +85,11 @@
     "title": "柱面/坐标平面投影退化归零（秒杀消项技巧）",
     "difficulty": 2,
     "frequency": "必考母题",
-    "tags": ["投影退化", "补面消项", "圆柱面"],
+    "tags": [
+      "投影退化",
+      "补面消项",
+      "圆柱面"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "曲面 $\\Sigma$ 为平行于坐标轴的**柱面**（如 $x^2+y^2=R^2$）或平行于坐标面的**平面**（如 $z=0, z=h, x=1$），尤其是作为高斯公式**补面**出现的底盖、顶盖或侧面。",
@@ -95,7 +111,11 @@
     "title": "第二类曲面积分奇偶对称性（与第一类完全相反的致命坑！）",
     "difficulty": 4,
     "frequency": "冷门陷阱",
-    "tags": ["奇偶对称性", "轮换对称性", "头号翻车点"],
+    "tags": [
+      "奇偶对称性",
+      "轮换对称性",
+      "头号翻车点"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干给出**关于坐标面对称的曲面**（如整球面、椭球面、关于 $xOy$ 对称的柱面），且被积函数中混有 $x, y, z$ 的奇偶幂次项（如 $z\\,\\mathrm{d}x\\mathrm{d}y$、$z^2\\,\\mathrm{d}x\\mathrm{d}y$、$x\\,\\mathrm{d}y\\mathrm{d}z$）。",
@@ -117,7 +137,11 @@
     "title": "高斯公式直接应用（闭曲面 + 光滑无奇点 + 内外侧定号）",
     "difficulty": 2,
     "frequency": "必考母题",
-    "tags": ["高斯公式", "散度", "内外侧定号"],
+    "tags": [
+      "高斯公式",
+      "散度",
+      "内外侧定号"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干给出**封闭曲面** $\\Sigma$（如球面、椭球面、正方体表面、柱面加顶底盖），明确标出**外侧**或**内侧**，且被积函数 $P, Q, R$ 在所围立体 $\\Omega$ 内及边界上具有一阶连续偏导数（无分母为零的奇点）。",
@@ -139,7 +163,11 @@
     "title": "高斯公式“补面法”：开放曲面补平面封闭（含方向与移项防错）",
     "difficulty": 4,
     "frequency": "必考母题",
-    "tags": ["补面法", "高斯公式", "开放曲面"],
+    "tags": [
+      "补面法",
+      "高斯公式",
+      "开放曲面"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干给出**开放的碗状/帽状曲面**（如上半球面 $z=\\sqrt{R^2-x^2-y^2}$、旋转抛物面 $z=1-x^2-y^2 (z\\ge 0)$、截断锥面），指定上侧/外侧，且被积函数含三项且散度 $P'_x + Q'_y + R'_z$ 非常简洁。",
@@ -161,7 +189,11 @@
     "title": "高斯公式“挖洞法”：孤立奇点（如原点 $r^3$ 分母）标准破局",
     "difficulty": 5,
     "frequency": "高频压轴",
-    "tags": ["挖洞法", "孤立奇点", "高斯公式压轴"],
+    "tags": [
+      "挖洞法",
+      "孤立奇点",
+      "高斯公式压轴"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干给出**包围原点 $(0,0,0)$（或定点 $M_0$）的任意闭曲面 $\\Sigma$**（形状常故意给得很丑，如 $x^4+y^4+z^4=1$ 或偏心椭球），被积函数分母含 $(x^2+y^2+z^2)^{3/2}$，且验算散度 $\\nabla\\cdot\\mathbf{F} = 0$（或很简单）。",
@@ -183,7 +215,11 @@
     "title": "高斯公式“补面 + 挖洞”双联压轴（含奇点在补面边界上！）",
     "difficulty": 5,
     "frequency": "高频压轴",
-    "tags": ["挖洞补面联立", "半球挖洞", "数学一压轴"],
+    "tags": [
+      "挖洞补面联立",
+      "半球挖洞",
+      "数学一压轴"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干给出**开放曲面** $\\Sigma$（如上半球面或上半椭球面 $z\\ge 0$），同时被积函数存在奇点 $(0,0,0)$——**奇点恰好落在你准备补的底平面 $z=0$ 上**，或者落在 $\\Sigma$ 与补面围成的立体内部。",
@@ -205,7 +241,11 @@
     "title": "椭球型奇点分母 $(ax^2+by^2+cz^2)^{3/2}$ 挖同心椭球秒杀法",
     "difficulty": 5,
     "frequency": "高频压轴",
-    "tags": ["椭球挖洞", "奇点变体", "数学一真题"],
+    "tags": [
+      "椭球挖洞",
+      "奇点变体",
+      "数学一真题"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干给出包围原点的任意闭曲面 $\\Sigma$（外侧），被积式形如：\n$$\\oiint_{\\Sigma} \\frac{x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x + z\\,\\mathrm{d}x\\mathrm{d}y}{(ax^2 + by^2 + cz^2)^{3/2}} \\quad (a,b,c > 0)$$",
@@ -227,7 +267,11 @@
     "title": "奇点为整条直线（如 $z$ 轴 $x^2+y^2=0$）时的“挖细圆柱”法",
     "difficulty": 5,
     "frequency": "冷门陷阱",
-    "tags": ["线奇点", "挖圆柱", "冷门压轴"],
+    "tags": [
+      "线奇点",
+      "挖圆柱",
+      "冷门压轴"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干给出包围 $z$ 轴一段的闭曲面（或柱面/球面），被积函数分母含 $x^2 + y^2$（如 $\\frac{x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x}{x^2+y^2}$），导致整条 $z$ 轴（$x=y=0$）都是奇点！",
@@ -249,7 +293,11 @@
     "title": "分片光滑拼接闭曲面（正方体/锥柱组合体）的高斯秒杀",
     "difficulty": 2,
     "frequency": "高频大题",
-    "tags": ["分片光滑", "正方体", "拼合曲面"],
+    "tags": [
+      "分片光滑",
+      "正方体",
+      "拼合曲面"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干给出**带棱角或分片拼接的封闭曲面**，例如正方体 $[0,a]^3$ 表面、四面体表面、圆柱+半球拼合体、上下双圆锥体，指定外侧或内侧。",
@@ -271,7 +319,11 @@
     "title": "方向导数 $\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S$ 与抽象函数综合大题",
     "difficulty": 4,
     "frequency": "高频压轴",
-    "tags": ["方向导数", "拉普拉斯算子", "格林第一公式"],
+    "tags": [
+      "方向导数",
+      "拉普拉斯算子",
+      "格林第一公式"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "题干出现 $\\oiint_{\\Sigma} \\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S$、$\\oiint_{\\Sigma} v\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S$，或者含有未知抽象二阶可微函数 $f(x), u(x,y,z)$ 与单位外法向量 $\\mathbf{n}$ 的点积。",
@@ -293,7 +345,11 @@
     "title": "致命禁区：什么时候能“先代曲面方程”，什么时候绝对不能代！",
     "difficulty": 4,
     "frequency": "冷门陷阱",
-    "tags": ["先代后算禁区", "高频扣分坑", "概念辨析"],
+    "tags": [
+      "先代后算禁区",
+      "高频扣分坑",
+      "概念辨析"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "被积函数中出现了与曲面方程完全吻合的式子，例如在球面 $\\Sigma: x^2+y^2+z^2=R^2$ 上积分 $\\oiint_{\\Sigma} (x^2+y^2+z^2)x\\,\\mathrm{d}y\\mathrm{d}z + \\dots$，让人极想先把 $x^2+y^2+z^2$ 替换成 $R^2$ 再用高斯公式。",
@@ -315,7 +371,11 @@
     "title": "高斯公式之后最后一公里：三重积分秒选坐标系防卡壳",
     "difficulty": 3,
     "frequency": "必考母题",
-    "tags": ["三重积分收尾", "先二后一", "柱球坐标定限"],
+    "tags": [
+      "三重积分收尾",
+      "先二后一",
+      "柱球坐标定限"
+    ],
     "default_mode": "scaffold",
     "scaffold": {
       "trigger_features": "已用高斯公式把第二类曲面积分化为了三重积分 $\\iiint_{\\Omega} f(x,y,z)\\,\\mathrm{d}v$，区域 $\\Omega$ 为旋转抛物面、圆锥、球体或偏心球体，最后一步积分上下限总容易算错或漏雅可比因子。",
@@ -327,6 +387,916 @@
       "wrong_intuition": "考场直觉：圆锥 $z = \\sqrt{3(x^2+y^2)}$ 斜率是 $\\sqrt{3}$，对应 $60^\\circ$，所以球坐标里极角 $\\varphi$ 的上限是 $\\frac{\\pi}{3}$！而且球坐标体积微元经常随手写成 $r\\sin\\varphi\\,\\mathrm{d}r\\mathrm{d}\\varphi\\mathrm{d}\\theta$。",
       "accurate_conclusion": "两个高频送分坑！\n1. 球坐标的 $\\varphi$ 是**与 $+z$ 轴的夹角**（不是与 $xOy$ 平面的仰角！）。锥面 $z = \\sqrt{3}\\rho$ 仰角是 $60^\\circ$，所以与 $z$ 轴的夹角 $\\varphi = 90^\\circ - 60^\\circ = \\frac{\\pi}{6}$！\n2. 球坐标雅可比行列式是 **$r^2\\sin\\varphi$**（$r$ 有平方，量纲必须是长度的三次方：$r^2\\cdot\\mathrm{d}r$）！",
       "mnemonic": "截面易算先二一，球微元r方乘正弦；φ角是与z轴夹，莫把仰角当φ限。"
+    }
+  },
+  {
+    "id": "calc-lim-01",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "泰勒展开阶数精准匹配、1的无穷次方型与变限积分/递推数列单调有界极限",
+    "title": "泰勒展开“上下同阶”与“加减抵消”精准定阶模板",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "泰勒展开",
+      "极限计算",
+      "等价无穷小"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现 $x \\to 0$ 的 $\\frac{0}{0}$ 型分式极限，分子或分母含多项加减（如 $x - \\sin x$、$\\tan x - \\sin x$、$\\ln(1+x) - x + \\frac{x^2}{2}$、$e^x - 1 - x$），直接用等价无穷小替换会出现分子相减归零而算错。",
+      "direction_and_fallback": "核心原则：**乘除放心等价替换，加减一律泰勒展开**。\n- **上下同阶原则**：若分母是单项幂 $A x^k$，分子每一项统一展开到 $x^k$ 阶即可；\n- **加减抵消原则**：若分子中两项低阶项互相抵消，一直展开到**第一个系数不为零的同阶幂次**为止。\n- **暴力保底思路**：不确定展开到几阶时，统一多展 1 阶（如常规题展到 $x^3$ 或 $x^4$），多余高阶项自动并入 $o(x^k)$ 绝不出错。",
+      "first_line_and_bounds": "规范起手第一行（熟背 6 个考场必用麦克劳林展开到 $x^3$ 或 $x^4$ 项）：\n$$e^x = 1 + x + \\frac{x^2}{2!} + \\frac{x^3}{3!} + o(x^3),\\quad \\sin x = x - \\frac{x^3}{6} + o(x^3)$$\n$$\\cos x = 1 - \\frac{x^2}{2} + \\frac{x^4}{24} + o(x^4),\\quad \\tan x = x + \\frac{x^3}{3} + o(x^3)$$\n$$\\ln(1+x) = x - \\frac{x^2}{2} + \\frac{x^3}{3} + o(x^3),\\quad (1+x)^\\alpha = 1 + \\alpha x + \\frac{\\alpha(\\alpha-1)}{2}x^2 + o(x^2)$$\n**边界条件**：展开前务必确认括号内整体 $u(x) \\to 0$；若自变量趋于 $x_0 \\ne 0$，先令 $t = x - x_0 \\to 0$ 平移再展开。",
+      "stuck_steps_or_code": "最易卡壳点：==复合函数（如 $e^{\\sin x}$、$\\ln(\\cos x)$）嵌套展开时，必须先估最高阶，再把内层展开代入外层并果断丢弃超出目标阶的高次项！==\n以常规真题 $\\lim_{x\\to 0}\\frac{e^{\\sin x} - e^x}{x^3}$ 为例（3 行稳解）：\n1. 先提公因式降复杂度：$e^{\\sin x} - e^x = e^x\\big(e^{\\sin x - x} - 1\\big)$；\n2. 因为 $x \\to 0$ 时 $e^x \\to 1$ 且 $\\sin x - x \\to 0$，利用 $e^u - 1 \\sim u$ 直接转化为：\n$$\\lim_{x\\to 0}\\frac{1 \\cdot (\\sin x - x)}{x^3}$$\n3. 展开 $\\sin x = x - \\frac{x^3}{6} + o(x^3)$，代入得 ==$\\lim_{x\\to 0}\\frac{-\\frac{1}{6}x^3 + o(x^3)}{x^3} = -\\frac{1}{6}$==（绝不要傻傻把 $e^{\\sin x}$ 硬展三层！）。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：求 $\\lim_{x\\to 0}\\frac{\\tan x - \\sin x}{x^3}$ 时，因为 $\\tan x \\sim x$ 且 $\\sin x \\sim x$，直接替换得 $\\frac{x - x}{x^3} = 0$！",
+      "accurate_conclusion": "严重错误！等价无穷小在**加减法中通常不能直接替换**（除非两项替换后主部之比不等于 $1$）。正确做法是展开到 $x^3$ 项：$\\tan x - \\sin x = \\left(x + \\frac{x^3}{3}\\right) - \\left(x - \\frac{x^3}{6}\\right) + o(x^3) = \\frac{1}{2}x^3 + o(x^3)$，极限应为 $\\frac{1}{2}$！",
+      "mnemonic": "乘除大胆用等价，加减一律展泰勒；上下同阶看分母，能提公因先提净。"
+    }
+  },
+  {
+    "id": "calc-lim-02",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "泰勒展开阶数精准匹配、1的无穷次方型与变限积分/递推数列单调有界极限",
+    "title": "$1^\\infty$ 型幂指极限三步秒杀公式与规范起手",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "幂指函数",
+      "1的无穷次方",
+      "基础计算"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求计算 $\\lim [u(x)]^{v(x)}$，代入极限点后底数 $u(x) \\to 1$、指数 $v(x) \\to \\infty$（如 $\\lim_{x\\to 0}(\\cos x + a x^2)^{\\frac{1}{x^2}}$ 或含参反求 $a, b$）。",
+      "direction_and_fallback": "核心公式（三步流水线）：\n1. **定型**：确认底数 $u \\to 1$ 且指数 $v \\to \\infty$；\n2. **脱帽转指数**：直接套用结论 $\\lim u^v = e^{\\lim (u - 1)v}$；\n3. **算指数极限**：把 $A = \\lim (u - 1)v$ 化为普通 $\\frac{0}{0}$ 型，用泰勒展开或洛必达算出 $A$，最终答案写 $e^A$。\n- **暴力保底思路**：若忘记直接公式，一律先做对数恒等变形 $u^v = e^{v \\ln u}$，再用 $\\ln u = \\ln[1 + (u-1)] \\sim u - 1$，完全等价且一步不漏步骤分。",
+      "first_line_and_bounds": "规范起手第一行：\n$$\\lim u(x)^{v(x)} = \\exp\\Big(\\lim v(x)\\ln u(x)\\Big) = \\exp\\Big(\\lim v(x)\\big[u(x) - 1\\big]\\Big)$$\n**边界条件核对**：\n1. 仅当 **$u(x) \\to 1$ 且 $v(x) \\to \\infty$**（$1^\\infty$ 型）时，才能把 $v \\ln u$ 直接简化为 $v(u - 1)$！\n2. 若是 $0^0$ 型或 $\\infty^0$ 型（例如 $\\lim_{x\\to 0^+} x^x$），==绝不能套用 $(u-1)v$==，必须老实写 $e^{v \\ln u}$ 再把 $v \\ln u$ 化成 $\\frac{\\ln u}{1/v}$ 洛必达！",
+      "stuck_steps_or_code": "最易卡壳点：==底数是多个函数相加减（如 $\\frac{a^x + b^x}{2}$）减 $1$ 后，要配成 $\\frac{(a^x - 1) + (b^x - 1)}{2}$ 才能用 $a^x - 1 \\sim x\\ln a$！==\n以高频真题 $\\lim_{x\\to 0}\\left(\\frac{2^x + 3^x}{2}\\right)^{\\frac{1}{x}}$ 为例：\n1. 验证 $u(0) = \\frac{1+1}{2} = 1$，$v(x) = \\frac{1}{x} \\to \\infty$，确属 $1^\\infty$ 型；\n2. 构造指数极限：\n$$A = \\lim_{x\\to 0}\\frac{1}{x}\\left(\\frac{2^x + 3^x}{2} - 1\\right) = \\lim_{x\\to 0}\\frac{(2^x - 1) + (3^x - 1)}{2x}$$\n3. 拆成两项各自用等价无穷小（注意拆分后两极限均存在才合法）：\n$$A = \\frac{\\ln 2 + \\ln 3}{2} = \\ln\\sqrt{6}$$\n4. ==最后千万别忘了套回底数 $e$==：原极限 $= e^{\\ln\\sqrt{6}} = \\boxed{\\sqrt{6}}$！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：遇到 $\\lim_{x\\to 0^+} (x)^{\\sin x}$ 或算出指数极限 $A = 2$ 后，顺手把答案写成 $2$ 而忘了 $e^2$；或者对 $0^0$ 型也直接套 $e^{\\lim (u-1)v}$。",
+      "accurate_conclusion": "两大高频白丢分点：\n1. 公式 $e^{\\lim (u-1)v}$ 的前提是 $\\ln u = \\ln[1+(u-1)] \\sim u-1$，这**只在 $u \\to 1$ 时成立**！对 $0^0$ 型（如 $x^{\\sin x}$）必须用 $e^{\\lim \\sin x \\ln x} = e^0 = 1$；\n2. 算完指数 $A$ 后，最后一行一定要显式写“故原极限 $= e^A$”！",
+      "mnemonic": "幂指先判是不是一无穷，是一无穷才用u减一乘v；算完指数A别高兴，套上e的A次才得分。"
+    }
+  },
+  {
+    "id": "calc-lim-03",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "泰勒展开阶数精准匹配、1的无穷次方型与变限积分/递推数列单调有界极限",
+    "title": "变限积分求导三大铁律（含被积函数带 $x$ 换元拆离）",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "变限积分",
+      "洛必达法则",
+      "换元拆离"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干中积分上限或下限含变量 $x$（如 $\\int_0^{x^2} \\sin(t^2)\\,\\mathrm{d}t$），或**被积函数内部同时含 $x$ 和 $t$**（如 $\\int_0^x (x-t)f(t)\\,\\mathrm{d}t$、$\\int_0^x f(x-t)\\,\\mathrm{d}t$），常与 $\\frac{0}{0}$ 极限、导数计算或微分方程结合。",
+      "direction_and_fallback": "核心公式（莱布尼茨变限求导法则）：\n$$\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int_{\\varphi_1(x)}^{\\varphi_2(x)} f(t)\\,\\mathrm{d}t = f\\big(\\varphi_2(x)\\big)\\varphi'_2(x) - f\\big(\\varphi_1(x)\\big)\\varphi'_1(x)$$\n- **前提检查**：被积函数里**绝对不能出现外层求导变量 $x$**！若出现了 $x$，先按两招消掉：\n  1. 线性乘积型 $(x - t)f(t)$：**直接展开拆成两项**，把 $x$ 提到积分号外：$x\\int_0^x f(t)\\,\\mathrm{d}t - \\int_0^x t f(t)\\,\\mathrm{d}t$；\n  2. 复合型 $f(x - t)$ 或 $f(xt)$：**令 $u = x - t$（或 $u = xt$）换元**，把 $x$ 彻底赶到积分上下限里！",
+      "first_line_and_bounds": "规范起手第一行（以最常考的 $\\Phi(x) = \\int_0^x (x - t)f(t)\\,\\mathrm{d}t$ 为例）：\n1. 先拆离变量 $x$：\n$$\\Phi(x) = x\\int_0^x f(t)\\,\\mathrm{d}t - \\int_0^x t f(t)\\,\\mathrm{d}t$$\n2. 求一阶导（第一项用乘积求导法则）：\n$$\\Phi'(x) = \\int_0^x f(t)\\,\\mathrm{d}t + x f(x) - x f(x) = \\int_0^x f(t)\\,\\mathrm{d}t$$\n3. 求二阶导：$\\Phi''(x) = f(x)$。\n**边界条件**：每次拆出变限积分时，顺手记下初值 $\\Phi(0) = 0, \\Phi'(0) = 0$（解微分方程定常数 $C$ 必用！）。",
+      "stuck_steps_or_code": "最易卡壳点：==换元令 $u = x - t$ 时，必须把 $x$ 看作常数求 $\\mathrm{d}u = -\\mathrm{d}t$，并同步更换上下限！==\n以高频真题 $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int_0^x f(x - t)\\,\\mathrm{d}t$ 为例：\n1. 固定 $x$，令 $u = x - t$，则 $t = 0 \\Rightarrow u = x$，$t = x \\Rightarrow u = 0$，$\\mathrm{d}t = -\\mathrm{d}u$；\n2. 代入并颠倒上下限消去负号：\n$$\\int_0^x f(x - t)\\,\\mathrm{d}t = \\int_x^0 f(u)(-\\mathrm{d}u) = \\int_0^x f(u)\\,\\mathrm{d}u$$\n3. 现在被积函数已不含 $x$，求导瞬间得出 ==$f(x)$==！\n4. ==另一个易错点==：求 $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int_0^{x^2} \\sin(t^2)\\,\\mathrm{d}t$ 时，**别漏乘上限导数 $2x$**：应得 $\\sin(x^4)\\cdot 2x$！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：求 $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int_0^x (x-t)f(t)\\,\\mathrm{d}t$ 时，直接把上限 $x$ 代入 $t$，得到 $(x-x)f(x) = 0$！",
+      "accurate_conclusion": "彻底算错！把上限代入 $t$ 的公式仅适用于被积函数只含积分变量 $t$ 的情况！当被积函数含有求导变量 $x$ 时，必须先**拆项提 $x$** 或 **做换元将 $x$ 移出被积函数**再求导。正确一阶导数是 $\\int_0^x f(t)\\,\\mathrm{d}t$，不是 $0$！",
+      "mnemonic": "被积带x先分离，能拆就拆不能换；上下限求导别漏乘，上限减下限要看清。"
+    }
+  },
+  {
+    "id": "calc-lim-04",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "泰勒展开阶数精准匹配、1的无穷次方型与变限积分/递推数列单调有界极限",
+    "title": "递推数列极限“单调有界准则”标准证明四步模板",
+    "difficulty": 4,
+    "frequency": "高频大题",
+    "tags": [
+      "数列极限",
+      "单调有界",
+      "数学归纳法"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出初项 $x_1$ 与递推式 $x_{n+1} = f(x_n)$（如 $x_{n+1} = \\sqrt{2 + x_n}$、$x_{n+1} = \\frac{1}{2}\\left(x_n + \\frac{a}{x_n}\\right)$ 或 $x_{n+1} = \\ln(1 + x_n)$），要求“证明数列 $\\{x_n\\}$ 收敛并求其极限”。",
+      "direction_and_fallback": "核心四步固定模板（**草稿纸先算极限，卷面先证有界单调**）：\n1. **草稿纸预判极限 $A$**：令 $A = f(A)$ 算出候选正根 $A$，立刻知道数列应该**以 $A$ 为界**（$x_1 < A$ 则递增且上界为 $A$；$x_1 > A$ 则递减且下界为 $A$）；\n2. **证有界**：用均值不等式（如 $a+b \\ge 2\\sqrt{ab}$）或数学归纳法证 $x_n \\le A$（或 $x_n \\ge A$）；\n3. **证单调**：作差 $x_{n+1} - x_n$（或作商 $\\frac{x_{n+1}}{x_n}$），或直接利用 $f(x)$ 单调性配合归纳法；\n4. **回代求极限**：写“由单调有界准则，$\\lim_{n\\to\\infty} x_n = A$ 存在”，对递推式两侧取极限解方程并**根据有界性舍去增根**！",
+      "first_line_and_bounds": "规范起手第一行（以 $x_1 = 1,\\; x_{n+1} = \\sqrt{2 + x_n}$ 为例）：\n- 卷面第一步写有界性：“用数学归纳法证明 $0 < x_n < 2$：当 $n = 1$ 时，$x_1 = 1 < 2$ 成立；假设 $n = k$ 时 $0 < x_k < 2$，则 $x_{k+1} = \\sqrt{2 + x_k} < \\sqrt{2 + 2} = 2$，故对一切 $n \\ge 1$ 均有 $0 < x_n < 2$。”\n**边界条件**：==严禁在还没证明极限存在前，就在卷面第一行直接写“设 $\\lim_{n\\to\\infty} x_n = A$”！== 那样属于循环论证，会扣掉一大半证明分！",
+      "stuck_steps_or_code": "最易卡壳点：==当 $f(x)$ 是单调递增函数时，判定 $\\{x_n\\}$ 单调性最快的方法不是硬凑作差，而是直接比 $x_2$ 与 $x_1$ 的大小再用归纳法！==\n- **单调递增 $f(x)$ 速证法则**：\n  若 $f'(x) > 0$（$f$ 严格递增）：\n  - 若算出 $x_2 \\ge x_1$，则假设 $x_k \\ge x_{k-1} \\implies f(x_k) \\ge f(x_{k-1}) \\implies x_{k+1} \\ge x_k$，立刻证完**单调递增**！\n  - 若算出 $x_2 \\le x_1$，同理立刻证完**单调递减**！\n- **经典不等式防卡壳工具箱**：\n  1. 含分式 $x_n + \\frac{a}{x_n}$：立刻用均值不等式 $\\frac{1}{2}\\left(x_n + \\frac{a}{x_n}\\right) \\ge \\sqrt{a}$ 一步证出下界（从 $n \\ge 2$ 开始成立即可！）；\n  2. 含 $\\ln(1+x)$、$\\sin x$、$e^x$：立刻用 ==$\\ln(1+x) < x\\;(x>0)$==、==$\\sin x < x\\;(x>0)$== 直接证出 $x_{n+1} < x_n$（单调递减）！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：求递推数列 $x_{n+1} = \\sqrt{2 + x_n}$ 的极限，直接设 $\\lim_{n\\to\\infty} x_n = A$，两边取极限解 $A^2 - A - 2 = 0$ 得 $A = 2$ 或 $A = -1$，随便选个 $2$ 就交卷了。",
+      "accurate_conclusion": "严重失分！两点致命扣分：\n1. **未先证极限存在**就取极限，属于未经证实的假设（若递推式发散如 $x_{n+1} = 2x_n - 1$，方程也有解 $A=1$ 但数列发散到无穷！）；\n2. 解出多个根（如 $A = 2$ 与 $A = -1$）时，必须明确写出“因 $x_n > 0$，由极限保号性知 $A \\ge 0$，故舍去 $A = -1$，得 $A = 2$”。",
+      "mnemonic": "草稿先算极限找边界，卷面先证有界再单调；f递增看前两项，取完极限保号舍增根。"
+    }
+  },
+  {
+    "id": "calc-lim-05",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "泰勒展开阶数精准匹配、1的无穷次方型与变限积分/递推数列单调有界极限",
+    "title": "间断点精准分类与分段函数分界点导数定义判定",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "间断点分类",
+      "导数定义",
+      "分段函数求导"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出含绝对值、分母归零点、$e^{1/x}$、$\\arctan(1/x)$ 的函数要求找全部间断点并分类；或给出分段函数 $f(x)$ 在分界点 $x_0$ 处问是否连续、是否可导及求 $f'(x_0)$。",
+      "direction_and_fallback": "核心判断流水线：\n1. **找可疑间断点**：分母为 $0$ 的点、分段函数的分界点、无定义点（如 $\\ln x$ 的 $x=0$）；\n2. **算左右极限分类**：\n   - 左右极限**都存在且相等**：**可去间断点**（第一类）；\n   - 左右极限**都存在但不相等**：**跳跃间断点**（第一类）；\n   - 至少一侧极限为 $\\infty$：**无穷间断点**（第二类）；\n   - 极限震荡不存在（如 $\\sin\\frac{1}{x}$）：**振荡间断点**（第二类）。\n3. **分段点求导铁律**：分界点 $x_0$ 处**原则上必须用导数定义**求左右导数 $f'_-(x_0), f'_+(x_0)$！",
+      "first_line_and_bounds": "规范起手第一行（左右导数定义标准式）：\n$$f'_+(x_0) = \\lim_{x\\to x_0^+} \\frac{f(x) - f(x_0)}{x - x_0},\\qquad f'_-(x_0) = \\lim_{x\\to x_0^-} \\frac{f(x) - f(x_0)}{x - x_0}$$\n**边界条件（五大必分左右极限的函数）**：\n看到以下表达式在 $x \\to 0$ 时，**条件反射立刻分 $0^+$ 与 $0^-$ 两侧算**：\n1. $e^{\\frac{1}{x}}$（$0^+ \\to +\\infty$，$0^- \\to 0$）；\n2. $\\arctan\\frac{1}{x}$（$0^+ \\to \\frac{\\pi}{2}$，$0^- \\to -\\frac{\\pi}{2}$）；\n3. $|x|$ 与 $\\sqrt{x^2}$；\n4. 取整函数 $[x]$；\n5. 分段函数在分界点两侧表达式不同。",
+      "stuck_steps_or_code": "最易卡壳点：==利用 $\\lim_{h\\to 0}\\frac{f(x_0 + ah) - f(x_0 + bh)}{h}$ 凑导数定义时，必须确认“一点定死、另一点动”还是“两点同时动”！==\n1. **标准凑型拆法**（若已知 $f(x)$ 在 $x_0$ 处可导）：\n$$\\lim_{h\\to 0}\\frac{f(x_0 + ah) - f(x_0 + bh)}{h} = \\lim_{h\\to 0}\\left[a\\frac{f(x_0+ah)-f(x_0)}{ah} - b\\frac{f(x_0+bh)-f(x_0)}{bh}\\right] = (a - b)f'(x_0)$$\n2. **反向判定陷阱**：若题目**没给 $f$ 可导**，只给了 $\\lim_{h\\to 0}\\frac{f(x_0+h)-f(x_0-h)}{2h}$ 存在，==不能推出 $f'(x_0)$ 存在！==（反例：$f(x) = |x|$ 在 $x_0 = 0$ 处，$\\frac{|h|-|-h|}{2h} \\equiv 0$ 存在，但 $|x|$ 在 $0$ 处不可导！）。\n3. **绝佳速判结论**：$f(x) = |x - x_0|\\,\\varphi(x)$（$\\varphi$ 在 $x_0$ 连续）在 $x_0$ 处可导 $\\iff$ ==$\\varphi(x_0) = 0$==！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：求分段函数在分界点 $x_0$ 的导数时，我直接把左右两段表达式求导，再把 $x_0$ 代进去看相不相等；另外只要 $\\lim_{h\\to 0}\\frac{f(x_0+h)-f(x_0-h)}{2h} = A$，就说明 $f'(x_0) = A$。",
+      "accurate_conclusion": "两个经典概念坑！\n1. 对左右两段求导再取极限（导函数极限法）**只有在函数先确认在 $x_0$ 处连续、且导函数极限存在时**才能等价于 $f'(x_0)$；若导函数极限振荡不存在（如 $x^2\\sin\\frac{1}{x}$），该函数在 $0$ 处依然可导（$f'(0)=0$），必须用**导数定义**才绝不漏判！\n2. 导数定义要求必须有一点**固定在 $x_0$**，对称差商 $\\frac{f(x_0+h)-f(x_0-h)}{2h}$ 存在不能反推可导！",
+      "mnemonic": "分段求导用定义，绝对值乘φ看φ零；对称差商推不出可导，导数定义必须一动一定。"
+    }
+  },
+  {
+    "id": "calc-mvt-01",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "微分中值定理辅助函数构造(拉格朗日/柯西/双中值)与泰勒公式高阶导数证明",
+    "title": "罗尔定理辅助函数构造“微分方程还原法”（告别硬猜）",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "罗尔定理",
+      "辅助函数构造",
+      "微分方程还原"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "证明题要求“存在 $\\xi \\in (a, b)$，使得含 $f'(\\xi)$ 与 $f(\\xi)$ 的等式成立”（如 $f'(\\xi) + g'(\\xi)f(\\xi) = 0$、$\\xi f'(\\xi) + n f(\\xi) = 0$ 或 $f'(\\xi)f(\\xi) + 1 = 0$）。",
+      "direction_and_fallback": "核心绝招：**微分方程还原法（100% 机械求出辅助函数 $F(x)$，绝不用猜！）**\n1. 将待证结论中的 $\\xi$ 改写为 $x$，把 $f'(\\xi)$ 改写为 $\\frac{\\mathrm{d}y}{\\mathrm{d}x}$，$f(\\xi)$ 改写为 $y$；\n2. 当作一阶微分方程**分离变量积分**，化为 $F(x, y) = C$ 的隐式通解形式；\n3. 去掉常数 $C$，把左边 $F\\big(x, f(x)\\big)$ 直接设为辅助函数，再检验区间端点值是否相等！",
+      "first_line_and_bounds": "规范起手第一行（三大高频辅助函数速记表，考场直接秒写）：\n1. $f'(\\xi) + k f(\\xi) = 0 \\implies$ 设 $F(x) = e^{kx} f(x)$；\n2. $f'(\\xi) + g'(\\xi)f(\\xi) = 0 \\implies$ 设 $F(x) = e^{g(x)} f(x)$；\n3. $\\xi f'(\\xi) + n f(\\xi) = 0 \\implies$ 设 $F(x) = x^n f(x)$（若中间是减号 $\\xi f'(\\xi) - n f(\\xi) = 0$，则设 $F(x) = \\frac{f(x)}{x^n}$）。\n**边界条件**：必须显式写出罗尔定理三条件——**闭区间 $[a,b]$ 连续、开区间 $(a,b)$ 可导、端点值 $F(a) = F(b)$**，缺一不可！",
+      "stuck_steps_or_code": "最易卡壳点：==遇到非齐次组合如 $f'(\\xi) + f(\\xi) = e^{-\\xi}$ 或端点值不相等时，如何配出辅助函数？==\n1. **还原示例**：证明存在 $\\xi$ 使 $f'(\\xi) + f(\\xi) = e^{-\\xi}$：\n   - 改写为 $y' + y = e^{-x}$，两边同乘积分因子 $e^x$ 得 $(e^x y)' = 1$；\n   - 移项配成 $(e^x y - x)' = 0$，立刻锁定辅助函数 ==$F(x) = e^x f(x) - x$==！\n2. **端点值 $F(a) \\ne F(b)$ 时怎么办？**\n   - 检查题目是否给了一个积分条件（如 $\\int_a^b f(x)\\,\\mathrm{d}x = 0$）：立刻联想到**积分中值定理**或设**变限积分原函数** $G(x) = \\int_a^x f(t)\\,\\mathrm{d}t$，利用 $G(a) = G(b) = 0$ 套罗尔定理！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：看到 $\\xi f'(\\xi) - f(\\xi) = 0$，顺手设 $F(x) = x f(x)$，求导完才发现是加号不是减号；或者忘了检验 $F(a) = F(b)$ 就直接写“由罗尔定理得证”。",
+      "accurate_conclusion": "两个必避错误：\n1. 加号对应**乘积求导**（$x f(x)$），减号对应**商的求导**（$\\frac{f(x)}{x}$，且须确保区间不含 $x=0$！若区间含 $0$ 则不能放分母，需改用拉格朗日或柯西）；\n2. 罗尔定理的灵魂就是 $F(a) = F(b)$，卷面必须明确算出 $F(a)$ 和 $F(b)$ 相等才给满分。",
+      "mnemonic": "结论换x解微方，通解左端即F(x)；加号乘积减号商，连续可导端点等。"
+    }
+  },
+  {
+    "id": "calc-mvt-02",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "微分中值定理辅助函数构造(拉格朗日/柯西/双中值)与泰勒公式高阶导数证明",
+    "title": "拉格朗日/柯西选型与“双中值”拆分区间脚手架",
+    "difficulty": 4,
+    "frequency": "高频大题",
+    "tags": [
+      "拉格朗日",
+      "柯西中值定理",
+      "双中值问题"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干结论中同时出现**两个不同的中值点 $\\xi, \\eta \\in (a, b)$**（如 $f'(\\xi)g'(\\eta) = C$、$\\frac{f'(\\xi)}{g'(\\eta)} = k$），或者单中值但含两个不同函数的导数比 $\\frac{f'(\\xi)}{g'(\\xi)}$。",
+      "direction_and_fallback": "核心选型口诀：\n- **同一中值 $\\xi$，两函数导数比 $\\frac{f'(\\xi)}{g'(\\xi)}$** $\\implies$ 直接用**柯西中值定理**；\n- **不同中值 $\\xi, \\eta$（双中值）** $\\implies$ 两种标准套路：\n  1. **同区间分别用**：对 $f(x)$ 与 $g(x)$ 在同一区间 $[a, b]$ 上分别用拉格朗日定理（天然产生两个独立中值 $\\xi, \\eta$！），再相乘或相除；\n  2. **拆分区间法**（最常见，要求 $\\xi \\ne \\eta$）：找一个关键分点 $c \\in (a, b)$（常取中点 $\\frac{a+b}{2}$、或由介值定理找满足 $f(c) = k$ 的点 $c$），在 $[a, c]$ 和 $[c, b]$ 上**分别用拉格朗日定理**，天然保证 $\\xi \\in (a, c)$、$\\eta \\in (c, b)$ 且 $\\xi \\ne \\eta$！",
+      "first_line_and_bounds": "规范起手第一行（以经典双中值真题“已知 $f(a)=0, f(b)=1$，证存在 $\\xi \\ne \\eta$ 使 $\\frac{1}{f'(\\xi)} + \\frac{1}{f'(\\eta)} = 2(b-a)$”为例）：\n1. 先由**连续函数介值定理**找分点 $c$：\n   因 $f(x)$ 在 $[a, b]$ 连续且 $f(a) = 0 < \\frac{1}{2} < 1 = f(b)$，必存在 $c \\in (a, b)$ 使得 $f(c) = \\frac{1}{2}$；\n2. 在 $[a, c]$ 和 $[c, b]$ 上分别应用拉格朗日中值定理：\n$$f(c) - f(a) = f'(\\xi)(c - a),\\qquad f(b) - f(c) = f'(\\eta)(b - c)$$\n**边界条件**：当题干明确要求 **$\\xi \\ne \\eta$** 时，绝不能在同一区间 $[a, b]$ 上用两次拉格朗日，必须通过**拆分区间**强制分离 $\\xi < c < \\eta$！",
+      "stuck_steps_or_code": "最易卡壳点：==如何一眼看出中间分点 $c$ 应该按“自变量等分”还是按“函数值等分”来取？==\n- **规律 1（结论中 $f'(\\xi), f'(\\eta)$ 在分子相加）**：如 $f'(\\xi) + f'(\\eta) = 2\\frac{f(b)-f(a)}{b-a}$，按**自变量取中点** $c = \\frac{a+b}{2}$，两式相加 $f(c)$ 自动抵消！\n- **规律 2（结论中 $f'(\\xi), f'(\\eta)$ 在分母相加）**：如 $\\frac{1}{f'(\\xi)} + \\frac{1}{f'(\\eta)} = 2(b-a)$，按**函数值取中点** $f(c) = \\frac{f(a)+f(b)}{2}$！此时：\n$$\\frac{1}{f'(\\xi)} = \\frac{c - a}{f(c) - f(a)} = 2(c - a),\\qquad \\frac{1}{f'(\\eta)} = \\frac{b - c}{f(b) - f(c)} = 2(b - c)$$\n  两式相加 $c$ 完美抵消得 ==$2(c - a) + 2(b - c) = 2(b - a)$==！\n- **柯西中值常见配对**：看到 $\\xi f'(\\xi)$ 联想到 $g(x) = \\ln x$；看到 $\\frac{f'(\\xi)}{\\xi}$ 联想到 $g(x) = x^2$；看到 $e^{-\\xi} f'(\\xi)$ 联想到 $g(x) = e^x$。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：题目要求证存在不同两点 $\\xi, \\eta \\in (a,b)$ 使 $f'(\\xi) + f'(\\eta) = 2\\frac{f(b)-f(a)}{b-a}$，我对 $[a,b]$ 用一次拉格朗日得 $f'(\\xi)$，再用一次得 $f'(\\eta)$，加起来不就完事了吗？",
+      "accurate_conclusion": "严重逻辑漏洞！在同一区间上套两次拉格朗日，完全可能得到 $\\xi = \\eta$，无法满足题目“**存在两个不同点 $\\xi \\ne \\eta$**”的要求！必须先将区间 $[a, b]$ 切分为 $[a, c]$ 和 $[c, b]$，再分别使用中值定理，才能铁证 $\\xi < c < \\eta$。",
+      "mnemonic": "单点导比用柯西，双点不等拆区间；导在分子分x轴，导在分母分y值。"
+    }
+  },
+  {
+    "id": "calc-mvt-03",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "微分中值定理辅助函数构造(拉格朗日/柯西/双中值)与泰勒公式高阶导数证明",
+    "title": "带拉格朗日余项的泰勒公式证二阶导数存在性模板",
+    "difficulty": 4,
+    "frequency": "高频大题",
+    "tags": [
+      "泰勒公式证明",
+      "二阶导数",
+      "中值定理"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干已知函数 $f(x)$ 在 $[a, b]$ 上二阶可导，给出端点值与中点值（或一阶导数在某点为 $0$、最大值点在区间内），要求证明“存在 $\\xi \\in (a, b)$ 使得 $|f''(\\xi)| \\ge M$ 或 $f''(\\xi) = K$”。",
+      "direction_and_fallback": "核心信号：**只要证明题结论出现二阶或更高阶导数 $f''(\\xi)$，第一反应永远是“选定展开中心 $x_0$，把端点 $a, b$ 在 $x_0$ 处做带拉格朗日余项的一阶泰勒展开”！**\n- 展开中心 $x_0$ 怎么选？**哪里信息最多（如 $f'(x_0) = 0$、极值点 $c$、或区间中点 $\\frac{a+b}{2}$）就在哪里展开！**\n- 写出 $f(a)$ 和 $f(b)$ 在 $x_0$ 处的泰勒展开式，通过**相减或加权消去未知项 $f'(x_0)$**，立刻出现 $f''(\\xi)$！",
+      "first_line_and_bounds": "规范起手第一行（固定模板，以在区间中点 $x_0 = \\frac{a+b}{2}$ 展开为例）：\n将 $f(a)$ 与 $f(b)$ 分别在 $x_0 = \\frac{a+b}{2}$ 处按带拉格朗日余项的泰勒公式展开到二阶：\n$$f(a) = f(x_0) + f'(x_0)(a - x_0) + \\frac{1}{2}f''(\\xi_1)(a - x_0)^2,\\quad \\xi_1 \\in (a, x_0)$$\n$$f(b) = f(x_0) + f'(x_0)(b - x_0) + \\frac{1}{2}f''(\\xi_2)(b - x_0)^2,\\quad \\xi_2 \\in (x_0, b)$$\n**边界条件**：务必写明余项中值点 $\\xi_1, \\xi_2$ 的所在开区间，并且**两个展开式里的中值点必须用不同字母 $\\xi_1, \\xi_2$**！",
+      "stuck_steps_or_code": "最易卡壳点：==展开出 $f''(\\xi_1)$ 与 $f''(\\xi_2)$ 两个点后，如何把它们合并成一个 $f''(\\xi)$ 或推出 $|f''(\\xi)| \\ge M$？==\n1. **求下界不等式 $|f''(\\xi)| \\ge M$（无需 $f''$ 连续！）**：\n   把上两式相加消去 $f'(x_0)$（因 $a - x_0 = -\\frac{b-a}{2},\\; b - x_0 = \\frac{b-a}{2}$）：\n$$f(a) + f(b) - 2f(x_0) = \\frac{(b-a)^2}{8}\\big[f''(\\xi_1) + f''(\\xi_2)\\big]$$\n   两侧取绝对值并用三角不等式：\n$$\\big|f(a)+f(b)-2f(x_0)\\big| \\le \\frac{(b-a)^2}{8}\\big(|f''(\\xi_1)| + |f''(\\xi_2)|\\big) \\le \\frac{(b-a)^2}{4}\\max\\big\\{|f''(\\xi_1)|,\\,|f''(\\xi_2)|\\big\\}$$\n   ==只需取 $\\xi$ 为 $\\xi_1, \\xi_2$ 中使 $|f''|$ 较大的那一个点即可，连 $f''$ 连续都不需要！==\n2. **证等式 $f''(\\xi) = K$**：若已知 $f''(x)$ 连续，对 $\\frac{f''(\\xi_1)+f''(\\xi_2)}{2}$ 套用**连续函数介值定理**，立刻合并为单个 $f''(\\xi)$！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：把 $f(a)$ 和 $f(b)$ 都在 $x_0$ 处泰勒展开时，为了省事把两个余项里的中值都写成同一个 $\\xi$，直接合并成 $\\frac{1}{2}f''(\\xi)\\big[(a-x_0)^2 + (b-x_0)^2\\big]$！",
+      "accurate_conclusion": "严重扣分错误！两次独立展开产生的中值点 $\\xi_1 \\in (a, x_0)$ 与 $\\xi_2 \\in (x_0, b)$ 位于互不相交的两个区间，绝不可能是同一个点！必须先记为 $\\xi_1, \\xi_2$，再通过**取较大值**（证不等式）或**介值定理**（证等式，需 $f''$ 连续）合并为单个 $\\xi$。",
+      "mnemonic": "见二阶导展泰勒，极值中点作中心；两次展开分ξ1ξ2，不等取大等介值。"
+    }
+  },
+  {
+    "id": "calc-mvt-04",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "微分中值定理辅助函数构造(拉格朗日/柯西/双中值)与泰勒公式高阶导数证明",
+    "title": "一元积分常规三大卡点：分部次序、有理分式与点火公式",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "不定积分",
+      "分部积分",
+      "点火公式"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "常规计算题出现 $\\int x^n e^{ax}\\,\\mathrm{d}x$、$\\int x^n \\ln x\\,\\mathrm{d}x$、$\\int \\arctan x\\,\\mathrm{d}x$、有理分式 $\\int \\frac{P(x)}{Q(x)}\\,\\mathrm{d}x$，或定积分 $\\int_0^{\\pi/2}\\sin^n x\\,\\mathrm{d}x$、$\\int_0^\\pi x f(\\sin x)\\,\\mathrm{d}x$。",
+      "direction_and_fallback": "核心三大保底武器：\n1. **分部积分“反对幂指三”**：$\\int u\\,\\mathrm{d}v = uv - \\int v\\,\\mathrm{d}u$，越靠后越优先凑进 $\\mathrm{d}v$（顺序：**反三角、对数、幂函数、指数、三角**）；\n2. **有理分式四步走**：假分式先多项式除法化真分式 $\\to$ 分母因式分解 $\\to$ 待定系数裂项 $\\to$ 二次不可约分母配成 $(x+p)^2 + q^2$ 凑 $\\ln$ 与 $\\arctan$；\n3. **定积分对称与点火**：见到 $\\int_0^\\pi x f(\\sin x)\\,\\mathrm{d}x$ 立刻写 $\\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,\\mathrm{d}x = \\pi\\int_0^{\\pi/2} f(\\sin x)\\,\\mathrm{d}x$，再套点火公式。",
+      "first_line_and_bounds": "规范起手第一行（华里士点火公式，必须背到零延迟）：\n$$I_n = \\int_0^{\\frac{\\pi}{2}} \\sin^n x\\,\\mathrm{d}x = \\int_0^{\\frac{\\pi}{2}} \\cos^n x\\,\\mathrm{d}x = \\begin{cases} \\dfrac{n-1}{n}\\cdot\\dfrac{n-3}{n-2}\\cdots\\dfrac{2}{3}\\cdot 1, & n\\text{ 为奇数 }(n\\ge 3) \\\\[8pt] \\dfrac{n-1}{n}\\cdot\\dfrac{n-3}{n-2}\\cdots\\dfrac{1}{2}\\cdot\\dfrac{\\pi}{2}, & n\\text{ 为偶数 }(n\\ge 2) \\end{cases}$$\n**边界条件**：\n- 不定积分最后千万别漏写任意常数 **$+ C$**；\n- 定积分做换元 $x = \\varphi(t)$ 时，**必须同步换上下限**且保证单调（无需回代原变量）。",
+      "stuck_steps_or_code": "最易卡壳点：==含 $e^{ax}\\sin bx$ 的循环分部积分，以及分母为二次不可约式 $\\int \\frac{Ax+B}{x^2+2px+q}\\,\\mathrm{d}x$ 的拆分！==\n1. **二次分母标准拆分（绝不卡壳）**：\n   把分子 $Ax + B$ 强行凑成**分母导数 $(2x + 2p)$ 的倍数 + 常数**：\n$$\\frac{Ax+B}{x^2+2px+q} = \\frac{A}{2}\\cdot\\frac{2x+2p}{x^2+2px+q} + \\frac{B - Ap}{(x+p)^2 + (q-p^2)}$$\n   第一项直接出 ==$\\frac{A}{2}\\ln(x^2+2px+q)$==，第二项直接出 ==$\\frac{B-Ap}{\\sqrt{q-p^2}}\\arctan\\frac{x+p}{\\sqrt{q-p^2}}$==！\n2. **表格分部法**（对 $\\int P_n(x)e^{ax}\\,\\mathrm{d}x$ 或 $\\int P_n(x)\\sin bx\\,\\mathrm{d}x$）：左列不断求导到 $0$，右列不断积分，斜线相乘按 $+, -, +, -$ 交替相加，10 秒搞定不出错！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：套点火公式算 $\\int_0^\\pi \\sin^4 x\\,\\mathrm{d}x$ 时，直接写成 $\\frac{3}{4}\\cdot\\frac{1}{2}\\cdot\\frac{\\pi}{2}$；或者看到 $\\int_{-1}^1 \\frac{\\sin x + x^2}{1+x^2}\\,\\mathrm{d}x$ 直接硬算忘记对称区间奇偶性。",
+      "accurate_conclusion": "两大高频粗心坑：\n1. 点火公式的积分区间严格是 **$[0, \\frac{\\pi}{2}]$**！对于 $[0, \\pi]$ 上的 $\\sin^n x$ 必须乘以 $2$（而 $\\cos^n x$ 在 $[0, \\pi]$ 上奇数次为 $0$、偶数次才是 $2$ 倍！）；\n2. 凡是对称区间 $[-a, a]$ 上的定积分，第一步永远先拆奇偶，奇函数直接归零！",
+      "mnemonic": "反对幂指三选v，二次分母凑导数；点火区间零到半π，偶乘半π奇乘一。"
+    }
+  },
+  {
+    "id": "calc-mvt-05",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "微分中值定理辅助函数构造(拉格朗日/柯西/双中值)与泰勒公式高阶导数证明",
+    "title": "旋转体体积（圆盘法 vs 柱壳法）与反常积分收敛速判",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "旋转体体积",
+      "柱壳法",
+      "反常积分收敛"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求平面区域 $D$ 绕 $x$ 轴、$y$ 轴或直线 $x = c$（$y = c$）旋转一周所得体积；或判断含参数 $p$ 的反常积分 $\\int_a^{+\\infty}$、$\\int_0^1$ 何时收敛。",
+      "direction_and_fallback": "核心公式对比（**绕谁转不必硬反解函数，灵活选圆盘或柱壳！**）：\n设区域由 $y = f(x) \\ge 0,\\; y = 0,\\; x \\in [a, b]\\;(a \\ge 0)$ 围成：\n- **绕 $x$ 轴（圆盘法）**：$V_x = \\pi \\int_a^b f^2(x)\\,\\mathrm{d}x$；\n- **绕 $y$ 轴（柱壳法，不用反解 $x(y)$！）**：$V_y = 2\\pi \\int_a^b x f(x)\\,\\mathrm{d}x$；\n- **绕一般竖直线 $x = c$**（区域在直线一侧）：$V = 2\\pi \\int_a^b |x - c| f(x)\\,\\mathrm{d}x$。\n- **反常积分收敛**：先把被积函数在瑕点或 $\\infty$ 处**等价替换成幂函数**，对照 $p$-积分结论秒判！",
+      "first_line_and_bounds": "规范起手第一行（反常积分两大标杆 $p$-判别红线，**大小于号完全相反！**）：\n1. **无穷限反常积分** $\\int_a^{+\\infty} \\frac{1}{x^p}\\,\\mathrm{d}x\\;(a>0)$：==$p > 1$ 收敛，$p \\le 1$ 发散==；\n2. **瑕点反常积分** $\\int_a^b \\frac{1}{(x-a)^p}\\,\\mathrm{d}x$：==$p < 1$ 收敛，$p \\ge 1$ 发散==。\n**边界条件**：若积分区间为 $(0, +\\infty)$ 且 $0$ 也是瑕点（例如 $\\int_0^{+\\infty}\\frac{\\mathrm{d}x}{x^p(1+x^q)}$），==必须拆成 $\\int_0^1 + \\int_1^{+\\infty}$ 两段同时收敛才算收敛！==",
+      "stuck_steps_or_code": "最易卡壳点：==区域由两条曲线 $y_1(x) \\le y_2(x)$ 围成且绕 $x$ 轴转时，体积微元是 $\\pi(y_2^2 - y_1^2)\\,\\mathrm{d}x$，绝不是 $\\pi(y_2 - y_1)^2\\,\\mathrm{d}x$！==\n1. **绕平行直线 $y = c$ 旋转防错公式**（设区域全在 $y = c$ 上方，即 $c \\le y_1(x) \\le y_2(x)$）：\n$$V = \\pi \\int_a^b \\Big[(y_2(x) - c)^2 - (y_1(x) - c)^2\\Big]\\mathrm{d}x$$\n2. **含对数反常积分进阶标杆**（考场常考）：\n   - $\\int_2^{+\\infty}\\frac{\\mathrm{d}x}{x^p (\\ln x)^q}$：$p > 1$ 时任意 $q$ 收敛；$p = 1$ 时须 ==$q > 1$== 才收敛；\n   - $\\int_0^{1/2}\\frac{\\mathrm{d}x}{x^p |\\ln x|^q}$：$p < 1$ 时任意 $q$ 收敛；$p = 1$ 时须 ==$q > 1$== 才收敛！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：由 $y = x^2$ 与 $y = x$ 围成的区域绕 $x$ 轴旋转，体积直接套 $\\pi\\int_0^1 (x - x^2)^2\\,\\mathrm{d}x$；或者把无穷限反常积分和瑕积分的 $p>1$、$p<1$ 记反了。",
+      "accurate_conclusion": "两大高发失误！\n1. 绕 $x$ 轴旋转截面是**同心圆环**，面积是外圆减内圆 $\\pi(R^2 - r^2) = \\pi(x^2 - x^4)$，不是 $\\pi(R - r)^2$！\n2. 记牢对比：**无穷远要压得快（大 $p > 1$ 收敛），瑕点处不能爆太快（小 $p < 1$ 收敛）**，且 $p=1$ 时两者都发散！",
+      "mnemonic": "绕x圆盘方减方，绕y柱壳2πxf；无穷大p大一敛，有限瑕点p小一敛。"
+    }
+  },
+  {
+    "id": "calc-multi-01",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "多元隐函数/复合函数二阶偏导、全微分判定、条件极值拉格朗日乘数与方向导数梯度",
+    "title": "多元函数连续、偏导存在与可微性判定标准三步法",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "可微性判定",
+      "偏导存在",
+      "基础概念"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出二元分段函数 $f(x, y)$（常在 $(0, 0)$ 处单独赋值 $0$），要求判断在 $(0, 0)$ 处是否连续、偏导数是否存在、是否可微（选择题和解答题第一问极高频）。",
+      "direction_and_fallback": "核心逻辑链（**牢记“一连续两可微”箭头方向**）：\n- **偏导数连续 $\\implies$ 可微 $\\implies$ 连续且偏导数存在**；\n- **连续 $\\not\\implies$ 偏导存在**（反例 $\\sqrt{x^2+y^2}$）；**偏导存在 $\\not\\implies$ 连续**（反例 $\\frac{xy}{x^2+y^2}$）；**连续 + 偏导存在 $\\not\\implies$ 可微**（反例 $\\frac{x^2 y}{x^2+y^2}$）！\n- **判定可微固定三步走**：\n  1. 用定义先算 $A = f'_x(0,0)$ 和 $B = f'_y(0,0)$（若偏导不存在，立刻不可微！）；\n  2. 写出全增量减线性主部：$\\Delta z - (A\\Delta x + B\\Delta y)$；\n  3. 检验二重极限 $\\lim_{\\rho\\to 0}\\frac{\\Delta z - A\\Delta x - B\\Delta y}{\\sqrt{(\\Delta x)^2 + (\\Delta y)^2}} \\stackrel{?}{=} 0$（是 $0$ 则可微，否则不可微）。",
+      "first_line_and_bounds": "规范起手第一行（以 $(0, 0)$ 处判定为例）：\n1. 先按定义求偏导（代入另一变量为 $0$ 化为一元极限）：\n$$f'_x(0,0) = \\lim_{x\\to 0}\\frac{f(x,0) - f(0,0)}{x},\\qquad f'_y(0,0) = \\lim_{y\\to 0}\\frac{f(0,y) - f(0,0)}{y}$$\n2. 再验证可微核心极限：\n$$\\lim_{(x,y)\\to(0,0)} \\frac{f(x,y) - f(0,0) - f'_x(0,0)x - f'_y(0,0)y}{\\sqrt{x^2+y^2}}$$\n**边界条件**：检验二重极限是否等于 $0$ 时，==证不存在只需找一条特殊路径（如 $y = kx$）极限随 $k$ 变或不为 $0$；证等于 $0$ 必须用夹逼定理或极坐标 $x=r\\cos\\theta, y=r\\sin\\theta$ 证对所有 $\\theta$ 一致趋于 $0$！==",
+      "stuck_steps_or_code": "最易卡壳点：==如何用极坐标 5 秒秒杀 $\\lim_{(x,y)\\to(0,0)} \\frac{x^\\alpha y^\\beta}{(x^2+y^2)^\\gamma}$ 的连续性与可微性？==\n1. **分子分母比次数大法**（仅对 $x^\\alpha y^\\beta / (x^2+y^2)^\\gamma$ 形齐次分式）：\n   令 $x = r\\cos\\theta, y = r\\sin\\theta$，分子次数为 $\\alpha+\\beta$，分母次数为 $2\\gamma$：\n   - 极限 $= 0 \\iff$ ==$\\alpha + \\beta > 2\\gamma$==；\n   - 查**可微性**时，分母要额外多乘一个 $\\sqrt{x^2+y^2}$（即分母次数变成 $2\\gamma + 1$），因此当 $f'_x(0,0)=f'_y(0,0)=0$ 时，可微 $\\iff$ ==$\\alpha + \\beta > 2\\gamma + 1$==！\n2. **例子秒检**：$f(x,y) = \\frac{x^2 y}{x^2+y^2}\\;((x,y)\\ne (0,0)),\\; f(0,0)=0$：\n   - 分子 $3$ 次 $>$ 分母 $2$ 次 $\\implies$ 在 $(0,0)$ 连续；\n   - $f(x,0) \\equiv 0,\\; f(0,y) \\equiv 0 \\implies f'_x(0,0)=f'_y(0,0)=0$；\n   - 查可微：$\\frac{x^2 y}{(x^2+y^2)^{3/2}}$ 分子 $3$ 次 $=$ 分母 $3$ 次，沿 $y=x$ 极限为 $\\frac{1}{2\\sqrt{2}} \\ne 0 \\implies$ ==不可微！=="
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：一元函数里“可导 $\\iff$ 可微”，所以二元函数只要算出 $f'_x(0,0)$ 和 $f'_y(0,0)$ 都存在，甚至还验证了在 $(0,0)$ 连续，那它就一定可微！",
+      "accurate_conclusion": "经典大坑！多元函数中，**偏导存在仅仅代表沿 $x$ 轴和 $y$ 轴两条直线方向光滑**，哪怕加上连续也完全不能保证所有斜方向存在共同切平面！必须满足**偏导数连续**（充分条件）或直接验证**可微定义极限为 $0$**（充要条件）才可微。",
+      "mnemonic": "偏导连续必可微，可微必连偏导存；偏导存在不保连，可微必验除根号。"
+    }
+  },
+  {
+    "id": "calc-multi-02",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "多元隐函数/复合函数二阶偏导、全微分判定、条件极值拉格朗日乘数与方向导数梯度",
+    "title": "抽象多元复合函数二阶偏导（树状图与 $f'_1, f''_{12}$ 规范记号）",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "复合函数求导",
+      "二阶偏导",
+      "链式法则"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出抽象复合函数如 $z = f\\big(xy,\\, x^2 + y^2\\big)$ 或 $z = f\\big(x + y,\\, g(x, y)\\big)$，说明 $f$ 具有二阶连续偏导数，要求计算 $\\frac{\\partial z}{\\partial x}$、$\\frac{\\partial^2 z}{\\partial x^2}$ 或混合偏导 $\\frac{\\partial^2 z}{\\partial x\\partial y}$。",
+      "direction_and_fallback": "核心防错规范：**绝不用 $\\frac{\\partial f}{\\partial x}$ 这种歧义写法，一律用位置下标记号 $f'_1, f'_2, f''_{11}, f''_{12}, f''_{22}$！**\n- 第一步：标出中间变量 $u = \\varphi(x,y)$（第 1 位置）和 $v = \\psi(x,y)$（第 2 位置）；\n- 第二步：按树状图求一阶偏导：$\\frac{\\partial z}{\\partial x} = f'_1 \\cdot u'_x + f'_2 \\cdot v'_x$；\n- 第三步：求二阶偏导时，牢记 **$f'_1$ 和 $f'_2$ 本身仍是关于 $(u, v)$ 的复合函数**，对 $x$ 或 $y$ 再求导时必须**再走一遍完全相同的树状图**！",
+      "first_line_and_bounds": "规范起手第一行（以最经典真题 $z = f(xy,\\, x + y)$ 求 $\\frac{\\partial^2 z}{\\partial x\\partial y}$ 为例）：\n令 $u = xy,\\; v = x + y$，则：\n$$\\frac{\\partial z}{\\partial x} = y f'_1 + f'_2$$\n**边界条件**：因为题目明确给出“$f$ 具有**二阶连续偏导数**”，所以混合偏导次序无关：**$f''_{12} = f''_{21}$**，合并同类项时务必合并！",
+      "stuck_steps_or_code": "最易卡壳点：==求二阶偏导对 $y f'_1$ 求关于 $y$ 的偏导时，极易漏掉乘积法则第一项 $1\\cdot f'_1$，或者忘记对 $f'_1$ 按 $(u,v)$ 两路链式展开！==\n接上例继续对 $y$ 求偏导：\n$$\\frac{\\partial^2 z}{\\partial x\\partial y} = \\frac{\\partial}{\\partial y}(y f'_1) + \\frac{\\partial}{\\partial y}(f'_2)$$\n1. 第一项用乘积法则 + 链式法则：\n$$\\frac{\\partial}{\\partial y}(y f'_1) = 1\\cdot f'_1 + y\\big(f''_{11}\\cdot u'_y + f''_{12}\\cdot v'_y\\big) = f'_1 + y(x f''_{11} + f''_{12})$$\n2. 第二项用链式法则：\n$$\\frac{\\partial}{\\partial y}(f'_2) = f''_{21}\\cdot u'_y + f''_{22}\\cdot v'_y = x f''_{21} + f''_{22}$$\n3. 合并 $f''_{12} = f''_{21}$ 得最终规范答案：\n$$\\frac{\\partial^2 z}{\\partial x\\partial y} = \\boxed{f'_1 + xy f''_{11} + (x + y)f''_{12} + f''_{22}}$$"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：已知 $z = f(x, xy)$，求 $\\frac{\\partial z}{\\partial x}$ 时写成 $f'_x + y f'_y$，到求二阶偏导 $\\frac{\\partial^2 z}{\\partial x^2}$ 时把自己绕晕，搞不清 $f'_x$ 里的 $x$ 是第一个位置还是外层自变量 $x$。",
+      "accurate_conclusion": "使用 $f'_x, f'_y$ 是考研二阶偏导第一号失分源！当函数自变量与外层变量同名（如 $f(x, xy)$）时，必须把位置 1、位置 2 记为 $f'_1, f'_2$：$\\frac{\\partial z}{\\partial x} = f'_1 + y f'_2$，求 $\\frac{\\partial^2 z}{\\partial x^2}$ 时 $f'_1$ 对 $x$ 导是 $f''_{11}\\cdot 1 + f''_{12}\\cdot y$，$f'_2$ 对 $x$ 导是 $f''_{21}\\cdot 1 + f''_{22}\\cdot y$，清晰零错误！",
+      "mnemonic": "抽象复合标1和2，绝不乱写fx与fy；二阶导走乘积加链式，连续混合12等于21。"
+    }
+  },
+  {
+    "id": "calc-multi-03",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "多元隐函数/复合函数二阶偏导、全微分判定、条件极值拉格朗日乘数与方向导数梯度",
+    "title": "多元隐函数一阶与二阶偏导（公式法 vs 全微分法双保险）",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "隐函数求导",
+      "全微分不变性",
+      "二阶偏导"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出隐式方程 $F(x, y, z) = 0$（如 $z^3 - 3xyz = 1$ 或 $z = x + y f(z)$）确定隐函数 $z = z(x, y)$，要求求 $\\frac{\\partial z}{\\partial x}, \\frac{\\partial z}{\\partial y}$、全微分 $\\mathrm{d}z$ 或二阶偏导 $\\frac{\\partial^2 z}{\\partial x^2}$。",
+      "direction_and_fallback": "核心两大招（按需秒选）：\n- **招式 1（公式法，求偏导最快）**：令 $F(x, y, z) = 0$，直接套公式\n$$\\frac{\\partial z}{\\partial x} = -\\frac{F'_x}{F'_z},\\qquad \\frac{\\partial z}{\\partial y} = -\\frac{F'_y}{F'_z}\\quad (F'_z \\ne 0)$$\n- **招式 2（两侧直接求全微分法，求 $\\mathrm{d}z$ 最稳且绝不漏负号！）**：直接对原方程两侧取微分 $\\mathrm{d}(\\text{左}) = \\mathrm{d}(\\text{右})$，整理成 $A\\,\\mathrm{d}z = B\\,\\mathrm{d}x + C\\,\\mathrm{d}y$，解出 $\\mathrm{d}z = \\frac{B}{A}\\,\\mathrm{d}x + \\frac{C}{A}\\,\\mathrm{d}y$，系数瞬间就是两个偏导！",
+      "first_line_and_bounds": "规范起手第一行（以 $z^3 - 3xyz = 1$ 求 $\\mathrm{d}z$ 与 $\\frac{\\partial^2 z}{\\partial x^2}$ 为例）：\n对两边直接求全微分：\n$$3z^2\\,\\mathrm{d}z - 3yz\\,\\mathrm{d}x - 3xz\\,\\mathrm{d}y - 3xy\\,\\mathrm{d}z = 0$$\n解得：\n$$\\mathrm{d}z = \\frac{yz}{z^2 - xy}\\,\\mathrm{d}x + \\frac{xz}{z^2 - xy}\\,\\mathrm{d}y \\implies \\frac{\\partial z}{\\partial x} = \\frac{yz}{z^2 - xy}$$\n**边界条件**：求具体点 $(x_0, y_0)$ 处的偏导或二阶偏导时，==先代 $(x_0, y_0)$ 进原方程把 $z_0$ 算出来，求完一阶偏导就立刻把 $(x_0, y_0, z_0)$ 代入数值，极大减少二阶求导计算量！==",
+      "stuck_steps_or_code": "最易卡壳点：==对 $\\frac{\\partial z}{\\partial x} = \\frac{yz}{z^2 - xy}$ 再求二阶偏导 $\\frac{\\partial^2 z}{\\partial x^2}$ 时，千万别忘了分子分母里的 $z$ 也是 $x$ 的函数，对 $x$ 求导必须带出 $\\frac{\\partial z}{\\partial x}$！==\n**防卡壳小技巧（对原式直接再求导，避开分式商求导！）**：\n1. 先对原方程 $z^3 - 3xyz = 1$ 两边对 $x$ 求偏导（将 $y$ 看作常数）：\n$$3z^2 z'_x - 3yz - 3xy z'_x = 0 \\iff (z^2 - xy)z'_x = yz$$\n2. 对整式 $(z^2 - xy)z'_x = yz$ **再次直接对 $x$ 求偏导**（只用乘积法则，完全避开讨厌的分母平方！）：\n$$(2z z'_x - y)z'_x + (z^2 - xy)z''_{xx} = y z'_x$$\n3. 把已算出的 $z'_x$ 代入，一眼解出 ==$z''_{xx} = \\frac{2y z'_x - 2z (z'_x)^2}{z^2 - xy}$==！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：用公式 $\\frac{\\partial z}{\\partial x} = -\\frac{F'_x}{F'_z}$ 时经常忘了前面的负号；算完 $\\frac{\\partial z}{\\partial x} = \\frac{yz}{z^2-xy}$ 后求 $\\frac{\\partial^2 z}{\\partial x^2}$，把 $z$ 当成常数直接对分母的 $-xy$ 求导，忘了 $z$ 也依赖 $x$！",
+      "accurate_conclusion": "两大高频扣分点：\n1. 隐函数公式**自带负号**，怕忘负号就直接两边求全微分再移项；\n2. 算隐函数二阶偏导时，$z = z(x, y)$ 始终是 $(x, y)$ 的函数！并且强烈推荐**在整式阶段连续对 $x$ 求两次偏导**，比对分式硬用商求导快一倍且不易算错。",
+      "mnemonic": "隐函求导带负号，全微分法最防错；二阶别忘z含x，整式连导避分母。"
+    }
+  },
+  {
+    "id": "calc-multi-04",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "多元隐函数/复合函数二阶偏导、全微分判定、条件极值拉格朗日乘数与方向导数梯度",
+    "title": "二元函数无条件极值判别（驻点 + $AC-B^2$ 完整步骤）",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "无条件极值",
+      "驻点",
+      "二阶判别法"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出二元显式或隐式函数 $z = f(x, y)$（无约束等式），要求“求函数的极值”（常与隐函数求导或微分方程结合）。",
+      "direction_and_fallback": "核心三步标准动作：\n1. **求全部驻点**：解方程组 $f'_x(x, y) = 0,\\; f'_y(x, y) = 0$（注意别漏解，如因式分解 $x(y-1)=0$ 必须分 $x=0$ 和 $y=1$ 两支讨论！）；\n2. **算二阶偏导值**：在每个驻点 $(x_0, y_0)$ 处算出 $A = f''_{xx}(x_0, y_0)$、$B = f''_{xy}(x_0, y_0)$、$C = f''_{yy}(x_0, y_0)$；\n3. **套 $AC - B^2$ 判别**：\n   - $AC - B^2 > 0$ 且 $A > 0 \\implies$ **极小值**；\n   - $AC - B^2 > 0$ 且 $A < 0 \\implies$ **极大值**；\n   - $AC - B^2 < 0 \\implies$ **不是极值**（鞍点）；\n   - $AC - B^2 = 0 \\implies$ **判别法失效**，必须回到极值定义（比较 $f(x,y)$ 与 $f(x_0,y_0)$ 邻域符号）判断！",
+      "first_line_and_bounds": "规范起手第一行：\n$$\\begin{cases} f'_x(x, y) = 0 \\\\ f'_y(x, y) = 0 \\end{cases}$$\n**边界条件**：\n1. 若是**隐函数求极值**（如 $F(x, y, z) = 0$），在驻点处 $z'_x = 0, z'_y = 0$，这会使求二阶偏导 $A, B, C$ 时**所有含 $z'_x, z'_y$ 的项瞬间全部归零**！计算量暴减 80%！\n2. 题目问“求极值”时，最后必须算出**极值点对应的函数值 $f(x_0, y_0)$**（不仅写坐标！）。",
+      "stuck_steps_or_code": "最易卡壳点：==解驻点方程组漏根，以及隐函数极值中忘记联立原方程求 $z_0$！==\n以高频真题“求隐函数 $x^2 + y^2 + z^2 - 2x + 2y - 4z - 10 = 0$ 确定的 $z = z(x, y)$ 的极值”为例：\n1. 对原方程分别对 $x, y$ 求偏导并令 $z'_x = 0, z'_y = 0$：\n$$2x - 2 + (2z - 4)z'_x = 0 \\implies x = 1,\\qquad 2y + 2 + (2z - 4)z'_y = 0 \\implies y = -1$$\n2. 把 $x = 1, y = -1$ 代回原方程解 $z$：\n$$1 + 1 + z^2 - 2 - 2 - 4z - 10 = 0 \\iff z^2 - 4z - 12 = 0 \\implies z_1 = 6,\\; z_2 = -2$$\n   得到两个驻点分支：$(1, -1, 6)$ 与 $(1, -1, -2)$！\n3. 利用驻点处 $z'_x = z'_y = 0$，对一阶导式再次求偏导（瞬间出 $A, B, C$）：\n$$2 + (2z - 4)z''_{xx} = 0 \\implies A = \\frac{-1}{z - 2},\\quad B = 0,\\quad C = \\frac{-1}{z - 2}$$\n   - 当 $z = 6$ 时，$A = -\\frac{1}{4} < 0,\\; AC - B^2 = \\frac{1}{16} > 0 \\implies$ ==极大值 $6$==；\n   - 当 $z = -2$ 时，$A = \\frac{1}{4} > 0,\\; AC - B^2 = \\frac{1}{16} > 0 \\implies$ ==极小值 $-2$==！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：算出 $AC - B^2 > 0$ 且 $A > 0$ 时，习惯性把“$A > 0$”和“极大值”对应起来；或者遇到 $AC - B^2 = 0$ 就直接写“无极值”。",
+      "accurate_conclusion": "两大高频翻车！\n1. 联系一元抛物线 $y = ax^2$ 记忆：**开口向上（$A > 0$）有极小值，开口向下（$A < 0$）有极大值**！\n2. $AC - B^2 = 0$ 是“方法失效”，**不一定无极值**（例如 $z = x^4 + y^4$ 在 $(0,0)$ 处 $A=B=C=0$，但显然有极小值 $0$！），必须看邻域内 $f(x,y) - f(x_0,y_0)$ 是否恒正或恒负。",
+      "mnemonic": "驻点先解防漏根，隐函驻点一阶零；AC减B方正看A，A正极小A负极大。"
+    }
+  },
+  {
+    "id": "calc-multi-05",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "多元隐函数/复合函数二阶偏导、全微分判定、条件极值拉格朗日乘数与方向导数梯度",
+    "title": "条件极值拉格朗日乘数法与有界闭区域最值完整流程",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "拉格朗日乘数法",
+      "闭区域最值",
+      "条件极值"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现“求函数 $f(x, y, z)$ 在约束条件 $\\varphi(x, y, z) = 0$ 下的最大/最小值”，或“求 $f(x, y)$ 在有界闭区域 $D: x^2 + y^2 \\le R^2$（含不等号！）上的最大值与最小值”。",
+      "direction_and_fallback": "核心区分（看清是**等式约束**还是**闭区域不等式**！）：\n- **闭区域最值两步走**：\n  1. **区域内部**：解 $f'_x = 0, f'_y = 0$，只保留严格落在区域 $D$ 内部的驻点（**不需要算 $AC - B^2$！**）；\n  2. **区域边界**：把边界方程代入目标函数消元（或用参数方程 / 拉格朗日乘数法）求边界候选点；\n  3. **全员比大小**：把内部驻点、边界候选点、边界拐角顶点全部代入 $f$，最大即最大值，最小即最小值！\n- **纯条件极值（拉格朗日乘数法）**：构造 $L = f + \\lambda \\varphi$（双约束则 $+ \\lambda \\varphi + \\mu \\psi$），联立偏导为 $0$ 与约束方程求解。",
+      "first_line_and_bounds": "规范起手第一行（以单约束 $f(x,y,z)$ 在 $\\varphi(x,y,z)=0$ 下求极值为例）：\n构造拉格朗日函数：\n$$L(x, y, z, \\lambda) = f(x, y, z) + \\lambda \\varphi(x, y, z)$$\n令各偏导数为零：\n$$\\begin{cases} L'_x = f'_x + \\lambda \\varphi'_x = 0 \\\\ L'_y = f'_y + \\lambda \\varphi'_y = 0 \\\\ L'_z = f'_z + \\lambda \\varphi'_z = 0 \\\\ \\varphi(x, y, z) = 0 \\end{cases}$$\n**边界条件**：若约束边界是一条简单曲线（如 $x^2+y^2=1$ 或 $x+y=2$），**能参数化或直接消元就优先消元**（化为一元函数求极值），比拉格朗日乘数法少一个未知数 $\\lambda$！",
+      "stuck_steps_or_code": "最易卡壳点：==解拉格朗日方程组时，切忌直接把带未知数的因子两边约掉，极易漏掉 $x = 0$ 或 $\\lambda = 0$ 的解分支！==\n**稳健消元三技巧**：\n1. **先消 $\\lambda$**：从方程中整理出 $\\lambda = \\frac{-f'_x}{\\varphi'_x} = \\frac{-f'_y}{\\varphi'_y}$（注意单独讨论分母为 $0$ 的情况！）；\n2. **轮换对称组合**：方程关于 $x, y, z$ 对称时，常把前两式相减提取公因式 $(x - y)$，分 **$x = y$** 与 **另一因子为 $0$** 两支讨论；\n3. **二次型距离最值秒杀**（如求椭球面上点到原点距离最值）：直接把目标函数设为距离平方 $d^2 = x^2 + y^2 + z^2$（==去掉根号不改变极值点！==），算完最值再开方！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：求二元函数在闭圆盘 $x^2 + y^2 \\le 1$ 上的最值时，算出内部驻点后还费劲算一遍 $A, B, C$ 判极值，或者只算了内部驻点忘了查边界 $x^2 + y^2 = 1$！",
+      "accurate_conclusion": "两大典型误区：\n1. 求**有界闭区域最值**时，内部驻点**不需要做 $AC - B^2$ 判别**（因为最后所有候选点直接比函数值大小，鞍点自然既不是最大也不是最小）；\n2. 绝对不能忘记**边界上的极值点以及多边形边界的顶点**（如三角形区域必须把三个顶点也纳入比大小列表）！",
+      "mnemonic": "闭域最值内加边，内部驻点免判二阶；边界能消就消元，乘数消λ防漏零根。"
+    }
+  },
+  {
+    "id": "calc-multi-06",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "多元隐函数/复合函数二阶偏导、全微分判定、条件极值拉格朗日乘数与方向导数梯度",
+    "title": "方向导数、梯度向量及曲面切平面/法线标准公式",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "方向导数",
+      "梯度",
+      "切平面法线"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求计算函数 $u(x, y, z)$ 在点 $P_0$ 处沿某向量 $\\mathbf{l} = (a, b, c)$ 的方向导数、变化率最大的方向与最大方向导数，或求空间曲面 $F(x, y, z) = 0$（或空间曲线交线）的切平面与法线方程。",
+      "direction_and_fallback": "核心四条必背公式（全部源自同一个向量——**梯度 $\\nabla F = (F'_x, F'_y, F'_z)$**）：\n1. **梯度**：$\\operatorname{grad} u = \\nabla u = (u'_x, u'_y, u'_z)$；\n2. **方向导数**（$u$ 可微时）：$\\frac{\\partial u}{\\partial l} = \\nabla u \\cdot \\mathbf{e}_l = u'_x \\cos\\alpha + u'_y \\cos\\beta + u'_z \\cos\\gamma$（**$\\mathbf{e}_l$ 必须是单位向量！**）；\n3. **最大方向导数**：沿梯度 $\\nabla u$ 方向增加最快，最大值为 $|\\nabla u|$；沿 $-\\nabla u$ 减小最快，最小值为 $-|\\nabla u|$；\n4. **曲面 $F(x,y,z)=0$ 切平面法向量**：就是梯度 $\\mathbf{n} = (F'_x, F'_y, F'_z)\\big|_{P_0}$！",
+      "first_line_and_bounds": "规范起手第一行：\n- **方向导数第一步必须单位化方向向量**：\n$$\\mathbf{e}_l = \\frac{\\mathbf{l}}{|\\mathbf{l}|} = \\frac{(a, b, c)}{\\sqrt{a^2 + b^2 + c^2}}$$\n- **曲面切平面与法线方程**：\n  - 切平面：$F'_x(P_0)(x - x_0) + F'_y(P_0)(y - y_0) + F'_z(P_0)(z - z_0) = 0$；\n  - 法线：$\\dfrac{x - x_0}{F'_x(P_0)} = \\dfrac{y - y_0}{F'_y(P_0)} = \\dfrac{z - z_0}{F'_z(P_0)}$。\n**边界条件**：若是两曲面交线 $F(x,y,z)=0, G(x,y,z)=0$ 求切向量，直接对两个法向量做**叉积** $\\mathbf{T} = \\nabla F \\times \\nabla G$！",
+      "stuck_steps_or_code": "最易卡壳点：==1) 方向向量 $\\mathbf{l}$ 忘记除以模长 $|\\mathbf{l}|$；2) 题干说“从点 $A$ 指向点 $B$”时向量终点减起点写反！==\n- **防错检查清单**：\n  1. 方向“由 $A(1,0,1)$ 指向 $B(3,-2,2)$” $\\implies \\mathbf{l} = \\overrightarrow{AB} = (2, -2, 1)$，模长 $|\\mathbf{l}| = \\sqrt{4+4+1} = 3$，单位化得 ==$\\mathbf{e}_l = \\left(\\frac{2}{3}, -\\frac{2}{3}, \\frac{1}{3}\\right)$==；\n  2. 若函数在某点**不可微**（如 $z = \\sqrt{x^2+y^2}$ 在 $(0,0)$ 处），==绝不能套用 $\\nabla u \\cdot \\mathbf{e}_l$==，必须退回**方向导数定义**计算右极限：\n$$\\frac{\\partial u}{\\partial l}\\bigg|_{P_0} = \\lim_{t\\to 0^+} \\frac{u(x_0 + t\\cos\\alpha,\\, y_0 + t\\cos\\beta) - u(x_0, y_0)}{t}$$\n     （注意定义中是 **$t \\to 0^+$ 单侧右极限**，对 $\\sqrt{x^2+y^2}$ 在原点沿任意方向算得 $\\lim_{t\\to 0^+}\\frac{t}{t} = 1$，方向导数处处存在但偏导不存在！）"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：求沿向量 $\\mathbf{l} = (1, 2, 2)$ 的方向导数，直接把梯度 $(u'_x, u'_y, u'_z)$ 和 $(1, 2, 2)$ 点乘得出结果；或者以为某点所有方向的方向导数都存在就能推出偏导数存在。",
+      "accurate_conclusion": "两大经典送分坑：\n1. 方向导数公式中的方向向量**必须先单位化**（除以 $\\sqrt{1^2+2^2+2^2}=3$），不除模长直接差 $3$ 倍！\n2. 方向导数是**单侧极限（$t \\to 0^+$）**，而偏导数是**双侧极限**！例如 $z = \\sqrt{x^2+y^2}$ 在原点沿所有方向的方向导数都等于 $1$，但在原点偏导数不存在！",
+      "mnemonic": "方向导数先单位，终点减起莫写反；梯度就是法向量，单侧极限辨可微。"
+    }
+  },
+  {
+    "id": "calc-int-01",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "二重与三重积分极柱球坐标定限、奇偶轮换对称性与先二后一截面法",
+    "title": "直角坐标二重积分“交换积分次序”标准三步法",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "交换积分次序",
+      "二重积分",
+      "画图定限"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干直接要求“交换累次积分 $\\int_a^b \\mathrm{d}x \\int_{\\varphi_1(x)}^{\\varphi_2(x)} f(x,y)\\,\\mathrm{d}y$ 的积分次序”，或者给定累次积分的被积函数（如 $e^{y^2}$、$\\frac{\\sin x}{x}$）按原次序**根本积不出来**（原函数非初等函数）。",
+      "direction_and_fallback": "核心三步不出错模板：\n1. **写不等式**：把累次积分上下限还原成区域 $D$ 的不等式组：$a \\le x \\le b,\\; \\varphi_1(x) \\le y \\le \\varphi_2(x)$；\n2. **画草图定交点**：在平面坐标系画出所有边界曲线，**精确算出每对边界线的交点坐标**，涂阴影确认区域 $D$；\n3. **换穿线方向**：原本是竖直穿线（先 $y$ 后 $x$），现在改成**水平向右穿线（先 $x$ 后 $y$）**——射线穿入的左边界作下限、穿出的右边界作上限，若边界在某 $y_0$ 处换线则拆成两块相加！",
+      "first_line_and_bounds": "规范起手第一行（以经典真题 $\\int_0^1 \\mathrm{d}x \\int_x^1 e^{-y^2}\\,\\mathrm{d}y$ 为例）：\n1. 写出积分区域 $D = \\{(x, y) \\mid 0 \\le x \\le 1,\\; x \\le y \\le 1\\}$（由 $y = x,\\; y = 1,\\; x = 0$ 围成的上三角形）；\n2. 改写为 $Y$-型区域：$0 \\le y \\le 1,\\; 0 \\le x \\le y$；\n3. 交换次序后瞬间可积：\n$$\\int_0^1 \\mathrm{d}y \\int_0^y e^{-y^2}\\,\\mathrm{d}x = \\int_0^1 y e^{-y^2}\\,\\mathrm{d}y = \\left[-\\frac{1}{2}e^{-y^2}\\right]_0^1 = \\frac{1 - e^{-1}}{2}$$\n**边界条件**：==遇到上下限出现反函数（如 $x = \\sqrt{y}$ 还是 $x = -\\sqrt{y}$）时，务必对照草图所在象限确定根号前的正负号！==",
+      "stuck_steps_or_code": "最易卡壳点：==原题给的是**两个累次积分之和**（如 $\\int_0^1 \\mathrm{d}y \\int_0^y + \\int_1^2 \\mathrm{d}y \\int_0^{2-y}$），交换次序后往往会**神奇地合并成单个累次积分**！==\n- **合并核对技巧**：\n  1. 把两块区域画在同一张草图上，发现它们沿 $y=1$ 无缝拼接成一个完整大三角形（底边在 $y$ 轴 $[0, 2]$，右顶点 $(1, 1)$）；\n  2. 改为竖直穿线（先 $y$ 后 $x$）：$x$ 从 $0$ 到 $1$，下边界始终是 $y = x$，上边界始终是 $y = 2 - x$，于是两项合二为一：\n$$\\int_0^1 \\mathrm{d}x \\int_x^{2-x} f(x, y)\\,\\mathrm{d}y$$\n- ==考场自检法（3 秒防低级错）==：交换完后令被积函数 $f(x, y) \\equiv 1$，口算一下交换前后算出的区域面积是不是完全相等！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：看到 $\\int_0^1 \\mathrm{d}x \\int_{x^2}^1 f(x,y)\\,\\mathrm{d}y$，懒得画图，直接在脑子里把 $y = x^2$ 反解成 $x = \\sqrt{y}$，顺手写成 $\\int_0^1 \\mathrm{d}y \\int_{\\sqrt{y}}^1 f(x,y)\\,\\mathrm{d}x$！",
+      "accurate_conclusion": "左右边界全写反了！在草图上画出 $y = x^2$ 与 $y = 1$ 及 $x = 0$ 围成的区域，它位于抛物线的**左上方**！水平向右穿线时，从 $x = 0$ 穿入、从 $x = \\sqrt{y}$ 穿出，因此内层积分限应是 $\\int_0^{\\sqrt{y}} \\mathrm{d}x$，绝不是 $\\int_{\\sqrt{y}}^1 \\mathrm{d}x$！",
+      "mnemonic": "换序必画草图定交点，先y竖穿先x横穿；左右上下看穿入穿出，代1验面积绝不错。"
+    }
+  },
+  {
+    "id": "calc-int-02",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "二重与三重积分极柱球坐标定限、奇偶轮换对称性与先二后一截面法",
+    "title": "极坐标计算二重积分：偏心圆 $r=2a\\cos\\theta$ 定限模板",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "极坐标二重积分",
+      "偏心圆",
+      "雅可比r"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "积分区域 $D$ 边界含圆、圆环、扇形或偏心圆（如 $x^2 + y^2 \\le 2ax$、$x^2 + y^2 \\le 2ay$），或被积函数含 $x^2 + y^2$、$\\frac{y}{x}$、$\\arctan\\frac{y}{x}$。",
+      "direction_and_fallback": "核心转换公式（**绝不能忘面积微元里的 $r$！**）：\n$$x = r\\cos\\theta,\\quad y = r\\sin\\theta,\\quad \\mathrm{d}x\\mathrm{d}y = r\\,\\mathrm{d}r\\mathrm{d}\\theta$$\n**极坐标定限两步法（射线穿刺法）**：\n1. 先确定 $\\theta$ 的扫过范围 $[\\alpha, \\beta]$（找从原点出发与区域 $D$ 相切或过交点的两条边界射线）；\n2. 从原点沿 $\\theta$ 方向发射一条射线，**穿入区域 $D$ 的边界方程即 $r_{\\text{下}}(\\theta)$，穿出 $D$ 的边界方程即 $r_{\\text{上}}(\\theta)$**！",
+      "first_line_and_bounds": "规范起手第一行（四大必背偏心圆与直线极坐标方程）：\n1. $x^2 + y^2 = 2ax$（圆心 $(a,0)$）：$r = 2a\\cos\\theta$，$\\theta \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$；\n2. $x^2 + y^2 = 2ay$（圆心 $(0,a)$）：$r = 2a\\sin\\theta$，$\\theta \\in [0, \\pi]$；\n3. 竖直线 $x = a$：$r = a\\sec\\theta = \\frac{a}{\\cos\\theta}$；\n4. 水平线 $y = b$：$r = b\\csc\\theta = \\frac{b}{\\sin\\theta}$。\n**边界条件**：若原点 $(0,0)$ 在区域**内部**，则 $\\theta \\in [0, 2\\pi]$ 且下限 $r = 0$；若原点在区域**边界**上（如偏心圆），下限仍为 $r = 0$，但 $\\theta$ 范围严格由切线决定（如 $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$），绝不是 $[0, 2\\pi]$！",
+      "stuck_steps_or_code": "最易卡壳点：==遇到“两个圆相交的月牙/公共部分”（如 $x^2+y^2 \\le 2x$ 与 $x^2+y^2 \\le 2y$ 的交集），射线在不同角度穿出的圆不一样，必须按交点射线拆成两块！==\n1. 联立 $r = 2\\cos\\theta$ 与 $r = 2\\sin\\theta$，解得交点射线 $\\tan\\theta = 1 \\implies \\theta = \\frac{\\pi}{4}$；\n2. 观察草图：\n   - 当 $\\theta \\in \\left[0, \\frac{\\pi}{4}\\right]$ 时，更近的边界是 $r = 2\\sin\\theta$，故 $0 \\le r \\le 2\\sin\\theta$；\n   - 当 $\\theta \\in \\left[\\frac{\\pi}{4}, \\frac{\\pi}{2}\\right]$ 时，更近的边界是 $r = 2\\cos\\theta$，故 $0 \\le r \\le 2\\cos\\theta$；\n3. 写出拆分式：\n$$\\iint_D f\\,\\mathrm{d}\\sigma = \\int_0^{\\frac{\\pi}{4}}\\mathrm{d}\\theta\\int_0^{2\\sin\\theta} f\\cdot r\\,\\mathrm{d}r + \\int_{\\frac{\\pi}{4}}^{\\frac{\\pi}{2}}\\mathrm{d}\\theta\\int_0^{2\\cos\\theta} f\\cdot r\\,\\mathrm{d}r$$\n   （若被积函数关于 $y=x$ 对称，直接用轮换对称性算第一块乘以 ==$2$== 即可！）"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：偏心圆 $x^2 + y^2 \\le 2x$ 是个整圆，所以转极坐标时角度 $\\theta$ 顺手写成 $0$ 到 $2\\pi$；或者算出 $\\mathrm{d}x\\mathrm{d}y$ 转极坐标时忘记乘以雅可比因子 $r$。",
+      "accurate_conclusion": "两大高频惨案！\n1. 偏心圆 $x^2 + y^2 \\le 2x$ 全部位于 $y$ 轴右侧（$x \\ge 0$），$\\theta$ 范围是 $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$（跨度仅为 $\\pi$，不是 $2\\pi$！如果写 $0$ 到 $2\\pi$ 会把 $\\cos\\theta < 0$ 的负半径也算进去导致结果翻倍或归零！）；\n2. 每次写极坐标，把 $r\\,\\mathrm{d}r\\mathrm{d}\\theta$ 当成整体肌肉记忆一起落笔！",
+      "mnemonic": "极坐标莫忘乘r，原点发射看穿出；偏心圆角跨度π，两圆交集交点切。"
+    }
+  },
+  {
+    "id": "calc-int-03",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "二重与三重积分极柱球坐标定限、奇偶轮换对称性与先二后一截面法",
+    "title": "二重积分奇偶对称、轮换对称与形心公式化简模板",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "对称性化简",
+      "轮换对称",
+      "形心公式"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出对称区域（如圆盘、椭圆、正方形、三角形 $x+y \\le 1\\;(x,y\\ge 0)$），被积函数看似复杂（如 $\\frac{x^3 + y^2 + \\sin(xy)}{1 + x^2 + y^2}$ 或含 $|x - y|$），直接硬算工作量巨大。",
+      "direction_and_fallback": "核心三招“算前先扫一眼”（常能把 15 分钟计算压成 2 分钟）：\n1. **普通奇偶对称性**：区域 $D$ 关于 $y$ 轴对称（$x \\to -x$ 不变）时，关于 $x$ 的奇函数积分为 $0$，偶函数化为右半区 $2$ 倍；关于 $x$ 轴对称同理看 $y$；\n2. **轮换对称性**：区域 $D$ 关于直线 $y = x$ 对称（把 $x, y$ 互换区域不变）时，**$\\iint_D f(x, y)\\,\\mathrm{d}\\sigma = \\iint_D f(y, x)\\,\\mathrm{d}\\sigma$**！\n3. **形心/平移公式**：若圆盘/椭圆中心在 $(a, b)$，直接把 $x = (x - a) + a$ 拆项，由关于 $x = a$ 对称知 $\\iint_D (x - a)\\,\\mathrm{d}\\sigma = 0$，于是 ==$\\iint_D x\\,\\mathrm{d}\\sigma = a \\cdot S(D)$==！",
+      "first_line_and_bounds": "规范起手第一行（轮换对称相加消分母经典起手）：\n若 $D$ 关于 $y = x$ 对称，计算 $I = \\iint_D \\frac{x}{x + y}\\,\\mathrm{d}\\sigma$：\n由轮换对称性有 $I = \\iint_D \\frac{y}{x + y}\\,\\mathrm{d}\\sigma$，两式相加得：\n$$2I = \\iint_D \\frac{x + y}{x + y}\\,\\mathrm{d}\\sigma = \\iint_D 1\\,\\mathrm{d}\\sigma = S(D) \\implies I = \\frac{1}{2}S(D)$$\n**边界条件**：使用对称性前**必须同时检查区域对称性与被积函数奇偶性**！例如偏心圆 $(x-1)^2 + y^2 \\le 1$ 仅关于 $x$ 轴对称（不关于 $y$ 轴对称），只能用 $y$ 的奇偶性，绝不能用 $x$ 的奇偶性！",
+      "stuck_steps_or_code": "最易卡壳点：==遇到含绝对值 $\\iint_D |x - y|\\,\\mathrm{d}\\sigma$ 或分段函数 $\\max\\{x, y\\}$ 时，怎么去绝对值最快？==\n1. 画分割线 $y = x$ 把区域 $D$ 切成 $D_1\\;(y \\le x)$ 与 $D_2\\;(y \\ge x)$；\n2. 若原区域 $D$ 关于 $y = x$ 对称（如单位正方形 $[0,1]\\times[0,1]$ 或圆盘 $x^2+y^2 \\le 1$），因为 $|x - y|$ 对 $(x, y)$ 轮换对称，故 $D_1$ 与 $D_2$ 上的积分完全相等！\n3. 直接在 $D_1\\;(x \\ge y)$ 上去掉绝对值并乘以 $2$：\n$$\\iint_D |x - y|\\,\\mathrm{d}\\sigma = \\boxed{2\\iint_{D_1} (x - y)\\,\\mathrm{d}\\sigma}$$\n   省去一半积分计算！同理，在 $D_1$ 上 $\\max\\{x, y\\} = x$，可按对称性拆解秒算。"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：看到偏心圆 $D: (x-1)^2 + y^2 \\le 1$ 上求 $\\iint_D x\\,\\mathrm{d}\\sigma$，习惯性觉得圆是对称的、$x$ 是奇函数，直接写等于 $0$！",
+      "accurate_conclusion": "致命大意！偏心圆 $(x-1)^2 + y^2 \\le 1$ 的对称轴是 **$x = 1$**，不是 $y$ 轴（$x = 0$）！因此是 $(x - 1)$ 的积分为 $0$，而不是 $x$ 的积分为 $0$！正确做法是拆成 $\\iint_D (x - 1)\\,\\mathrm{d}\\sigma + \\iint_D 1\\,\\mathrm{d}\\sigma = 0 + \\pi = \\pi$！",
+      "mnemonic": "对称先查区域轴，偏心圆按圆心拆；关于y等于x对称，轮换相加最痛快。"
+    }
+  },
+  {
+    "id": "calc-int-04",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "二重与三重积分极柱球坐标定限、奇偶轮换对称性与先二后一截面法",
+    "title": "三重积分“先一后二（投影法）”与“先二后一（截面法）”选型",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "三重积分",
+      "先一后二",
+      "先二后一"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求计算三维区域 $\\Omega$ 上的三重积分 $\\iiint_\\Omega f(x, y, z)\\,\\mathrm{d}v$，区域常由旋转抛物面、锥面、平面或四面体围成。",
+      "direction_and_fallback": "核心选型决策（先看被积函数，再看区域形状）：\n- **先二后一（截面法，最爽！）**：只要被积函数**仅依赖单个变量（如 $f(z)$ 或常数）**，且垂直于 $z$ 轴的水平截面 $D_z$ 是圆盘、椭圆或简单三角形，立刻先算截面积 $S(z)$，直接化为一元定积分：\n$$\\iiint_\\Omega f(z)\\,\\mathrm{d}v = \\int_{z_1}^{z_2} f(z)\\,S(z)\\,\\mathrm{d}z$$\n- **先一后二（投影法，最通用）**：将 $\\Omega$ 垂直投影到 $xOy$ 面得 $D_{xy}$，在内部竖直向上穿线得下顶面 $z_1(x,y)$ 与上顶面 $z_2(x,y)$：\n$$\\iiint_\\Omega f(x,y,z)\\,\\mathrm{d}v = \\iint_{D_{xy}} \\mathrm{d}x\\mathrm{d}y \\int_{z_1(x,y)}^{z_2(x,y)} f(x,y,z)\\,\\mathrm{d}z$$",
+      "first_line_and_bounds": "规范起手第一行（先二后一实战示例：求旋转抛物面 $z = x^2 + y^2$ 与 $z = 1$ 所围区域上 $\\iiint_\\Omega z\\,\\mathrm{d}v$）：\n1. 确定 $z$ 范围：$0 \\le z \\le 1$；\n2. 固定 $z$，水平截面为圆盘 $D_z: x^2 + y^2 \\le z$，其面积为 $S(z) = \\pi (\\sqrt{z})^2 = \\pi z$；\n3. 一步化定积分：\n$$\\iiint_\\Omega z\\,\\mathrm{d}v = \\int_0^1 z \\cdot (\\pi z)\\,\\mathrm{d}z = \\pi \\left[\\frac{z^3}{3}\\right]_0^1 = \\frac{\\pi}{3}$$\n**边界条件**：若截面边界在某高度 $z_0$ 处发生切换（如圆柱体顶部接一个圆锥，或两曲面交于 $z=1$），必须按 $z_0$ 分成两段分别算 $S(z)$！",
+      "stuck_steps_or_code": "最易卡壳点：==四面体 $\\Omega: \\frac{x}{a} + \\frac{y}{b} + \\frac{z}{c} \\le 1\\;(x,y,z \\ge 0)$ 上计算三重积分，定限容易写错！==\n**四面体先一后二标准定限（3 步零错）**：\n1. 竖直穿线定 $z$：从底面 $z = 0$ 穿到斜面 $z = c\\left(1 - \\frac{x}{a} - \\frac{y}{b}\\right)$；\n2. 投影到 $xOy$ 面（令 $z = 0$）：得到直角三角形 $D_{xy}: \\frac{x}{a} + \\frac{y}{b} \\le 1\\;(x,y\\ge 0)$；\n3. 在 $D_{xy}$ 内定 $x, y$：$0 \\le x \\le a,\\; 0 \\le y \\le b\\left(1 - \\frac{x}{a}\\right)$。\n- ==小惊喜（截面法更快！）==：如果被积函数只含 $z$，水平截面 $D_z$ 是与底面相似的三角形，相似比为 $(1 - \\frac{z}{c})$，故截面积 ==$S(z) = \\frac{1}{2}ab\\left(1 - \\frac{z}{c}\\right)^2$==，瞬间秒算！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：求 $\\Omega: x^2 + y^2 \\le z \\le 1$ 上的 $\\iiint_\\Omega (x^2 + y^2 + z)\\,\\mathrm{d}v$ 时，盲目想用先二后一，把被积函数里的 $x^2 + y^2$ 也当成常数直接乘以截面积 $\\pi z$！",
+      "accurate_conclusion": "严重错误！只有**仅含 $z$ 的项**才能提到内层二重积分 $\\iint_{D_z}$ 外面变成 $f(z)\\cdot S(z)$！对于 $x^2 + y^2$，在固定 $z$ 的圆盘 $D_z$ 内它仍是变量，必须用极坐标算 $\\iint_{D_z}(x^2+y^2)\\,\\mathrm{d}x\\mathrm{d}y = \\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^{\\sqrt{z}} r^3\\,\\mathrm{d}r = \\frac{\\pi}{2}z^2$！",
+      "mnemonic": "仅含z项先二一，截面积乘fz一步出；含x含y别硬提，老实内层极坐标。"
+    }
+  },
+  {
+    "id": "calc-int-05",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "二重与三重积分极柱球坐标定限、奇偶轮换对称性与先二后一截面法",
+    "title": "三重积分柱面坐标与球面坐标定限完整计算模板",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "柱面坐标",
+      "球面坐标",
+      "三重积分"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "积分区域为圆柱体、圆锥体、旋转抛物面体、球体或球锥组合体，且被积函数含 $x^2 + y^2$（优先柱坐标）或 $x^2 + y^2 + z^2$（优先球坐标）。",
+      "direction_and_fallback": "核心转换公式（雅可比行列式务必死背）：\n- **柱面坐标**（本质就是“先一后二 + $D_{xy}$ 用极坐标”）：\n$$x = r\\cos\\theta,\\quad y = r\\sin\\theta,\\quad z = z,\\qquad \\mathrm{d}v = r\\,\\mathrm{d}r\\mathrm{d}\\theta\\mathrm{d}z$$\n- **球面坐标**（$\\theta$ 是绕 $z$ 轴方位角，$\\varphi$ 是**与 $+z$ 轴夹角**）：\n$$x = r\\sin\\varphi\\cos\\theta,\\quad y = r\\sin\\varphi\\sin\\theta,\\quad z = r\\cos\\varphi,\\qquad \\mathrm{d}v = r^2\\sin\\varphi\\,\\mathrm{d}r\\mathrm{d}\\varphi\\mathrm{d}\\theta$$",
+      "first_line_and_bounds": "规范起手第一行（高频经典例：求圆锥 $z = \\sqrt{x^2+y^2}$ 与上半球面 $z = \\sqrt{R^2 - x^2 - y^2}$ 围成的冰淇淋状区域 $\\Omega$ 上 $\\iiint_\\Omega z\\,\\mathrm{d}v$）：\n- **球坐标定限三步**：\n  1. 绕 $z$ 轴转一圈：$\\theta \\in [0, 2\\pi]$；\n  2. 从 $+z$ 轴往下扫到圆锥面 $z = \\sqrt{x^2+y^2}$（即 $\\tan\\varphi = 1$）：$\\varphi \\in \\left[0, \\frac{\\pi}{4}\\right]$；\n  3. 从原点沿射线穿到球面 $x^2+y^2+z^2 = R^2$：$r \\in [0, R]$。\n- 写出积分：\n$$\\int_0^{2\\pi}\\mathrm{d}\\theta \\int_0^{\\frac{\\pi}{4}}\\sin\\varphi\\cos\\varphi\\,\\mathrm{d}\\varphi \\int_0^R r^3\\,\\mathrm{d}r = 2\\pi \\cdot \\frac{1}{4} \\cdot \\frac{R^4}{4} = \\frac{\\pi R^4}{8}$$",
+      "stuck_steps_or_code": "最易卡壳点：==求柱坐标中“两旋转曲面交线投影到 $D_{xy}$”时，必须先联立消去 $z$ 求出交圆半径！==\n以“抛物面 $z = x^2 + y^2$ 与锥面 $z = \\sqrt{x^2 + y^2}$ 所围区域”为例：\n1. 联立 $r^2 = r$ 解得交圆半径 $r = 1$（投影圆盘 $D_{xy}: r \\le 1$）；\n2. 在 $0 < r < 1$ 内比较谁在上、谁在下：==因为 $0 < r < 1$ 时 $r^2 < r$==，所以下底是抛物面 $z = r^2$，上顶是圆锥面 $z = r$！\n3. 柱坐标定限为：$\\theta \\in [0, 2\\pi],\\; r \\in [0, 1],\\; z \\in [r^2, r]$，==切忌把上下限写反成 $[r, r^2]$ 导致体积算成负数！=="
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：求球体 $x^2 + y^2 + z^2 \\le 1$ 在第一卦限的球坐标定限时，觉得 $\\theta, \\varphi$ 都是 $[0, \\frac{\\pi}{2}]$ 没错；但如果换成上半球 $z \\ge 0$，顺手把 $\\varphi$ 写成了 $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$！",
+      "accurate_conclusion": "严重错误！球坐标的极角 $\\varphi$ 的最大合法取值范围永远是 **$[0, \\pi]$**（绝不会取负角！）：\n- $+z$ 轴正向对应 $\\varphi = 0$；\n- $xOy$ 平面对应 $\\varphi = \\frac{\\pi}{2}$；\n- $-z$ 轴负向对应 $\\varphi = \\pi$。\n因此上半球是 $\\varphi \\in \\left[0, \\frac{\\pi}{2}\\right]$，整球是 $\\varphi \\in [0, \\pi]$！",
+      "mnemonic": "柱坐标消z找交圆，上下曲面代点比；球坐标φ只取零到π，上半零到半π整球零到π。"
+    }
+  },
+  {
+    "id": "calc-line-01",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲线积分格林公式挖洞补线、斯托克斯公式与旋度/散度场论冷门考点",
+    "title": "第一类曲线积分（对弧长）参数化与对称性秒杀模板",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "第一类曲线积分",
+      "弧长微元",
+      "轮换对称"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求计算 $\\int_L f(x, y)\\,\\mathrm{d}s$ 或空间曲线 $\\int_\\Gamma f(x, y, z)\\,\\mathrm{d}s$（无方向要求，微元是弧长 $\\mathrm{d}s$）。",
+      "direction_and_fallback": "核心三步标准动作：\n1. **先化简被积函数**：因为积分严格沿着曲线 $L$ 进行，**可以放心先把曲线方程代入被积函数化简**（例如在圆周 $x^2 + y^2 = R^2$ 上直接把 $x^2 + y^2$ 替换成 $R^2$！）；\n2. **再看对称性**：与重积分完全一致——**奇零偶倍**，且满足**轮换对称性**；\n3. **最后参数化算定积分**：写出曲线参数方程并套弧长微元 $\\mathrm{d}s$，且**定积分下限必须严格小于上限**！",
+      "first_line_and_bounds": "规范起手第一行（三大弧长微元 $\\mathrm{d}s$ 速背）：\n1. **参数方程** $x=x(t), y=y(t)\\;(t\\in[\\alpha,\\beta])$：$\\mathrm{d}s = \\sqrt{[x'(t)]^2 + [y'(t)]^2}\\,\\mathrm{d}t$（空间曲线加 $[z'(t)]^2$）；\n2. **直角显式** $y = y(x)\\;(x\\in[a,b])$：$\\mathrm{d}s = \\sqrt{1 + [y'(x)]^2}\\,\\mathrm{d}x$；\n3. **极坐标** $r = r(\\theta)\\;(\\theta\\in[\\alpha,\\beta])$：$\\mathrm{d}s = \\sqrt{[r(\\theta)]^2 + [r'(\\theta)]^2}\\,\\mathrm{d}\\theta$。\n**边界条件**：第一类曲线积分与路径方向无关，化为定积分后**永远满足下限 $<$ 上限**（保证 $\\mathrm{d}s > 0$）。",
+      "stuck_steps_or_code": "最易卡壳点：==空间闭曲线（如球面 $x^2+y^2+z^2=R^2$ 与过球心平面 $x+y+z=0$ 的交线圆 $\\Gamma$）上求 $\\oint_\\Gamma x^2\\,\\mathrm{d}s$，绝不要费劲去求空间圆的参数方程！==\n**轮换对称性 10 秒秒杀**：\n1. 观察曲线 $\\Gamma: \\begin{cases} x^2+y^2+z^2 = R^2 \\\\ x+y+z = 0 \\end{cases}$，将 $x, y, z$ 任意轮换后曲线方程完全不变！\n2. 因此 $\\oint_\\Gamma x^2\\,\\mathrm{d}s = \\oint_\\Gamma y^2\\,\\mathrm{d}s = \\oint_\\Gamma z^2\\,\\mathrm{d}s$；\n3. 三式相加并用曲线方程代入：\n$$\\oint_\\Gamma x^2\\,\\mathrm{d}s = \\frac{1}{3}\\oint_\\Gamma (x^2 + y^2 + z^2)\\,\\mathrm{d}s = \\frac{R^2}{3}\\oint_\\Gamma \\mathrm{d}s = \\frac{R^2}{3} \\cdot (2\\pi R) = \\boxed{\\frac{2}{3}\\pi R^3}$$\n   （注：平面 $x+y+z=0$ 过球心，故交线圆半径就是大圆半径 $R$；若平面不过球心，先用点到平面距离 $d$ 算出小圆半径 $r = \\sqrt{R^2 - d^2}$！）"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：极坐标曲线 $r = r(\\theta)$ 的弧长微元顺手写成 $\\sqrt{1 + [r'(\\theta)]^2}\\,\\mathrm{d}\\theta$（和直角坐标混了）；或者看到空间圆交线就硬解参数方程浪费 15 分钟。",
+      "accurate_conclusion": "两大高频易错点：\n1. 极坐标弧长微元是 **$\\sqrt{r^2 + (r')^2}\\,\\mathrm{d}\\theta$**（记住 $r = R$ 常圆周时 $r'=0$，必须退化为 $R\\,\\mathrm{d}\\theta$，一眼就能验出里面是 $r^2$ 不是 $1$！）；\n2. 空间球面与平面的交线积分，**90% 以上直接靠轮换对称性 + 圆周长 $2\\pi r$ 秒杀**，根本不需要写参数方程！",
+      "mnemonic": "一类先代方程再对称，定积下限小于上；极坐标弧长r方加r撇方，球面交圆靠轮换。"
+    }
+  },
+  {
+    "id": "calc-line-02",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲线积分格林公式挖洞补线、斯托克斯公式与旋度/散度场论冷门考点",
+    "title": "第二类曲线积分直接参数化定向与路径无关四大充要条件",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "第二类曲线积分",
+      "路径无关",
+      "原函数求法"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出有向曲线 $L$（起点 $A$ 到终点 $B$）及 $\\int_L P\\,\\mathrm{d}x + Q\\,\\mathrm{d}y$（或三维 $+ R\\,\\mathrm{d}z$），尤其是路径给得很曲折丑陋，或问“与路径无关时参数 $a$ 的值并求原函数 $u(x, y)$”。",
+      "direction_and_fallback": "核心破题顺序（先验 $\\frac{\\partial Q}{\\partial x} \\stackrel{?}{=} \\frac{\\partial P}{\\partial y}$，再决定路线）：\n- **若在单连通域内 $\\frac{\\partial Q}{\\partial x} \\equiv \\frac{\\partial P}{\\partial y}$**（与路径无关！）$\\implies$ 两条爽路任选其一：\n  1. **折线替换法**：把丑曲线换成沿坐标轴走的水平+竖直折线（如 $(x_0, y_0) \\to (x_1, y_0) \\to (x_1, y_1)$），每段只剩一个变量！\n  2. **求原函数法**：求出 $u(x, y)$ 满足 $\\mathrm{d}u = P\\,\\mathrm{d}x + Q\\,\\mathrm{d}y$，直接得 $u(B) - u(A)$！\n- **若 $\\frac{\\partial Q}{\\partial x} \\ne \\frac{\\partial P}{\\partial y}$**：非封闭曲线直接用参数化（**下限起点参数、上限终点参数，允许下限大于上限！**）或补线用格林公式。",
+      "first_line_and_bounds": "规范起手第一行（路径无关求原函数 $u(x,y)$ 的“偏积分法”，绝不卡壳）：\n1. 先验明条件：在单连通域 $D$ 内验证 $\\frac{\\partial Q}{\\partial x} = \\frac{\\partial P}{\\partial y}$；\n2. 偏积分第一步：对 $P(x, y)$ 关于 $x$ 积分，保留未知函数 $\\varphi(y)$：\n$$u(x, y) = \\int P(x, y)\\,\\mathrm{d}x + \\varphi(y)$$\n3. 对 $u(x, y)$ 关于 $y$ 求偏导并令其等于 $Q(x, y)$，解出 $\\varphi'(y)$ 并积分得 $\\varphi(y)$！\n**边界条件**：务必检查区域是否**单连通**（无奇点洞）！若存在奇点，路径替换时**绝不能跨过奇点**！",
+      "stuck_steps_or_code": "最易卡壳点：==直接参数化计算时，把定积分上下限按“从小到大”写而忽略了曲线起点到终点的方向！==\n- **参数化定向红线**：\n  例如 $L$ 是上半圆 $x = R\\cos t,\\; y = R\\sin t$ 从点 $(R, 0)$ 到 $(-R, 0)$，起点 $t = 0$，终点 $t = \\pi$，写 $\\int_0^\\pi$；\n  若是**顺时针**从 $(-R, 0)$ 到 $(R, 0)$，起点 $t = \\pi$，终点 $t = 0$，必须写 ==$\\int_\\pi^0$==！\n- **空间曲线路径无关判定（数学一常考）**：\n  三维形式 $P\\,\\mathrm{d}x + Q\\,\\mathrm{d}y + R\\,\\mathrm{d}z$ 在空间单连通域内与路径无关 $\\iff$ 旋度为零，即三组轮换相等：\n$$\\frac{\\partial P}{\\partial y} = \\frac{\\partial Q}{\\partial x},\\qquad \\frac{\\partial Q}{\\partial z} = \\frac{\\partial R}{\\partial y},\\qquad \\frac{\\partial R}{\\partial x} = \\frac{\\partial P}{\\partial z}$$"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：看到 $\\frac{\\partial Q}{\\partial x} = \\frac{\\partial P}{\\partial y}$ 在除原点外都成立，就认为沿任意闭曲线（包括绕原点的圆周）积分都等于 $0$；或者直接把曲线积分下限习惯性写成较小的那个参数值。",
+      "accurate_conclusion": "两大高频丢分点：\n1. 路径无关的条件是**在单连通区域内**处处有 $\\frac{\\partial Q}{\\partial x} = \\frac{\\partial P}{\\partial y}$！一旦区域中间有奇点（如原点），绕奇点一周的闭曲线积分通常不为 $0$！\n2. 第二类曲线积分化为定积分时，**下限永远对应起点，上限永远对应终点**，完全可能出现下限大于上限！",
+      "mnemonic": "二类积分先验Qx等于Py，单连通里可换折线；直接参数下起上终，莫按大小乱调头。"
+    }
+  },
+  {
+    "id": "calc-line-03",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲线积分格林公式挖洞补线、斯托克斯公式与旋度/散度场论冷门考点",
+    "title": "格林公式直接应用与“补线法”封闭开放曲线防错模板",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "格林公式",
+      "补线法",
+      "正向定向"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出平面闭曲线 $L$，或一条起点到终点的开放弧线（如上半圆弧、抛物线弧），被积式 $P\\,\\mathrm{d}x + Q\\,\\mathrm{d}y$ 较复杂但 $\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}$ 非常简洁。",
+      "direction_and_fallback": "核心公式（Green 定理）：\n$$\\oint_L P\\,\\mathrm{d}x + Q\\,\\mathrm{d}y = \\pm \\iint_D \\left(\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right)\\mathrm{d}x\\mathrm{d}y$$\n- **定向规则**：沿 $L$ 走时，**区域 $D$ 始终在左手边为正向（取 $+$）**，外边界逆时针为正、顺时针为负；\n- **开放曲线补线四步法**：\n  1. 补一条最简单的**直线段 $L_1$**（首选平行坐标轴，使 $\\mathrm{d}y = 0$ 或 $\\mathrm{d}x = 0$），首尾相接封闭区域 $D$；\n  2. 判断闭环 $L + L_1$ 是**逆时针（$+$）还是顺时针（$-$）**；\n  3. 列式 $\\int_L + \\int_{L_1} = \\pm \\iint_D (Q'_x - P'_y)\\,\\mathrm{d}x\\mathrm{d}y$；\n  4. 单独算出直线段 $\\int_{L_1}$，移项得 $\\int_L = \\text{Green} - \\int_{L_1}$！",
+      "first_line_and_bounds": "规范起手第一行（以开放上半圆弧 $L: y = \\sqrt{2x - x^2}$ 从 $A(2,0)$ 经上方到 $O(0,0)$ 为例）：\n1. 补有向直线段 $L_1$：沿 $x$ 轴从 $O(0, 0)$ 到 $A(2, 0)$（此时 $L + L_1$ 构成半圆域 $D$ 的**逆时针正向**边界！）；\n2. 写出偏导：$Q'_x = \\text{（显式写出）},\\; P'_y = \\text{（显式写出）}$；\n3. 由格林公式列总方程：\n$$\\int_L + \\int_{L_1} = +\\iint_D \\left(\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right)\\mathrm{d}x\\mathrm{d}y$$\n**边界条件**：==必须检查 $P, Q$ 在闭区域 $D$ 内无分母为零的奇点==；且特别注意 $L$ 是顺时针还是逆时针！",
+      "stuck_steps_or_code": "最易卡壳点：==1) 顺时针闭曲线忘加负号；2) 补线 $L_1$ 自身方向和移项减号搅混！==\n- **防错演练**（设原弧线 $L$ 为**顺时针**：从 $O(0,0)$ 经上半圆到 $A(2,0)$）：\n  1. 补有向线段 $L_1$ 从 $A(2,0)$ 回到 $O(0,0)$，此时 $L + L_1$ 是**顺时针（负向）**，格林公式右边必须加负号：\n$$\\int_L + \\int_{L_1} = \\boxed{- \\iint_D (Q'_x - P'_y)\\,\\mathrm{d}x\\mathrm{d}y}$$\n  2. 在 $L_1$ 上 $y = 0, \\mathrm{d}y = 0$，且 $x$ 从 $2$ 变到 $0$，所以 $\\int_{L_1} = \\int_2^0 P(x, 0)\\,\\mathrm{d}x$；\n  3. 移项得 $\\int_L = -\\iint_D (Q'_x - P'_y)\\,\\mathrm{d}\\sigma - \\int_2^0 P(x, 0)\\,\\mathrm{d}x = -\\iint_D (Q'_x - P'_y)\\,\\mathrm{d}\\sigma + \\int_0^2 P(x, 0)\\,\\mathrm{d}x$！\n  ==记住：严格写清“$L + L_1 = \\pm\\text{Green}$”和“$L_1$ 的起止点”，绝对不会算反号！=="
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：格林公式里随便写 $\\frac{\\partial P}{\\partial y} - \\frac{\\partial Q}{\\partial x}$（把 $Q'_x$ 和 $P'_y$ 减反了），或者看到从 $(0,0)$ 经上半圆到 $(2,0)$ 的弧线，没画箭头就直接当成逆时针正向！",
+      "accurate_conclusion": "两大高频翻车点：\n1. 格林公式被积函数严格是 **$\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}$**（记法：先 $Q$ 后 $P$，反字母序！或者用行列式 $\\begin{vmatrix}\\partial_x & \\partial_y \\\\ P & Q\\end{vmatrix}$ 永不记反！）；\n2. 从左端点 $(0,0)$ 沿上半圆走到右端点 $(2,0)$ 是**顺时针（负向）**！画草图标箭头 2 秒就能救回 10 分。",
+      "mnemonic": "格林公式Qx减Py，左手区域即为正；补线闭环先标箭，算完L1再移项。"
+    }
+  },
+  {
+    "id": "calc-line-04",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲线积分格林公式挖洞补线、斯托克斯公式与旋度/散度场论冷门考点",
+    "title": "格林公式“挖洞法”避开孤立奇点（绕原点 $x^2+y^2$ 经典母题）",
+    "difficulty": 4,
+    "frequency": "必考母题",
+    "tags": [
+      "格林挖洞",
+      "奇点",
+      "绕原点闭曲线"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出包围原点（或定点 $(x_0, y_0)$）的任意正向闭曲线 $L$（常为怪异椭圆或正方形），被积式形如 $\\oint_L \\frac{-y\\,\\mathrm{d}x + x\\,\\mathrm{d}y}{x^2 + y^2}$ 或 $\\oint_L \\frac{-y\\,\\mathrm{d}x + x\\,\\mathrm{d}y}{ax^2 + by^2}$，验算非原点处 $Q'_x - P'_y = 0$。",
+      "direction_and_fallback": "核心三步标准破局（与三维高斯挖洞完全对偶！）：\n1. **验旋度**：算出除奇点外处处有 $\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y} = 0$；\n2. **挖同形小洞**：在 $L$ 内部以奇点为中心作充分小的闭曲线 $l_\\varepsilon$（**分母是 $x^2+y^2$ 就挖小圆 $x^2+y^2=\\varepsilon^2$，分母是 $ax^2+by^2$ 就挖小椭圆 $ax^2+by^2=\\varepsilon^2$**），取**顺时针（负向）**（保证复连通区域 $D_1$ 始终在边界左手边）；\n3. **转移并二次格林**：由复连通域格林公式得 $\\oint_L + \\oint_{l_\\varepsilon^-} = 0 \\implies \\oint_L = \\oint_{l_\\varepsilon^+}$（逆时针！），在 $l_\\varepsilon^+$ 上把分母换成常数 $\\varepsilon^2$，再用参数法或二次格林公式秒杀！",
+      "first_line_and_bounds": "规范起手第一行（以推广型 $\\oint_L \\frac{-y\\,\\mathrm{d}x + x\\,\\mathrm{d}y}{ax^2 + by^2}\\;(a,b>0)$ 为例）：\n1. 当 $(x, y) \\ne (0, 0)$ 时验证：\n$$\\frac{\\partial Q}{\\partial x} = \\frac{by^2 - ax^2}{(ax^2+by^2)^2},\\qquad \\frac{\\partial P}{\\partial y} = \\frac{by^2 - ax^2}{(ax^2+by^2)^2} \\implies \\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y} = 0$$\n2. 在 $L$ 内部作小椭圆 $l_\\varepsilon: ax^2 + by^2 = \\varepsilon^2$，取**顺时针方向**；\n3. 由复连通域格林公式得：\n$$\\oint_L = \\oint_{l_\\varepsilon^+} \\frac{-y\\,\\mathrm{d}x + x\\,\\mathrm{d}y}{\\varepsilon^2}$$\n**边界条件**：若奇点在闭曲线 $L$ 的**外部**，无需挖洞，直接由格林公式得 **$0$**！",
+      "stuck_steps_or_code": "最易卡壳点：==把分母代成 $\\varepsilon^2$ 后，对分子 $\\oint_{l_\\varepsilon^+} (-y\\,\\mathrm{d}x + x\\,\\mathrm{d}y)$ 二次用格林公式瞬间出答案，不需要写三角参数！==\n1. 对无奇点的分子二次使用格林公式（$Q'_x - P'_y = 1 - (-1) = 2$）：\n$$\\oint_{l_\\varepsilon^+} \\frac{-y\\,\\mathrm{d}x + x\\,\\mathrm{d}y}{\\varepsilon^2} = \\frac{1}{\\varepsilon^2} \\iint_{D_\\varepsilon} 2\\,\\mathrm{d}x\\mathrm{d}y = \\frac{2}{\\varepsilon^2} \\cdot S(D_\\varepsilon)$$\n2. 小椭圆 $\\frac{x^2}{(\\varepsilon/\\sqrt{a})^2} + \\frac{y^2}{(\\varepsilon/\\sqrt{b})^2} \\le 1$ 的面积为 $S(D_\\varepsilon) = \\pi \\cdot \\frac{\\varepsilon}{\\sqrt{a}} \\cdot \\frac{\\varepsilon}{\\sqrt{b}} = \\frac{\\pi\\varepsilon^2}{\\sqrt{ab}}$；\n3. 代入立刻得最终通用结论 ==$\\frac{2\\pi}{\\sqrt{ab}}$==（当 $a = b = 1$ 即普通圆分母时，结论就是经典的 ==$2\\pi$==）！\n4. ==审题警示==：若原分子写成 $y\\,\\mathrm{d}x - x\\,\\mathrm{d}y$（符号反了），答案立刻变成 ==$-2\\pi$==！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：算出 $\\frac{\\partial Q}{\\partial x} = \\frac{\\partial P}{\\partial y}$ 后，直接断定绕原点的闭曲线积分等于 $0$；或者背熟了答案是 $2\\pi$，遇到分子反号成 $y\\,\\mathrm{d}x - x\\,\\mathrm{d}y$ 或闭曲线取顺时针时仍填 $+2\\pi$。",
+      "accurate_conclusion": "两大高频扣分点：\n1. 只要奇点在闭曲线内部，就破坏了单连通条件，必须挖同形小洞，结果通常非零；\n2. 每次务必核对**两个符号**：一是闭曲线 $L$ 本身是逆时针（$+$）还是顺时针（$-$），二是分子是 $(-y\\,\\mathrm{d}x + x\\,\\mathrm{d}y)$（$Q'_x - P'_y = +2$）还是 $(y\\,\\mathrm{d}x - x\\,\\mathrm{d}y)$（$Q'_x - P'_y = -2$）！",
+      "mnemonic": "有奇先挖同形洞，内顺移项转逆正；分母换ε二次格林，椭圆面积除根ab。"
+    }
+  },
+  {
+    "id": "calc-line-05",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "第二类曲线积分格林公式挖洞补线、斯托克斯公式与旋度/散度场论冷门考点",
+    "title": "斯托克斯公式化空间闭曲线为曲面积分及旋度/散度速记",
+    "difficulty": 4,
+    "frequency": "高频大题",
+    "tags": [
+      "斯托克斯公式",
+      "旋度散度",
+      "空间曲线积分"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出**空间闭曲线 $\\Gamma$**（通常是平面与柱面/球面/锥面的交线），要求计算 $\\oint_\\Gamma P\\,\\mathrm{d}x + Q\\,\\mathrm{d}y + R\\,\\mathrm{d}z$（并说明从某轴正向看去为逆时针），或直接要求计算向量场的散度 $\\operatorname{div}\\mathbf{A}$ 与旋度 $\\operatorname{rot}\\mathbf{A}$。",
+      "direction_and_fallback": "核心武器：**斯托克斯公式（三维升级版格林公式）**——将空间闭曲线积分转化为以 $\\Gamma$ 为边界的**最简单曲面 $\\Sigma$（首选交线所在的平面！）**上的第二类曲面积分！\n$$\\oint_\\Gamma P\\,\\mathrm{d}x + Q\\,\\mathrm{d}y + R\\,\\mathrm{d}z = \\iint_\\Sigma \\begin{vmatrix} \\mathrm{d}y\\mathrm{d}z & \\mathrm{d}z\\mathrm{d}x & \\mathrm{d}x\\mathrm{d}y \\\\ \\dfrac{\\partial}{\\partial x} & \\dfrac{\\partial}{\\partial y} & \\dfrac{\\partial}{\\partial z} \\\\ P & Q & R \\end{vmatrix}$$\n- **右手定则定向**：右手四指沿曲线 $\\Gamma$ 正向弯曲，**大拇指指向即为曲面 $\\Sigma$ 的法向量正向**！",
+      "first_line_and_bounds": "规范起手第一行（场论两大公式一次背清）：\n1. **散度（标量！）**：$\\operatorname{div}\\mathbf{A} = \\nabla \\cdot \\mathbf{A} = \\frac{\\partial P}{\\partial x} + \\frac{\\partial Q}{\\partial y} + \\frac{\\partial R}{\\partial z}$；\n2. **旋度（向量！）**：\n$$\\operatorname{rot}\\mathbf{A} = \\nabla \\times \\mathbf{A} = \\begin{vmatrix} \\mathbf{i} & \\mathbf{j} & \\mathbf{k} \\\\ \\partial_x & \\partial_y & \\partial_z \\\\ P & Q & R \\end{vmatrix} = \\left(\\frac{\\partial R}{\\partial y} - \\frac{\\partial Q}{\\partial z},\\; \\frac{\\partial P}{\\partial z} - \\frac{\\partial R}{\\partial x},\\; \\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right)$$\n**边界条件**：展开行列式时，第二项 $\\mathrm{d}z\\mathrm{d}x$ 前带**负号**，故整理为 $+\\left(\\frac{\\partial P}{\\partial z} - \\frac{\\partial R}{\\partial x}\\right)\\mathrm{d}z\\mathrm{d}x$，切忌把次序减反！",
+      "stuck_steps_or_code": "最易卡壳点：==套完斯托克斯公式得到平面 $\\Sigma: Ax + By + Cz = D$ 上的第二类曲面积分后，怎样算最快？==\n**两招收尾（10 秒出结果）**：\n1. **常向量旋度直接转第一类**：若旋度向量 $\\mathbf{W} = (W_1, W_2, W_3)$ 是常数向量，且平面 $\\Sigma$ 的单位法向量是常向量 $\\mathbf{n}_0 = \\frac{(A, B, C)}{\\sqrt{A^2+B^2+C^2}}$（按右手定则定正负），则：\n$$\\iint_\\Sigma \\mathbf{W}\\cdot\\mathbf{n}_0\\,\\mathrm{d}S = (\\mathbf{W}\\cdot\\mathbf{n}_0)\\cdot S(\\Sigma)$$\n   而平面 $\\Sigma$ 的面积 $S(\\Sigma)$ 与其在 $xOy$ 面投影面积 $S(D_{xy})$ 满足 ==$S(\\Sigma) = \\frac{S(D_{xy})}{|\\cos\\gamma|} = \\frac{\\sqrt{A^2+B^2+C^2}}{|C|} S(D_{xy})$==！\n   乘完后根号竟然神奇消掉，直接得出：\n$$I = \\pm \\frac{W_1 A + W_2 B + W_3 C}{C} \\cdot S(D_{xy})$$\n   连空间圆的半轴长都不用算，直接用投影圆盘面积 $S(D_{xy})$ 秒杀！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：展开斯托克斯三阶行列式时，忘记中间一列代数余子式自带负号，错把 $\\mathrm{d}z\\mathrm{d}x$ 的系数写成 $\\frac{\\partial R}{\\partial x} - \\frac{\\partial P}{\\partial z}$；或者把旋度算成了标量相加。",
+      "accurate_conclusion": "两大高频失误！\n1. 按三阶行列式展开：第 2 列余子式自带负号，$-(\\frac{\\partial R}{\\partial x} - \\frac{\\partial P}{\\partial z}) = \\frac{\\partial P}{\\partial z} - \\frac{\\partial R}{\\partial x}$（记住循环顺序：$x\\to y\\to z\\to x$）；\n2. **散度是数（点积），旋度是向量（叉积）**，斯托克斯公式右端其实就是旋度在曲面 $\\Sigma$ 上的通量 $\\iint_\\Sigma (\\operatorname{rot}\\mathbf{A})\\cdot\\mathbf{n}\\,\\mathrm{d}S$！",
+      "mnemonic": "空间闭线斯托克斯，取最简平面右手定；散度点积是个数，旋度叉积是向量。"
+    }
+  },
+  {
+    "id": "calc-ser-01",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "常数项级数敛散判别、幂级数收敛域端点/逐项求导积分求和与傅里叶级数狄利克雷收敛",
+    "title": "正项级数敛散判别选型决策树（五法秒判不绕路）",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "正项级数",
+      "敛散判别",
+      "比较判别法"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出一般项 $u_n \\ge 0$ 的常数项级数 $\\sum_{n=1}^\\infty u_n$，要求判断其收敛还是发散（选择题及幂级数端点检验必考）。",
+      "direction_and_fallback": "核心 4 步选型决策树（从快到慢）：\n1. **先看必要条件**：$\\lim_{n\\to\\infty} u_n \\ne 0 \\implies$ **立刻发散**！（切记 $\\lim u_n = 0$ 推不出收敛！）；\n2. **含阶乘 $n!$、连乘积、$a^n$** $\\implies$ 首选**比值判别法**：$\\rho = \\lim_{n\\to\\infty}\\frac{u_{n+1}}{u_n}$（$\\rho < 1$ 收敛，$\\rho > 1$ 发散，$\\rho = 1$ 失效）；\n3. **含整体 $n$ 次幂 $(\\text{式})^n$** $\\implies$ 首选**根值判别法**：$\\rho = \\lim_{n\\to\\infty}\\sqrt[n]{u_n}$；\n4. **含多项式分式、根式、$\\sin\\frac{1}{n}$、$\\ln\\left(1+\\frac{1}{n}\\right)$** $\\implies$ 首选**等价无穷小 + 比较极限法**，直接与 $p$-级数 $\\sum \\frac{1}{n^p}$ 比同阶！",
+      "first_line_and_bounds": "规范起手第一行（四大标杆级数，看到直接出结论）：\n1. **等比级数** $\\sum q^n$：$|q| < 1$ 收敛，$|q| \\ge 1$ 发散；\n2. **$p$-级数** $\\sum \\frac{1}{n^p}$：==$p > 1$ 收敛，$p \\le 1$ 发散==（特别地，调和级数 $\\sum \\frac{1}{n}$ 发散！）；\n3. **对数 $p$-级数** $\\sum \\frac{1}{n (\\ln n)^q}$：$q > 1$ 收敛，$q \\le 1$ 发散（用积分判别法速证）；\n4. **比较极限法规范写法**：找同阶 $\\frac{1}{n^p}$ 算出 $\\lim_{n\\to\\infty}\\frac{u_n}{1/n^p} = C \\in (0, +\\infty)$，写明“由比较判别法的极限形式，两者同敛散”。",
+      "stuck_steps_or_code": "最易卡壳点：==遇到 $u_n = \\frac{1}{n} - \\ln\\left(1 + \\frac{1}{n}\\right)$ 这类差值型正项级数，或者比值法算出 $\\rho = 1$ 失效时怎么破局？==\n1. **差值型立刻泰勒展开**（把 $\\frac{1}{n}$ 看作无穷小 $t \\to 0$）：\n$$\\frac{1}{n} - \\ln\\left(1 + \\frac{1}{n}\\right) = \\frac{1}{n} - \\left(\\frac{1}{n} - \\frac{1}{2n^2} + o\\left(\\frac{1}{n^2}\\right)\\right) \\sim \\boxed{\\frac{1}{2n^2}}$$\n   因 $p = 2 > 1$，立刻断定**收敛**！\n2. **重要不等式保底**：$\\ln n$ 增长慢于任意正幂 $n^\\varepsilon$（即 $\\lim_{n\\to\\infty}\\frac{\\ln n}{n^\\varepsilon} = 0$），所以 $\\sum \\frac{\\ln n}{n^2}$ 可挑 $p = \\frac{3}{2}$ 比较：$\\lim\\frac{\\ln n / n^2}{1/n^{3/2}} = \\lim\\frac{\\ln n}{\\sqrt{n}} = 0 \\implies$ 收敛！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：看到 $\\sum_{n=1}^\\infty \\sin\\frac{1}{n}$，觉得 $\\lim_{n\\to\\infty}\\sin\\frac{1}{n} = 0$，或者觉得 $\\sin x \\le 1$ 很小，就误以为收敛；另外遇到比值法算出 $\\rho = 1$ 就以为发散。",
+      "accurate_conclusion": "两大高频概念误区！\n1. $\\sin\\frac{1}{n} \\sim \\frac{1}{n}$，而调和级数 $\\sum \\frac{1}{n}$ **发散**，所以 $\\sum \\sin\\frac{1}{n}$ **发散**！$\\lim u_n = 0$ 只是收敛的**必要非充分条件**；\n2. 比值法/根值法算出 $\\rho = 1$ 时是**方法失效**（$\\sum \\frac{1}{n}$ 和 $\\sum \\frac{1}{n^2}$ 的比值极限都是 $1$，一发一收！），必须换比较法或积分判别法！",
+      "mnemonic": "先看通项趋不趋零，阶乘比值幂次根；分式三角等价比p，比值等于一莫瞎猜。"
+    }
+  },
+  {
+    "id": "calc-ser-02",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "常数项级数敛散判别、幂级数收敛域端点/逐项求导积分求和与傅里叶级数狄利克雷收敛",
+    "title": "交错级数莱布尼茨判别与绝对/条件收敛辨析",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "莱布尼茨判别",
+      "绝对收敛",
+      "条件收敛"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出变号级数 $\\sum_{n=1}^\\infty (-1)^n u_n$（如 $\\sum (-1)^n \\frac{1}{n^p}$、$\\sum \\frac{(-1)^n}{\\ln(n+1)}$），要求判断是**绝对收敛、条件收敛还是发散**，或给出抽象级数概念判断题。",
+      "direction_and_fallback": "核心两步标准判定程序：\n1. **第一步先加绝对值**：判正项级数 $\\sum |a_n|$ 的敛散性：\n   - 若 $\\sum |a_n|$ 收敛 $\\implies$ 原级数**绝对收敛**（结束！绝对收敛必收敛）；\n   - 若 $\\sum |a_n|$ 发散 $\\implies$ 进入第二步，绝不能直接判原级数发散！\n2. **第二步判原交错级数**（莱布尼茨判别法）：\n   检验两个条件：① $u_n$ **单调递减**（$u_{n+1} \\le u_n$，或对应函数 $f'(x) \\le 0$）；② $\\lim_{n\\to\\infty} u_n = 0$。\n   - 两条全满足 $\\implies$ 原级数收敛，结合第一步得**条件收敛**！",
+      "first_line_and_bounds": "规范起手第一行（最经典母题 $\\sum_{n=1}^\\infty \\frac{(-1)^n}{n^p}$ 全分类）：\n- 当 $p > 1$ 时，$\\sum \\frac{1}{n^p}$ 收敛 $\\implies$ **绝对收敛**；\n- 当 $0 < p \\le 1$ 时，$\\sum \\frac{1}{n^p}$ 发散，但 $\\frac{1}{n^p}$ 单调递减趋于 $0$ $\\implies$ **条件收敛**；\n- 当 $p \\le 0$ 时，通项不趋于 $0$ $\\implies$ **发散**。\n**边界条件**：==莱布尼茨判别法要求“$u_n$ 从某一项 $N$ 开始单调递减”即可，前有限项不单调不影响敛散性！==",
+      "stuck_steps_or_code": "最易卡壳点：==交错级数不能直接对一般项做等价无穷小替换！必须拆分出主部和余项！==\n以考研真题高频陷阱 $\\sum_{n=2}^\\infty \\ln\\left(1 + \\frac{(-1)^n}{\\sqrt{n}}\\right)$ 为例：\n1. **千万别直接把 $\\ln(1 + \\frac{(-1)^n}{\\sqrt{n}})$ 等价成 $\\frac{(-1)^n}{\\sqrt{n}}$ 就判收敛！**\n2. 必须泰勒展开到二阶：\n$$\\ln\\left(1 + \\frac{(-1)^n}{\\sqrt{n}}\\right) = \\frac{(-1)^n}{\\sqrt{n}} - \\frac{1}{2n} + o\\left(\\frac{1}{n}\\right)$$\n3. 拆成两个级数看：\n   - 第一项 $\\sum \\frac{(-1)^n}{\\sqrt{n}}$ 由莱布尼茨判别法**收敛**；\n   - 第二项 $\\sum \\left(-\\frac{1}{2n} + o\\left(\\frac{1}{n}\\right)\\right)$ 与调和级数同阶，**发散**！\n4. **收敛级数 + 发散级数 = 必发散**！因此原级数其实 ==发散==！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：看到 $\\sum_{n=2}^\\infty \\ln\\left(1 + \\frac{(-1)^n}{\\sqrt{n}}\\right)$，利用等价无穷小 $\\ln(1+x) \\sim x$，把它等价成 $\\sum \\frac{(-1)^n}{\\sqrt{n}}$，再用莱布尼茨判别法得出收敛！",
+      "accurate_conclusion": "超级经典大坑！**比较判别法（含等价无穷小替换）只适用于同号级数（正项/负项级数），严禁直接用于变号/交错级数！** 变号级数必须用泰勒展开保留到第一个**绝对收敛项**（如 $\\frac{1}{n^{3/2}}$），再逐项利用“收+收=收、收+发=发”判定！",
+      "mnemonic": "先加绝对判正项，发散再验莱布尼茨；变号严禁直接等价，泰勒展到绝对收。"
+    }
+  },
+  {
+    "id": "calc-ser-03",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "常数项级数敛散判别、幂级数收敛域端点/逐项求导积分求和与傅里叶级数狄利克雷收敛",
+    "title": "幂级数收敛半径与收敛域求解（缺项换元 + 必验左右端点）",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "幂级数",
+      "收敛域",
+      "端点判别"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出幂级数 $\\sum a_n (x - x_0)^n$ 或**缺项幂级数**（如 $\\sum a_n x^{2n}$、$\\sum a_n (x-1)^{2n+1}$），要求求收敛半径 $R$ 和收敛域。",
+      "direction_and_fallback": "核心三步不丢分模板：\n1. **求收敛半径 $R$**：\n   - 标准型 $\\sum a_n (x - x_0)^n$：$\\rho = \\lim_{n\\to\\infty}\\left|\\frac{a_{n+1}}{a_n}\\right|$ 或 $\\lim_{n\\to\\infty}\\sqrt[n]{|a_n|}$，则 $R = \\frac{1}{\\rho}$（$\\rho = 0 \\Rightarrow R = +\\infty$；$\\rho = +\\infty \\Rightarrow R = 0$）；\n   - **缺项型（如 $x^{2n}$ 或 $(x-1)^{3n}$）**：==切忌直接套 $R = 1/\\rho$==，直接对含 $x$ 的通项整体用**比值法** $\\lim_{n\\to\\infty}\\left|\\frac{u_{n+1}(x)}{u_n(x)}\\right| < 1$ 解出 $x$ 的开区间，100% 不出错！\n2. **写开区间**：$(x_0 - R,\\; x_0 + R)$；\n3. **逐个把左右端点 $x = x_0 - R$ 和 $x = x_0 + R$ 代入原级数**，转化为常数项级数判别敛散，决定方括号还是圆括号！",
+      "first_line_and_bounds": "规范起手第一行（以缺项高频题 $\\sum_{n=1}^\\infty \\frac{(x - 1)^{2n}}{n \\cdot 4^n}$ 为例）：\n直接对通项绝对值用比值法：\n$$\\lim_{n\\to\\infty}\\left|\\frac{u_{n+1}(x)}{u_n(x)}\\right| = \\lim_{n\\to\\infty}\\frac{|x-1|^{2n+2}}{(n+1)4^{n+1}} \\cdot \\frac{n\\cdot 4^n}{|x-1|^{2n}} = \\frac{(x-1)^2}{4} < 1 \\iff |x - 1| < 2$$\n立刻得收敛半径 $R = 2$，收敛区间 $(-1, 3)$。\n**边界条件（必须显式写出两行端点检验！）**：\n- 当 $x = 3$ 时，原级数化为 $\\sum_{n=1}^\\infty \\frac{1}{n}$（调和级数，发散）；\n- 当 $x = -1$ 时，$(-2)^{2n} = 4^n$，原级数仍为 $\\sum_{n=1}^\\infty \\frac{1}{n}$（发散）；\n- 故收敛域为 $(-1, 3)$。",
+      "stuck_steps_or_code": "最易卡壳点：==阿贝尔（Abel）定理逆向推理选择/填空题：已知 $\\sum a_n (x - 1)^n$ 在 $x = 3$ 处条件收敛，问在 $x = -1$ 或 $x = 0$ 处敛散性！==\n- **阿贝尔定理铁律（画数轴秒解！）**：\n  1. 幂级数以中心 $x_0 = 1$ 对称；\n  2. **只要在某点 $x_1$ 处条件收敛，该点必是收敛区间的端点！**（因为收敛区间内部处处绝对收敛，外部处处发散！）；\n  3. 故立刻锁定收敛半径 ==$R = |3 - 1| = 2$==，收敛区间为 $(-1, 3)$；\n  4. 从而区间内任一点（如 $x = 0$）必**绝对收敛**，区间外任一点必**发散**，而另一端点 $x = -1$ 处**敛散性不确定**（可能收敛也可能发散）！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：对缺项级数 $\\sum \\frac{x^{2n}}{4^n}$，套公式 $\\rho = \\lim \\frac{a_{n+1}}{a_n} = \\frac{1}{4}$，直接写收敛半径 $R = 4$！或者算出收敛半径后忘了代入左右端点，直接把开区间当收敛域交卷。",
+      "accurate_conclusion": "两大高频失分坑！\n1. $R = 1/\\rho$ 仅适用于不缺项的标准幂级数 $\\sum a_n x^n$！缺项级数 $\\sum \\frac{x^{2n}}{4^n}$ 满足 $\\frac{x^2}{4} < 1 \\implies |x| < 2$，收敛半径其实是 **$2$**（不是 $4$）！一律对**含 $x$ 整体做比值法**最稳；\n2. **收敛区间**不含端点，**收敛域**必须逐个检验左右端点，漏检必扣分！",
+      "mnemonic": "缺项整体做比值，绝不死套系数比；收敛域必验两端点，条件收敛定半径。"
+    }
+  },
+  {
+    "id": "calc-ser-04",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "常数项级数敛散判别、幂级数收敛域端点/逐项求导积分求和与傅里叶级数狄利克雷收敛",
+    "title": "幂级数求和函数常规三板斧（先导后积 / 先积后导 / 标杆对照）",
+    "difficulty": 4,
+    "frequency": "必考母题",
+    "tags": [
+      "幂级数求和",
+      "逐项求导",
+      "逐项积分"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求“求幂级数 $\\sum_{n=0}^\\infty \\frac{x^n}{n+1}$、$\\sum_{n=1}^\\infty n x^n$ 或 $\\sum_{n=1}^\\infty \\frac{n+1}{n} x^n$ 的收敛域与和函数 $S(x)$”，并常在第二问让代入 $x = \\frac{1}{2}$ 求常数项级数的和。",
+      "direction_and_fallback": "核心口诀：**看系数中 $n$ 在分子还是在分母！**\n- **$n$ 在分子**（如 $n x^{n-1}$）：先**逐项积分**消掉分子上的 $n$，求和后再**求导**还原！\n- **$n$ 在分母**（如 $\\frac{x^n}{n}$）：先**逐项求导**消掉分母上的 $n$，求和后再**定积分 $\\int_0^x$** 还原！\n- **分子分母都有多项式**（如 $\\frac{2n+1}{n}$）：先**裂项拆成简单级数之和**（$2 + \\frac{1}{n}$）！\n- **核心目标**：一切变形都是为了凑出 4 个终极标杆级数（尤其是等比级数 $\\frac{1}{1-x}$）！",
+      "first_line_and_bounds": "规范起手第一行（先写出 4 个必须倒背如流的求和标杆）：\n1. $\\sum_{n=0}^\\infty x^n = \\frac{1}{1 - x},\\quad x \\in (-1, 1)$；\n2. $\\sum_{n=1}^\\infty \\frac{x^n}{n} = -\\ln(1 - x),\\quad x \\in [-1, 1)$；\n3. $\\sum_{n=0}^\\infty \\frac{x^n}{n!} = e^x,\\quad x \\in (-\\infty, +\\infty)$；\n4. $\\sum_{n=0}^\\infty (-1)^n \\frac{x^{2n+1}}{(2n+1)!} = \\sin x,\\quad \\sum_{n=0}^\\infty (-1)^n \\frac{x^{2n}}{(2n)!} = \\cos x$。\n**边界条件**：逐项求导/积分只能在**收敛区间内部**进行，并且做 $\\int_0^x$ 还原时必须**扣掉 $S(0)$**（别忘 $S(x) = S(0) + \\int_0^x S'(t)\\,\\mathrm{d}t$），同时在**分母归零点 $x = 0$ 处必须单独写出分段值**！",
+      "stuck_steps_or_code": "最易卡壳点：==1) 提 $x$ 凑次幂后忘了在 $x = 0$ 处单独补充定义；2) 起始下标 $n=0$ 与 $n=1$ 错位漏掉首项常数 $1$！==\n以经典真题 $S(x) = \\sum_{n=1}^\\infty \\frac{x^n}{n(n+1)}$（收敛域 $[-1, 1]$）为例：\n1. **裂项秒杀（比连导两次快三倍！）**：$\\frac{1}{n(n+1)} = \\frac{1}{n} - \\frac{1}{n+1}$；\n2. 拆为两项：\n$$S(x) = \\sum_{n=1}^\\infty \\frac{x^n}{n} - \\frac{1}{x}\\sum_{n=1}^\\infty \\frac{x^{n+1}}{n+1}\\quad (x \\ne 0)$$\n3. 令 $k = n + 1$，注意第二项从 $k = 2$ 开始，==必须补上再减去 $k = 1$ 项 $x$==：\n$$\\sum_{k=2}^\\infty \\frac{x^k}{k} = -\\ln(1 - x) - x$$\n4. 合并整理，并单独补充 $x = 0$ 与右端点 $x = 1$（由阿贝尔连续性取极限 $\\lim_{x\\to 1^-} S(x) = 1$）：\n$$S(x) = \\begin{cases} 1 + \\dfrac{1 - x}{x}\\ln(1 - x), & x \\in [-1, 0) \\cup (0, 1) \\\\[6pt] 0, & x = 0 \\\\[4pt] 1, & x = 1 \\end{cases}$$"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：算出 $S(x) = \\frac{1 - x}{x}\\ln(1 - x) + 1$ 后直接写“$x \\in [-1, 1]$”，既没处理 $x = 0$ 处分母为 $0$，也没检查 $x = 1$ 处 $\\ln 0$ 无定义！",
+      "accurate_conclusion": "考研大题必扣 2-3 分的细节！\n1. 和函数表达式一旦出现分母 $x$（由于提过 $1/x$），**必须把 $x = 0$ 单独拆成分段函数**并由原级数直接代入算出 $S(0)$；\n2. 若收敛域包含端点（如 $x = 1$）而闭式表达式在端点无定义，必须利用**和函数在收敛域上的连续性**取单侧极限补上端点值！",
+      "mnemonic": "分子n先积再导，分母n先导再积；下标起始核首项，分母为零必分段。"
+    }
+  },
+  {
+    "id": "calc-ser-05",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "常数项级数敛散判别、幂级数收敛域端点/逐项求导积分求和与傅里叶级数狄利克雷收敛",
+    "title": "函数间接展开为幂级数与傅里叶级数狄利克雷收敛定理",
+    "difficulty": 3,
+    "frequency": "高频大题",
+    "tags": [
+      "间接展开法",
+      "傅里叶级数",
+      "狄利克雷收敛"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干要求“将 $f(x) = \\frac{1}{x^2 - 3x + 2}$ 或 $\\ln(2 + x)$ 展开成 $(x - x_0)$ 的幂级数并写明成立区间”；或给出周期函数要求写傅里叶系数 $a_n, b_n$ 及求傅里叶级数在某点 $x_0$ 的和 $S(x_0)$。",
+      "direction_and_fallback": "核心两大模板：\n- **幂级数间接展开（绝不要硬算 $n$ 阶导数！）**：\n  1. 先令 $t = x - x_0$ 换元，把目标彻底变成关于 **$t$ 的麦克劳林展开**；\n  2. 有理分式先裂项配成 $\\frac{1}{1 - u}$，对数/反三角先求导展开成 $\\frac{1}{1 - u}$ 再积分还原；\n  3. 展开区间取各分项收敛区间的**交集**！\n- **傅里叶级数（周期 $2l$）**：先判断奇偶性（**奇函数 $a_n = 0$，偶函数 $b_n = 0$**），求某点收敛值直接套**狄利克雷收敛定理**（无需真的展开级数！）。",
+      "first_line_and_bounds": "规范起手第一行（傅里叶系数与狄利克雷定理，数学一专属高频送分题）：\n- 周期 $T = 2l$（常考 $l = \\pi$）的傅里叶级数 $S(x) = \\frac{a_0}{2} + \\sum_{n=1}^\\infty \\left(a_n\\cos\\frac{n\\pi x}{l} + b_n\\sin\\frac{n\\pi x}{l}\\right)$：\n$$a_n = \\frac{1}{l}\\int_{-l}^l f(x)\\cos\\frac{n\\pi x}{l}\\,\\mathrm{d}x\\;(n\\ge 0),\\qquad b_n = \\frac{1}{l}\\int_{-l}^l f(x)\\sin\\frac{n\\pi x}{l}\\,\\mathrm{d}x\\;(n\\ge 1)$$\n- **狄利克雷收敛定理**：\n  1. 连续点处：$S(x_0) = f(x_0)$；\n  2. 间断点处：==$S(x_0) = \\dfrac{f(x_0^-) + f(x_0^+)}{2}$==；\n  3. 区间端点 $x = \\pm l$ 处（延拓周期交界处）：==$S(\\pm l) = \\dfrac{f(-l^+) + f(l^-)}{2}$==！",
+      "stuck_steps_or_code": "最易卡壳点：==1) 傅里叶级数常数项是 $\\frac{a_0}{2}$ 不是 $a_0$；2) 问 $S(3\\pi)$ 或 $S(-2\\pi)$ 时必须先按周期 $2l$ 平移回 $[-l, l]$ 再取左右极限平均！==\n- **间断点/周期点求和速演**：\n  设 $f(x) = x + 1\\;(x \\in [-\\pi, \\pi])$ 以 $2\\pi$ 为周期延拓，求 $S(3\\pi)$：\n  1. 按周期减 $2\\pi$：$S(3\\pi) = S(\\pi)$；\n  2. 端点 $\\pi$ 的左侧来自本周期右端 $f(\\pi^-) = \\pi + 1$，右侧来自下一周期左端 $f(-\\pi^+) = -\\pi + 1$；\n  3. 套公式得 ==$S(3\\pi) = \\frac{(\\pi + 1) + (-\\pi + 1)}{2} = 1$==（绝不是直接代入 $f(\\pi) = \\pi + 1$！）。\n- **正弦/余弦级数延拓防错**：区间 $[0, l]$ 展成**正弦级数**要做**奇延拓**（$x = 0$ 与 $x = l$ 处收敛值恒为 ==$0$==）；展成**余弦级数**要做**偶延拓**（$x = 0$ 处为 $f(0^+)$，$x = l$ 处为 $f(l^-)$）！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：求周期为 $2\\pi$ 的傅里叶级数在端点 $x = \\pi$ 处的和 $S(\\pi)$ 时，直接把 $\\pi$ 代入题干给定的表达式 $f(\\pi)$ 完事；或者把首项常数直接写成 $a_0$ 忘了除以 $2$。",
+      "accurate_conclusion": "两个必考送分陷阱！\n1. 周期延拓后，$x = \\pm\\pi$ 通常是**跳跃间断点**，其和必须等于**区间两端单侧极限的平均值** $\\frac{f(-\\pi^+) + f(\\pi^-)}{2}$，与原函数在端点处如何单独赋值毫无关系！\n2. 展开式常数项永远是 **$\\frac{a_0}{2}$**（因为 $a_0 = \\frac{1}{l}\\int_{-l}^l f(x)\\,\\mathrm{d}x$ 相当于均值乘以 $2$）。",
+      "mnemonic": "间接展开先平移，分式裂项对数导；傅氏首项a0除2，端点求和平左右。"
+    }
+  },
+  {
+    "id": "calc-ode-01",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "常微分方程(伯努利/欧拉方程/二阶常系数特解设法与解的结构反问题)",
+    "title": "一阶微分方程三大核心型（可分离、齐次与一阶线性公式）",
+    "difficulty": 2,
+    "frequency": "必考母题",
+    "tags": [
+      "一阶微分方程",
+      "一阶线性公式",
+      "齐次方程"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出含 $y'$ 的一阶方程，或经过变限积分求导后得到一阶微分方程，要求求通解或满足初值 $y(x_0) = y_0$ 的特解。",
+      "direction_and_fallback": "核心三型秒判路线：\n1. **可分离变量** $g(y)\\,\\mathrm{d}y = f(x)\\,\\mathrm{d}x$ $\\implies$ 直接两侧积分（注意别丢分母为 $0$ 的特解）；\n2. **齐次方程** $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\varphi\\left(\\frac{y}{x}\\right)$ $\\implies$ 令 $u = \\frac{y}{x}$（即 $y = ux,\\; y' = u + x u'$），必化为可分离变量！\n3. **一阶线性方程** $y' + P(x)y = Q(x)$ $\\implies$ 直接默写**通解万能公式**（必须化为首项 $y'$ 系数为 $1$ 的标准型！）。",
+      "first_line_and_bounds": "规范起手第一行（一阶线性通解公式，必须零犹豫背出）：\n先化标准型 $y' + P(x)y = Q(x)$，通解为：\n$$y = e^{-\\int P(x)\\,\\mathrm{d}x}\\left(\\int Q(x)\\,e^{\\int P(x)\\,\\mathrm{d}x}\\,\\mathrm{d}x + C\\right)$$\n**边界条件（极易卡壳的救命技巧！）**：\n若关于 $y$ 不是线性的（如方程含 $y^2$ 或 $e^y$ 乘以 $\\mathrm{d}y$），==立刻把 $x$ 和 $y$ 对调角色，看成关于 $x(y)$ 的一阶线性方程 $\\frac{\\mathrm{d}x}{\\mathrm{d}y} + P(y)x = Q(y)$！==（考研真题近 5 年考过多次！）",
+      "stuck_steps_or_code": "最易卡壳点：==1) 公式中两个 $\\int P(x)\\,\\mathrm{d}x$ 前一负一正记反；2) 化简 $e^{\\int \\frac{1}{x}\\,\\mathrm{d}x}$ 时忘记去掉绝对值或漏算负号！==\n- **考场防错实战**（以 $x y' - 2y = x^3 e^x$ 为例）：\n  1. **先两边除以 $x$ 化标准型**（绝不能直接拿 $P(x) = -2$ 代公式！）：\n$$y' - \\frac{2}{x}y = x^2 e^x \\implies P(x) = -\\frac{2}{x},\\quad Q(x) = x^2 e^x$$\n  2. 算积分因子（求一个原函数即可，不加常数 $C$）：\n$$\\int P(x)\\,\\mathrm{d}x = -2\\ln x \\implies e^{\\int P(x)\\,\\mathrm{d}x} = x^{-2},\\quad e^{-\\int P(x)\\,\\mathrm{d}x} = x^2$$\n  3. 代入公式瞬间出通解：\n$$y = x^2\\left(\\int x^2 e^x \\cdot x^{-2}\\,\\mathrm{d}x + C\\right) = \\boxed{x^2(e^x + C)}$$\n  - **3 秒自检**：如果记不清正负号，用积分因子法回忆：两边同乘 $e^{\\int P\\,\\mathrm{d}x}$ 后左边正好是 $\\big(y\\cdot e^{\\int P\\,\\mathrm{d}x}\\big)'$，因此**括号里是正号，括号外移过去是负号**！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：看到 $x y' + y = \\sin x$，没先除以 $x$ 就直接把 $P(x) = 1, Q(x) = \\sin x$ 代进一阶线性通解公式；或者对 $y' = \\frac{1}{x + y^2}$ 死磕 $y(x)$ 根本解不出。",
+      "accurate_conclusion": "两大高频翻车点：\n1. 套一阶线性通解公式前，**必须先把 $y'$ 的系数化为 $1$**（对于 $x y' + y = \\sin x$ 更爽的是直接看出左边是 $(xy)' = \\sin x$ 一步积分！）；\n2. 遇到 $y' = \\frac{1}{x + y^2}$ 这种分母含 $x$ 一次项的方程，立刻倒过来写 $\\frac{\\mathrm{d}x}{\\mathrm{d}y} - x = y^2$，瞬间变成标准一阶线性方程！",
+      "mnemonic": "一阶线性先归一，外负内正莫记反；关于y非线性时，立刻倒置看x(y)。"
+    }
+  },
+  {
+    "id": "calc-ode-02",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "常微分方程(伯努利/欧拉方程/二阶常系数特解设法与解的结构反问题)",
+    "title": "伯努利方程、可降阶二阶方程与欧拉方程换元标准化简",
+    "difficulty": 3,
+    "frequency": "高频大题",
+    "tags": [
+      "伯努利方程",
+      "欧拉方程",
+      "可降阶二阶方程"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干出现以下三类特殊变形方程：\n1) 右端带 $y^n$：$y' + P(x)y = Q(x)y^n$（伯努利方程）；\n2) 二阶方程缺 $y$（$y'' = f(x, y')$）或缺 $x$（$y'' = f(y, y')$）；\n3) 系数幂次与导数阶数匹配：$x^2 y'' + a x y' + b y = f(x)$（数学一高频欧拉方程）。",
+      "direction_and_fallback": "核心三大固定换元（背死起手第一行，后面全变送分题）：\n1. **伯努利方程** $y' + P(x)y = Q(x)y^n$：先两边同除 $y^n$，令 **$z = y^{1-n}$** $\\implies$ 瞬间化为一阶线性方程！\n2. **可降阶二阶方程**：\n   - 缺 $y$ 型：令 $p = y'$，则 $y'' = \\frac{\\mathrm{d}p}{\\mathrm{d}x}$；\n   - **缺 $x$ 型（最爱考！）**：令 $p = y'$，则 ==$y'' = p\\frac{\\mathrm{d}p}{\\mathrm{d}y}$==！\n3. **欧拉方程** $x^2 y'' + a x y' + b y = f(x)$（$x > 0$）：令 **$x = e^t$**（即 $t = \\ln x$），利用算子替换化为常系数线性方程！",
+      "first_line_and_bounds": "规范起手第一行（欧拉方程算子速记公式，必须直接默写）：\n当 $x > 0$ 时令 $x = e^t$，记 $D = \\frac{\\mathrm{d}}{\\mathrm{d}t}$，则：\n$$x y' = D y,\\qquad x^2 y'' = D(D - 1)y = \\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} - \\frac{\\mathrm{d}y}{\\mathrm{d}t}$$\n代入 $x^2 y'' + a x y' + b y = f(x)$ 瞬间化为：\n$$\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} + (a - 1)\\frac{\\mathrm{d}y}{\\mathrm{d}t} + b y = f(e^t)$$\n**边界条件**：解完关于 $t$ 的常系数方程后，**最后务必把 $t = \\ln x$（若 $x < 0$ 则 $t = \\ln|x|$）回代为 $x$ 的表达式**！",
+      "stuck_steps_or_code": "最易卡壳点：==1) 欧拉方程常忘记一次项系数从 $a$ 变成 $(a - 1)$；2) 缺 $x$ 型二阶方程算出 $p(y)$ 后忘了再把 $p = \\frac{\\mathrm{d}y}{\\mathrm{d}x}$ 分离变量二次积分！==\n- **缺 $x$ 型二阶方程防错示范**（$y y'' + (y')^2 = 0$）：\n  1. 令 $y' = p,\\; y'' = p\\frac{\\mathrm{d}p}{\\mathrm{d}y}$，代入得 $y p \\frac{\\mathrm{d}p}{\\mathrm{d}y} + p^2 = 0$；\n  2. 当 $p \\ne 0$ 时约去 $p$ 得 $\\frac{\\mathrm{d}p}{p} = -\\frac{\\mathrm{d}y}{y} \\implies p = \\frac{C_1}{y}$；\n  3. **别停在这里！回代 $p = \\frac{\\mathrm{d}y}{\\mathrm{d}x}$ 再积一次**：\n$$y\\,\\mathrm{d}y = C_1\\,\\mathrm{d}x \\implies \\boxed{y^2 = 2C_1 x + C_2}$$\n- **伯努利方程求导细节**：令 $z = y^{1-n}$ 时，$\\frac{\\mathrm{d}z}{\\mathrm{d}x} = (1 - n) y^{-n} y'$，所以原式除以 $y^n$ 后还得整体乘以 $(1 - n)$ 才能配出 $z'$！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：解欧拉方程 $x^2 y'' + 3 x y' + y = 0$ 时，把 $x^2 y''$ 直接错替换成了 $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2}$（漏掉了 $-\\frac{\\mathrm{d}y}{\\mathrm{d}t}$），导致特征方程写错成 $r^2 + 3r + 1 = 0$！",
+      "accurate_conclusion": "经典大坑！由链式法则 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{x}\\frac{\\mathrm{d}y}{\\mathrm{d}t}$，再对 $x$ 求导时必须用乘积法则，多出一项 $-\\frac{1}{x^2}\\frac{\\mathrm{d}y}{\\mathrm{d}t}$，因此 $x^2 y'' = D(D - 1)y = y''_{tt} - y'_t$！上例正确特征方程应为 $r(r - 1) + 3r + 1 = r^2 + 2r + 1 = 0$（二重根 $r = -1$）！",
+      "mnemonic": "伯努利设y一减n，缺x必用p dp dy；欧拉换元x等于e^t，二阶记住D乘D减一。"
+    }
+  },
+  {
+    "id": "calc-ode-03",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "常微分方程(伯努利/欧拉方程/二阶常系数特解设法与解的结构反问题)",
+    "title": "二阶常系数非齐次线性微分方程通解与特解设法全模板",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "二阶常系数",
+      "特征方程",
+      "待定系数特解"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干给出二阶常系数非齐次方程 $y'' + p y' + q y = f(x)$，右端 $f(x)$ 为多项式乘指数 $P_m(x)e^{\\lambda x}$ 或带三角函数 $e^{\\alpha x}\\big[P_l(x)\\cos\\beta x + Q_n(x)\\sin\\beta x\\big]$。",
+      "direction_and_fallback": "核心两步流水线（通解 $= Y_{\\text{齐}} + y^*$）：\n1. **先求齐次通解 $Y_{\\text{齐}}$**：解特征方程 $r^2 + p r + q = 0$：\n   - 两不等实根 $r_1 \\ne r_2 \\implies C_1 e^{r_1 x} + C_2 e^{r_2 x}$；\n   - 二重实根 $r_1 = r_2 = r \\implies (C_1 + C_2 x)e^{r x}$；\n   - 共轭复根 $\\alpha \\pm \\beta i \\implies e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x)$。\n2. **再设特解 $y^*$**：核心看 $\\lambda$（或 $\\alpha + \\beta i$）是特征方程的**几重根 $k$**，特解前就乘以 **$x^k$**！",
+      "first_line_and_bounds": "规范起手第一行（特解设法两大万能公式）：\n- **类型 1**：$f(x) = P_m(x)e^{\\lambda x}$ $\\implies$ 设\n$$y^* = x^k Q_m(x) e^{\\lambda x}$$\n  其中 $Q_m(x)$ 是与 $P_m(x)$ 同次的一般多项式；$k = 0$（$\\lambda$ 非根）、$k = 1$（$\\lambda$ 单根）、$k = 2$（$\\lambda$ 二重根）。\n- **类型 2**：$f(x) = e^{\\alpha x}\\big[P_l(x)\\cos\\beta x + Q_n(x)\\sin\\beta x\\big]$ $\\implies$ 设（记 $m = \\max\\{l, n\\}$）：\n$$y^* = x^k e^{\\alpha x}\\big[R_m^{(1)}(x)\\cos\\beta x + R_m^{(2)}(x)\\sin\\beta x\\big]$$\n  其中 $k = 0$（$\\alpha \\pm \\beta i$ 非根）、$k = 1$（$\\alpha \\pm \\beta i$ 是特征根）。\n**边界条件**：若右端是不同类型之和（如 $e^x + \\sin x$），必须利用**叠加原理**分别设 $y_1^*, y_2^*$ 单独求解再相加！",
+      "stuck_steps_or_code": "最易卡壳点：==1) 右端只有 $\\cos\\beta x$ 时，特解里必须同时设 $A\\cos\\beta x + B\\sin\\beta x$（绝不能只设 $\\cos$！）；2) 含 $x e^{\\lambda x}$ 代入原方程求导易算错！==\n- **极速算特解小技巧（防求导算错）**：\n  当 $f(x) = P_m(x)e^{\\lambda x}$ 时，若先令 $y^* = u(x) e^{\\lambda x}$，把 $e^{\\lambda x}$ 彻底消掉：\n  - $(y^*)' = (u' + \\lambda u)e^{\\lambda x}$；\n  - $(y^*)'' = (u'' + 2\\lambda u' + \\lambda^2 u)e^{\\lambda x}$；\n  代入原方程约去 $e^{\\lambda x}$ 得 ==$u'' + (2\\lambda + p)u' + (\\lambda^2 + p\\lambda + q)u = P_m(x)$==！\n  你看：若 $\\lambda$ 是特征单根，常数项系数 $\\lambda^2+p\\lambda+q$ 自动为 $0$，方程直接降成关于 $u'$ 的简单多项式比对，**计算量砍半且零出错！**"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：求 $y'' + y = 2\\cos x$ 的特解时，觉得右端只有 $\\cos x$，且忘了 $\\pm i$ 是特征根，顺手设特解 $y^* = A\\cos x$，代进去左边直接变 $0$ 傻眼！",
+      "accurate_conclusion": "连踩两坑！\n1. $y'' + y = 0$ 的特征根是 $r = \\pm i$，正好与右端 $\\alpha \\pm \\beta i = 0 \\pm i$ 重合（$k = 1$），因此特解前必须乘以 **$x$**；\n2. 即使右端只有 $\\cos x$，特解中也必须把 $\\cos x$ 和 $\\sin x$ **成对设出**：$y^* = x(A\\cos x + B\\sin x)$（最终算得 $A = 0, B = 1$，特解竟然是 $x\\sin x$！）。",
+      "mnemonic": "特征根重数定xk，三角特解必成对；右端相加用叠加，先提e的λx求导省一半。"
+    }
+  },
+  {
+    "id": "calc-ode-04",
+    "subject": "高数",
+    "category": "数学一",
+    "topic": "常微分方程(伯努利/欧拉方程/二阶常系数特解设法与解的结构反问题)",
+    "title": "线性微分方程解的结构与“由特解反推通解/方程”高频中档题",
+    "difficulty": 3,
+    "frequency": "必考母题",
+    "tags": [
+      "解的结构",
+      "反推通解",
+      "线性叠加"
+    ],
+    "default_mode": "scaffold",
+    "scaffold": {
+      "trigger_features": "题干不直接给微分方程，而是给出二阶（或三阶）非齐次线性方程的 **3 个线性无关特解 $y_1, y_2, y_3$**（或给出通解形式），要求写出该方程的通解或反推出原微分方程。",
+      "direction_and_fallback": "核心四条解结构铁律（**无论常系数还是变系数线性方程全部成立！**）：\n1. **非齐次减非齐次 = 齐次解**：$y_2 - y_1$ 与 $y_3 - y_1$ 都是对应齐次方程的解；\n2. **线性组合保结构**：若 $y_1, y_2, y_3$ 是非齐次方程的 3 个特解且 $y_2 - y_1$ 与 $y_3 - y_1$ 线性无关（比值不为常数），则二阶非齐次通解立刻为：\n$$y = y_1 + C_1(y_2 - y_1) + C_2(y_3 - y_1)$$\n3. **加权系数和规律**：线性组合 $\\alpha_1 y_1 + \\alpha_2 y_2 + \\alpha_3 y_3$ 为**非齐次解** $\\iff \\alpha_1 + \\alpha_2 + \\alpha_3 = 1$；为**齐次解** $\\iff \\alpha_1 + \\alpha_2 + \\alpha_3 = 0$！",
+      "first_line_and_bounds": "规范起手第一行（以经典真题“二阶常系数非齐次方程有特解 $y_1 = 1,\\; y_2 = x,\\; y_3 = e^x$，求通解及原方程”为例）：\n1. 作差得齐次方程两个特解：$\\eta_1 = y_2 - y_1 = x - 1$，$\\eta_2 = y_3 - y_1 = e^x - 1$；\n   - 等一下！观察发现 $y_1 = 1, y_2 = x, y_3 = e^x$ 对应齐次解若是常系数，**齐次解里不应该平白无故带着 $-1$**——仔细区分：\n   - 若题目说“$y_1 = e^x + 1,\\; y_2 = e^{2x} + 1,\\; y_3 = x + 1$”，作差得齐次解 $e^{2x} - e^x$ 与 $x - e^x$ 仍需代入验证！而最标准的常考形式是给出 $y_1 = 1,\\; y_2 = 1 + e^x,\\; y_3 = 1 + e^{2x}$：\n   - 作差得齐次基础解系 $\\eta_1 = e^x,\\; \\eta_2 = e^{2x}$ $\\implies$ 特征根 $r_1 = 1,\\; r_2 = 2$ $\\implies$ 特征方程 $(r-1)(r-2) = r^2 - 3r + 2 = 0$；\n   - 立刻得齐次左端：$y'' - 3y' + 2y$；\n   - 把特解 $y_1 = 1$ 代入左端得右端 $f(x) = 0 - 0 + 2(1) = 2$ $\\implies$ 原方程为 $y'' - 3y' + 2y = 2$！",
+      "stuck_steps_or_code": "最易卡壳点：==由通解反推常系数方程时，如何从 $C_1, C_2$ 项一眼读出特征根并还原右端 $f(x)$？==\n**三步反推机械流水线**：\n1. **读特征根**：\n   - 出现 $C_1 e^{ax} \\implies$ 单根 $r = a$；\n   - 出现 $(C_1 + C_2 x)e^{ax} \\implies$ 二重根 $r_1 = r_2 = a$；\n   - 出现 $e^{\\alpha x}(C_1\\cos\\beta x + C_2\\sin\\beta x) \\implies$ 共轭复根 $r = \\alpha \\pm \\beta i$（对应因子 $(r-\\alpha)^2 + \\beta^2$）；\n2. **拼左端**：把所有特征根因子相乘展开成 $r^n + a_1 r^{n-1} + \\text{低阶项} = 0$，把 $r^k$ 换回 $y^{(k)}$ 即得方程左端；\n3. **代特解求右端**：从通解里去掉含 $C_1, C_2$ 的项，剩下的就是特解 $y^*$，把 $y^*$ 直接代入已拼好的方程左端，算出来的式子就是方程右端 ==$f(x)$==！"
+    },
+    "trap": {
+      "wrong_intuition": "考场直觉：已知 $y_1, y_2$ 是二阶非齐次线性方程的两个特解，那 $y_1 + y_2$ 一定也是非齐次方程的解；或者直接把 $C_1 y_1 + C_2 y_2$ 当成通解！",
+      "accurate_conclusion": "彻底违背线性叠加原理！设线性算子 $L[y] = f(x)$：\n- $L[y_1 + y_2] = f(x) + f(x) = 2f(x) \\ne f(x)$，所以**两个非齐次解相加不是原方程的解**！\n- 只有满足**系数和等于 $1$** 的线性组合（如 $\\frac{1}{2}y_1 + \\frac{1}{2}y_2$）才是非齐次解；**系数和等于 $0$**（如 $y_2 - y_1$）才是对应齐次方程的解！",
+      "mnemonic": "非齐相减得齐次，系数和一非齐解，系数和零齐次解；反推方程先读根，特解代入出右端。"
     }
   }
 ]

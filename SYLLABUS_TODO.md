@@ -39,13 +39,13 @@
 
 ## 四、数学一 · 高等数学（`data/math_calculus.json`）
 
-- [ ] 高数：泰勒展开阶数精准匹配、1的无穷次方型与变限积分/递推数列单调有界极限 -> data/math_calculus.json
-- [ ] 高数：微分中值定理辅助函数构造(拉格朗日/柯西/双中值)与泰勒公式高阶导数证明 -> data/math_calculus.json
-- [ ] 高数：多元隐函数/复合函数二阶偏导、全微分判定、条件极值拉格朗日乘数与方向导数梯度 -> data/math_calculus.json
-- [ ] 高数：二重与三重积分极柱球坐标定限、奇偶轮换对称性与先二后一截面法 -> data/math_calculus.json
-- [ ] 高数：第二类曲线积分格林公式挖洞补线、斯托克斯公式与旋度/散度场论冷门考点 -> data/math_calculus.json
-- [ ] 高数：常数项级数敛散判别、幂级数收敛域端点/逐项求导积分求和与傅里叶级数狄利克雷收敛 -> data/math_calculus.json
-- [ ] 高数：常微分方程(伯努利/欧拉方程/二阶常系数特解设法与解的结构反问题) -> data/math_calculus.json
+- [x] 高数：泰勒展开阶数精准匹配、1的无穷次方型与变限积分/递推数列单调有界极限 -> data/math_calculus.json
+- [x] 高数：微分中值定理辅助函数构造(拉格朗日/柯西/双中值)与泰勒公式高阶导数证明 -> data/math_calculus.json
+- [x] 高数：多元隐函数/复合函数二阶偏导、全微分判定、条件极值拉格朗日乘数与方向导数梯度 -> data/math_calculus.json
+- [x] 高数：二重与三重积分极柱球坐标定限、奇偶轮换对称性与先二后一截面法 -> data/math_calculus.json
+- [x] 高数：第二类曲线积分格林公式挖洞补线、斯托克斯公式与旋度/散度场论冷门考点 -> data/math_calculus.json
+- [x] 高数：常数项级数敛散判别、幂级数收敛域端点/逐项求导积分求和与傅里叶级数狄利克雷收敛 -> data/math_calculus.json
+- [x] 高数：常微分方程(伯努利/欧拉方程/二阶常系数特解设法与解的结构反问题) -> data/math_calculus.json
 
 ## 五、数学一 · 线性代数（`data/math_linear.json`）
 
