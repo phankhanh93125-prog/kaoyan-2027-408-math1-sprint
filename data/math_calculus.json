@@ -1163,6 +1163,18 @@
       "wrong_intuition": "考场直觉：求沿向量 $\\mathbf{l} = (1, 2, 2)$ 的方向导数，直接把梯度 $(u'_x, u'_y, u'_z)$ 和 $(1, 2, 2)$ 点乘得出结果；或者以为某点所有方向的方向导数都存在就能推出偏导数存在。",
       "accurate_conclusion": "两大经典送分坑：\n1. 方向导数公式中的方向向量**必须先单位化**（除以 $\\sqrt{1^2+2^2+2^2}=3$），不除模长直接差 $3$ 倍！\n2. 方向导数是**单侧极限（$t \\to 0^+$）**，而偏导数是**双侧极限**！例如 $z = \\sqrt{x^2+y^2}$ 在原点沿所有方向的方向导数都等于 $1$，但在原点偏导数不存在！",
       "mnemonic": "方向导数先单位，终点减起莫写反；梯度就是法向量，单侧极限辨可微。"
+    },
+    "concrete_problem": "设三元函数 $f(x, y, z) = x^2 + 2y^2 + 3z^2$，求它在点 $P_0(1, 1, 1)$ 处沿向量 $\\mathbf{v} = (1, 2, -2)$ 方向的方向导数 $\\left.\\frac{\\partial f}{\\partial l}\\right|_{P_0}$。",
+    "interactive_check": {
+      "question": "关键卡点一步：算出梯度 $\\nabla f(1, 1, 1) = (2, 4, 6)$ 后，求沿 $\\mathbf{v} = (1, 2, -2)$ 的方向导数最容易漏掉哪一步？正确结果是多少？",
+      "options": [
+        "A. 直接点乘 $\\nabla f \\cdot \\mathbf{v} = 2 + 8 - 12 = -2$",
+        "B. 直接等于梯度的模长 $|\\nabla f(1,1,1)| = \\sqrt{56}$",
+        "C. 方向导数必须非负，取绝对值得 $\\frac{2}{3}$",
+        "D. 必须先把方向向量**单位化**得 $\\mathbf{e}_l = \\left(\\frac{1}{3}, \\frac{2}{3}, -\\frac{2}{3}\\right)$，再点乘得 $\\nabla f \\cdot \\mathbf{e}_l = -\\frac{2}{3}$"
+      ],
+      "answer_index": 3,
+      "explanation": "方向导数头号丢分陷阱：**方向向量必须先除以模长单位化！**本题 $|\\mathbf{v}| = \\sqrt{1^2 + 2^2 + (-2)^2} = 3$，单位方向向量为 $\\mathbf{e}_l = \\left(\\frac{1}{3}, \\frac{2}{3}, -\\frac{2}{3}\\right)$，于是 $\\frac{\\partial f}{\\partial l} = (2, 4, 6) \\cdot \\left(\\frac{1}{3}, \\frac{2}{3}, -\\frac{2}{3}\\right) = \\frac{2 + 8 - 12}{3} = -\\frac{2}{3}$（方向导数可正可负，最大方向导数才等于梯度模长 $|\\nabla f|$）。"
     }
   },
   {
@@ -1189,6 +1201,18 @@
       "wrong_intuition": "考场直觉：看到 $\\int_0^1 \\mathrm{d}x \\int_{x^2}^1 f(x,y)\\,\\mathrm{d}y$，懒得画图，直接在脑子里把 $y = x^2$ 反解成 $x = \\sqrt{y}$，顺手写成 $\\int_0^1 \\mathrm{d}y \\int_{\\sqrt{y}}^1 f(x,y)\\,\\mathrm{d}x$！",
       "accurate_conclusion": "左右边界全写反了！在草图上画出 $y = x^2$ 与 $y = 1$ 及 $x = 0$ 围成的区域，它位于抛物线的**左上方**！水平向右穿线时，从 $x = 0$ 穿入、从 $x = \\sqrt{y}$ 穿出，因此内层积分限应是 $\\int_0^{\\sqrt{y}} \\mathrm{d}x$，绝不是 $\\int_{\\sqrt{y}}^1 \\mathrm{d}x$！",
       "mnemonic": "换序必画草图定交点，先y竖穿先x横穿；左右上下看穿入穿出，代1验面积绝不错。"
+    },
+    "concrete_problem": "计算累次积分 $I = \\int_0^1 \\mathrm{d}y \\int_y^1 e^{x^2}\\,\\mathrm{d}x$。",
+    "interactive_check": {
+      "question": "关键卡点一步：由于 $e^{x^2}$ 无法写出初等原函数，必须先画图交换积分次序。交换后的积分限与最终结果分别是多少？",
+      "options": [
+        "A. $\\int_0^1 \\mathrm{d}x \\int_x^1 e^{x^2}\\,\\mathrm{d}y$，结果为 $\\frac{e - 1}{2}$",
+        "B. $\\int_0^1 \\mathrm{d}x \\int_0^1 e^{x^2}\\,\\mathrm{d}y$",
+        "C. $\\int_0^1 \\mathrm{d}x \\int_0^x e^{x^2}\\,\\mathrm{d}y = e - 1$",
+        "D. $\\int_0^1 \\mathrm{d}x \\int_0^x e^{x^2}\\,\\mathrm{d}y = \\int_0^1 x e^{x^2}\\,\\mathrm{d}x = \\frac{e - 1}{2}$"
+      ],
+      "answer_index": 3,
+      "explanation": "交换积分次序三步法：① 写不等式组 $0 \\le y \\le 1,\\ y \\le x \\le 1$；② 画草图发现是直线 $y = x$ 下方、$x = 1$ 左侧、$y = 0$ 上方的三角形；③ 改写为 $X$-型区域（先 $y$ 后 $x$）：$0 \\le x \\le 1,\\ 0 \\le y \\le x$。内层对 $y$ 积分立即凑出因子 $x$：$\\int_0^1 x e^{x^2}\\,\\mathrm{d}x = \\frac{1}{2}\\left[e^{x^2}\\right]_0^1 = \\frac{e - 1}{2}$！"
     }
   },
   {
@@ -1215,6 +1239,18 @@
       "wrong_intuition": "考场直觉：偏心圆 $x^2 + y^2 \\le 2x$ 是个整圆，所以转极坐标时角度 $\\theta$ 顺手写成 $0$ 到 $2\\pi$；或者算出 $\\mathrm{d}x\\mathrm{d}y$ 转极坐标时忘记乘以雅可比因子 $r$。",
       "accurate_conclusion": "两大高频惨案！\n1. 偏心圆 $x^2 + y^2 \\le 2x$ 全部位于 $y$ 轴右侧（$x \\ge 0$），$\\theta$ 范围是 $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$（跨度仅为 $\\pi$，不是 $2\\pi$！如果写 $0$ 到 $2\\pi$ 会把 $\\cos\\theta < 0$ 的负半径也算进去导致结果翻倍或归零！）；\n2. 每次写极坐标，把 $r\\,\\mathrm{d}r\\mathrm{d}\\theta$ 当成整体肌肉记忆一起落笔！",
       "mnemonic": "极坐标莫忘乘r，原点发射看穿出；偏心圆角跨度π，两圆交集交点切。"
+    },
+    "concrete_problem": "利用极坐标计算二重积分 $I = \\iint_D \\sqrt{x^2 + y^2}\\,\\mathrm{d}x\\mathrm{d}y$，其中积分区域 $D$ 为偏心圆盘 $x^2 + y^2 \\le 2x$。",
+    "interactive_check": {
+      "question": "关键卡点一步：偏心圆盘 $x^2 + y^2 \\le 2x$（即 $(x-1)^2 + y^2 \\le 1$）在极坐标下的 $(\\theta, r)$ 上下限以及算出的积分值分别是多少？",
+      "options": [
+        "A. $\\theta \\in [0, 2\\pi],\\ r \\in [0, 2\\cos\\theta]$；结果出错为 $0$",
+        "B. $\\theta \\in [0, \\pi],\\ r \\in [0, 2\\cos\\theta]$；结果为 $\\frac{32}{9}$",
+        "C. $\\theta \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right],\\ r \\in [0, 2\\cos\\theta]$；结果为 $\\frac{16}{9}$",
+        "D. $\\theta \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right],\\ r \\in [0, 2\\cos\\theta]$；代入 $\\mathrm{d}\\sigma = r\\,\\mathrm{d}r\\mathrm{d}\\theta$ 得 $\\int_{-\\pi/2}^{\\pi/2}\\mathrm{d}\\theta\\int_0^{2\\cos\\theta} r^2\\,\\mathrm{d}r = \\frac{32}{9}$"
+      ],
+      "answer_index": 3,
+      "explanation": "偏心圆极坐标定限两大雷区：① 圆盘 $(x-1)^2+y^2 \\le 1$ 完全位于右半平面（$x \\ge 0$），故极角 $\\theta \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$（绝不是 $[0, 2\\pi]$ 或 $[0, \\pi]$！）；② 别忘面积微元自带的 $r$，被积函数变成 $r \\cdot r = r^2$。计算：$I = 2\\int_0^{\\pi/2}\\frac{8}{3}\\cos^3\\theta\\,\\mathrm{d}\\theta = \\frac{16}{3}\\cdot\\frac{2}{3} = \\frac{32}{9}$！"
     }
   },
   {
@@ -1241,6 +1277,18 @@
       "wrong_intuition": "考场直觉：看到偏心圆 $D: (x-1)^2 + y^2 \\le 1$ 上求 $\\iint_D x\\,\\mathrm{d}\\sigma$，习惯性觉得圆是对称的、$x$ 是奇函数，直接写等于 $0$！",
       "accurate_conclusion": "致命大意！偏心圆 $(x-1)^2 + y^2 \\le 1$ 的对称轴是 **$x = 1$**，不是 $y$ 轴（$x = 0$）！因此是 $(x - 1)$ 的积分为 $0$，而不是 $x$ 的积分为 $0$！正确做法是拆成 $\\iint_D (x - 1)\\,\\mathrm{d}\\sigma + \\iint_D 1\\,\\mathrm{d}\\sigma = 0 + \\pi = \\pi$！",
       "mnemonic": "对称先查区域轴，偏心圆按圆心拆；关于y等于x对称，轮换相加最痛快。"
+    },
+    "concrete_problem": "计算二重积分 $I = \\iint_D (3x + y + 1)\\,\\mathrm{d}x\\mathrm{d}y$，其中 $D$ 为圆盘 $(x - 1)^2 + (y - 2)^2 \\le 4$。",
+    "interactive_check": {
+      "question": "关键卡点一步：不必平移换元或展开硬算，直接套用形心公式 $\\iint_D x\\,\\mathrm{d}\\sigma = \\bar{x}S,\\ \\iint_D y\\,\\mathrm{d}\\sigma = \\bar{y}S$，可一秒算得 $I$ 等于多少？",
+      "options": [
+        "A. $4\\pi$（误以为 $3x, y$ 均按原点奇函数消掉）",
+        "B. 圆盘形心 $(\\bar{x}, \\bar{y}) = (1, 2)$、面积 $S = 4\\pi$，故 $I = (3\\cdot 1 + 2 + 1)\\cdot 4\\pi = 24\\pi$",
+        "C. $12\\pi$（半径错当成 $4$ 或漏算常数项 $1$）",
+        "D. $20\\pi$（漏算常数项 $1$）"
+      ],
+      "answer_index": 1,
+      "explanation": "形心公式是处理偏心圆、矩形、椭圆上线性被积函数的顶级秒杀技！圆盘 $(x-1)^2+(y-2)^2 \\le 4$ 的圆心就是形心 $(\\bar{x}, \\bar{y}) = (1, 2)$，半径 $R = 2 \\implies$ 面积 $S = \\pi R^2 = 4\\pi$。直接把形心坐标代入线性表达式再乘面积：$(3\\cdot 1 + 2 + 1) \\times 4\\pi = 24\\pi$！（A 错把偏心区域当成了关于原点对称区域！）"
     }
   },
   {
@@ -1267,6 +1315,18 @@
       "wrong_intuition": "考场直觉：求 $\\Omega: x^2 + y^2 \\le z \\le 1$ 上的 $\\iiint_\\Omega (x^2 + y^2 + z)\\,\\mathrm{d}v$ 时，盲目想用先二后一，把被积函数里的 $x^2 + y^2$ 也当成常数直接乘以截面积 $\\pi z$！",
       "accurate_conclusion": "严重错误！只有**仅含 $z$ 的项**才能提到内层二重积分 $\\iint_{D_z}$ 外面变成 $f(z)\\cdot S(z)$！对于 $x^2 + y^2$，在固定 $z$ 的圆盘 $D_z$ 内它仍是变量，必须用极坐标算 $\\iint_{D_z}(x^2+y^2)\\,\\mathrm{d}x\\mathrm{d}y = \\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^{\\sqrt{z}} r^3\\,\\mathrm{d}r = \\frac{\\pi}{2}z^2$！",
       "mnemonic": "仅含z项先二一，截面积乘fz一步出；含x含y别硬提，老实内层极坐标。"
+    },
+    "concrete_problem": "计算三重积分 $I = \\iiint_\\Omega z^2\\,\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z$，其中积分区域 $\\Omega$ 由旋转抛物面 $z = x^2 + y^2$ 与平面 $z = 2$ 所围成。",
+    "interactive_check": {
+      "question": "关键卡点一步：被积函数仅含 $z$ 且水平截面是圆盘，选用“先二后一（截面法）”时，高度 $z \\in [0, 2]$ 处的截面面积 $S(z)$ 与最终积分值分别是多少？",
+      "options": [
+        "A. 截面半径为 $z$，$S(z) = \\pi z^2$；积分值为 $\\frac{32\\pi}{5}$",
+        "B. 截面方程 $x^2 + y^2 \\le z$（半径 $\\sqrt{z}$），故 $S(z) = \\pi z$；积分 $I = \\int_0^2 z^2(\\pi z)\\,\\mathrm{d}z = 4\\pi$",
+        "C. $S(z) = 2\\pi z$；积分值为 $8\\pi$",
+        "D. 截面法仅适用于圆锥体，抛物面只能用球坐标"
+      ],
+      "answer_index": 1,
+      "explanation": "先二后一（截面法）最易算错处：**看清截面圆的半径是 $\\sqrt{z}$ 还是 $z$！**固定高度 $z \\in [0, 2]$，切面满足 $x^2 + y^2 \\le z$，因此圆半径为 $R = \\sqrt{z}$，面积 $S(z) = \\pi (\\sqrt{z})^2 = \\pi z$（A 错写成 $\\pi z^2$！）。直接化为一元定积分：$I = \\int_0^2 \\pi z^3\\,\\mathrm{d}z = \\pi\\left[\\frac{z^4}{4}\\right]_0^2 = 4\\pi$！"
     }
   },
   {
@@ -1293,6 +1353,18 @@
       "wrong_intuition": "考场直觉：求球体 $x^2 + y^2 + z^2 \\le 1$ 在第一卦限的球坐标定限时，觉得 $\\theta, \\varphi$ 都是 $[0, \\frac{\\pi}{2}]$ 没错；但如果换成上半球 $z \\ge 0$，顺手把 $\\varphi$ 写成了 $[-\\frac{\\pi}{2}, \\frac{\\pi}{2}]$！",
       "accurate_conclusion": "严重错误！球坐标的极角 $\\varphi$ 的最大合法取值范围永远是 **$[0, \\pi]$**（绝不会取负角！）：\n- $+z$ 轴正向对应 $\\varphi = 0$；\n- $xOy$ 平面对应 $\\varphi = \\frac{\\pi}{2}$；\n- $-z$ 轴负向对应 $\\varphi = \\pi$。\n因此上半球是 $\\varphi \\in \\left[0, \\frac{\\pi}{2}\\right]$，整球是 $\\varphi \\in [0, \\pi]$！",
       "mnemonic": "柱坐标消z找交圆，上下曲面代点比；球坐标φ只取零到π，上半零到半π整球零到π。"
+    },
+    "concrete_problem": "计算三重积分 $I = \\iiint_\\Omega (x^2 + y^2)\\,\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z$，其中 $\\Omega$ 由圆锥面 $z = \\sqrt{x^2 + y^2}$ 与平面 $z = 1$ 所围成。",
+    "interactive_check": {
+      "question": "关键卡点一步：选用柱面坐标 $(r, \\theta, z)$ 计算时，正确的定限、被积表达式（含雅可比因子）及最终结果分别是多少？",
+      "options": [
+        "A. $\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^1 r^2\\,\\mathrm{d}r\\int_r^1 \\mathrm{d}z = \\frac{\\pi}{6}$（忘乘柱坐标雅可比因子 $r$）",
+        "B. $\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^1 r^3\\,\\mathrm{d}r\\int_r^1 \\mathrm{d}z = 2\\pi\\int_0^1 (r^3 - r^4)\\,\\mathrm{d}r = \\frac{\\pi}{10}$",
+        "C. $\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^1 r^3\\,\\mathrm{d}r\\int_0^r \\mathrm{d}z = \\frac{2\\pi}{5}$",
+        "D. $\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^1 r^3\\,\\mathrm{d}r\\int_0^1 \\mathrm{d}z = \\frac{\\pi}{2}$"
+      ],
+      "answer_index": 1,
+      "explanation": "柱面坐标定限防错两步：① 上下穿针定 $z$：从圆锥面 $z = r$ 穿入，到顶面 $z = 1$ 穿出（C 把上下界写成了 $0$ 到 $r$，算成了锥外区域！）；② 体积微元 $\\mathrm{d}V = r\\,\\mathrm{d}r\\mathrm{d}\\theta\\mathrm{d}z$ 乘上 $x^2+y^2 = r^2$ 得 $r^3$（A 忘乘 $r$！）。计算 $2\\pi\\int_0^1 r^3(1 - r)\\,\\mathrm{d}r = 2\\pi(\\frac{1}{4} - \\frac{1}{5}) = \\frac{\\pi}{10}$！"
     }
   },
   {
@@ -1319,6 +1391,18 @@
       "wrong_intuition": "考场直觉：极坐标曲线 $r = r(\\theta)$ 的弧长微元顺手写成 $\\sqrt{1 + [r'(\\theta)]^2}\\,\\mathrm{d}\\theta$（和直角坐标混了）；或者看到空间圆交线就硬解参数方程浪费 15 分钟。",
       "accurate_conclusion": "两大高频易错点：\n1. 极坐标弧长微元是 **$\\sqrt{r^2 + (r')^2}\\,\\mathrm{d}\\theta$**（记住 $r = R$ 常圆周时 $r'=0$，必须退化为 $R\\,\\mathrm{d}\\theta$，一眼就能验出里面是 $r^2$ 不是 $1$！）；\n2. 空间球面与平面的交线积分，**90% 以上直接靠轮换对称性 + 圆周长 $2\\pi r$ 秒杀**，根本不需要写参数方程！",
       "mnemonic": "一类先代方程再对称，定积下限小于上；极坐标弧长r方加r撇方，球面交圆靠轮换。"
+    },
+    "concrete_problem": "计算第一类曲线积分（对弧长）$I = \\oint_L (x^2 + y^2 + 2x)\\,\\mathrm{d}s$，其中 $L$ 为圆周 $x^2 + y^2 = 4$。",
+    "interactive_check": {
+      "question": "关键卡点一步：结合曲线方程代入与奇偶对称性，如何两步口算出 $I$ 的精确值？",
+      "options": [
+        "A. $L$ 上 $x^2+y^2 = 4$ 且 $2x$ 关于 $y$ 轴奇对称积分为 $0$，故 $I = \\oint_L 4\\,\\mathrm{d}s = 4 \\times 4\\pi = 16\\pi$",
+        "B. 不能先代圆周方程，必须参数化后计算，结果为 $8\\pi$",
+        "C. $I = 4 \\times \\pi \\cdot 2^2 = 16\\pi$（错把周长当面积，恰好碰巧同值但公式错）",
+        "D. $I = \\oint_L 4\\,\\mathrm{d}s = 4 \\times 2\\pi = 8\\pi$（误把半径当成 $1$）"
+      ],
+      "answer_index": 0,
+      "explanation": "第一类曲线积分两大必用妙招：① **积分曲线方程直接代入被积函数**，$x^2+y^2 \\to 4$；② **奇零偶倍直接生效**（第一类曲线积分无方向，和重积分一样满足奇零偶倍！），$L$ 关于 $y$ 轴对称且 $2x$ 是 $x$ 的奇函数，故 $\\oint_L 2x\\,\\mathrm{d}s = 0$；③ 剩下 $4 \\times \\text{弧长}(L) = 4 \\times 2\\pi R = 4 \\times 4\\pi = 16\\pi$！"
     }
   },
   {
@@ -1345,6 +1429,18 @@
       "wrong_intuition": "考场直觉：看到 $\\frac{\\partial Q}{\\partial x} = \\frac{\\partial P}{\\partial y}$ 在除原点外都成立，就认为沿任意闭曲线（包括绕原点的圆周）积分都等于 $0$；或者直接把曲线积分下限习惯性写成较小的那个参数值。",
       "accurate_conclusion": "两大高频丢分点：\n1. 路径无关的条件是**在单连通区域内**处处有 $\\frac{\\partial Q}{\\partial x} = \\frac{\\partial P}{\\partial y}$！一旦区域中间有奇点（如原点），绕奇点一周的闭曲线积分通常不为 $0$！\n2. 第二类曲线积分化为定积分时，**下限永远对应起点，上限永远对应终点**，完全可能出现下限大于上限！",
       "mnemonic": "二类积分先验Qx等于Py，单连通里可换折线；直接参数下起上终，莫按大小乱调头。"
+    },
+    "concrete_problem": "计算第二类曲线积分 $I = \\int_L (2xy + y^2)\\,\\mathrm{d}x + (x^2 + 2xy)\\,\\mathrm{d}y$，其中 $L$ 是曲线 $y = 2x^3$ 上从点 $O(0, 0)$ 到点 $A(1, 2)$ 的一段有向弧。",
+    "interactive_check": {
+      "question": "关键卡点一步：若直接把 $y = 2x^3$ 硬代展开计算极易出错，先验证积分与路径无关后，改沿折线 $(0,0) \\to (1,0) \\to (1,2)$（或找原函数）算得的结果是多少？",
+      "options": [
+        "A. $\\frac{\\partial Q}{\\partial x} = 2x + 2y = \\frac{\\partial P}{\\partial y}$ 处处成立，积分与路径无关；原函数 $u(x,y) = x^2 y + xy^2$，故 $I = u(1, 2) - u(0, 0) = 6$",
+        "B. $\\frac{\\partial Q}{\\partial x} \\ne \\frac{\\partial P}{\\partial y}$，积分与路径有关，必须代入 $y = 2x^3$ 计算",
+        "C. 积分与路径无关，但 $I = u(0, 0) - u(1, 2) = -6$",
+        "D. 积分与路径无关，沿折线计算得 $I = 4$"
+      ],
+      "answer_index": 0,
+      "explanation": "看到丑陋曲线路径（如 $y = 2x^3$）的第一直觉：**立刻验 $\\frac{\\partial Q}{\\partial x} \\stackrel{?}{=} \\frac{\\partial P}{\\partial y}$！**本题 $\\frac{\\partial Q}{\\partial x} = 2x + 2y$，$\\frac{\\partial P}{\\partial y} = 2x + 2y$，在全平面单连通区域相等，积分与路径完全无关！改沿折线 $(0,0) \\to (1,0)$（$y=0,\\mathrm{d}y=0$ 积分为 $0$）再 $(1,0) \\to (1,2)$（$x=1,\\mathrm{d}x=0$）：$\\int_0^2 (1 + 2y)\\,\\mathrm{d}y = [y + y^2]_0^2 = 6$（与 $u(1,2)-u(0,0) = 6$ 双重验算一致）！"
     }
   },
   {
@@ -1371,6 +1467,18 @@
       "wrong_intuition": "考场直觉：格林公式里随便写 $\\frac{\\partial P}{\\partial y} - \\frac{\\partial Q}{\\partial x}$（把 $Q'_x$ 和 $P'_y$ 减反了），或者看到从 $(0,0)$ 经上半圆到 $(2,0)$ 的弧线，没画箭头就直接当成逆时针正向！",
       "accurate_conclusion": "两大高频翻车点：\n1. 格林公式被积函数严格是 **$\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}$**（记法：先 $Q$ 后 $P$，反字母序！或者用行列式 $\\begin{vmatrix}\\partial_x & \\partial_y \\\\ P & Q\\end{vmatrix}$ 永不记反！）；\n2. 从左端点 $(0,0)$ 沿上半圆走到右端点 $(2,0)$ 是**顺时针（负向）**！画草图标箭头 2 秒就能救回 10 分。",
       "mnemonic": "格林公式Qx减Py，左手区域即为正；补线闭环先标箭，算完L1再移项。"
+    },
+    "concrete_problem": "计算第二类曲线积分 $I = \\int_L (e^x\\sin y - 2y)\\,\\mathrm{d}x + (e^x\\cos y - 2)\\,\\mathrm{d}y$，其中 $L$ 为上半圆周 $y = \\sqrt{2x - x^2}$ 上从点 $A(2, 0)$ 到点 $O(0, 0)$ 的一段有向弧。",
+    "interactive_check": {
+      "question": "关键卡点一步：采用格林公式“补线法”补直线段 $L_1: y = 0$（从 $O(0,0)$ 到 $A(2,0)$）构成封闭边界，此时 $L + L_1$ 的方向与最终算出的 $I$ 值分别是多少？",
+      "options": [
+        "A. $L + L_1$ 为顺时针（负向）；$I = -\\pi$",
+        "B. $I_{L_1} = -4$，移项后得 $I = \\pi + 4$",
+        "C. $L + L_1$ 为逆时针（正向），但半圆面积为 $\\pi$，故 $I = 2\\pi$",
+        "D. $L + L_1$ 为逆时针（正向），且 $Q'_x - P'_y = 2$、$I_{L_1} = 0$，故 $I = \\iint_D 2\\,\\mathrm{d}x\\mathrm{d}y = 2 \\cdot \\frac{\\pi}{2} = \\pi$"
+      ],
+      "answer_index": 3,
+      "explanation": "画图定方向防反号：圆 $(x-1)^2 + y^2 = 1$ 的上半圆周从右端 $A(2,0)$ 绕到左端 $O(0,0)$，再补底边 $L_1$ 从 $O(0,0)$ 回到 $A(2,0)$，人沿边界走区域 $D$ 始终在左侧，正是**逆时针正向**！格林公式：$Q'_x - P'_y = e^x\\cos y - (e^x\\cos y - 2) = 2$（指数三角项完美抵消！）；底边 $L_1$ 上 $y=0,\\ \\mathrm{d}y=0 \\implies I_{L_1} = 0$；故 $I = 2 \\times \\text{半圆面积}\\left(\\frac{1}{2}\\pi\\cdot 1^2\\right) = \\pi$！"
     }
   },
   {
@@ -1397,6 +1505,18 @@
       "wrong_intuition": "考场直觉：算出 $\\frac{\\partial Q}{\\partial x} = \\frac{\\partial P}{\\partial y}$ 后，直接断定绕原点的闭曲线积分等于 $0$；或者背熟了答案是 $2\\pi$，遇到分子反号成 $y\\,\\mathrm{d}x - x\\,\\mathrm{d}y$ 或闭曲线取顺时针时仍填 $+2\\pi$。",
       "accurate_conclusion": "两大高频扣分点：\n1. 只要奇点在闭曲线内部，就破坏了单连通条件，必须挖同形小洞，结果通常非零；\n2. 每次务必核对**两个符号**：一是闭曲线 $L$ 本身是逆时针（$+$）还是顺时针（$-$），二是分子是 $(-y\\,\\mathrm{d}x + x\\,\\mathrm{d}y)$（$Q'_x - P'_y = +2$）还是 $(y\\,\\mathrm{d}x - x\\,\\mathrm{d}y)$（$Q'_x - P'_y = -2$）！",
       "mnemonic": "有奇先挖同形洞，内顺移项转逆正；分母换ε二次格林，椭圆面积除根ab。"
+    },
+    "concrete_problem": "计算第二类曲线积分 $I = \\oint_L \\frac{-y\\,\\mathrm{d}x + x\\,\\mathrm{d}y}{x^2 + y^2}$，其中 $L$ 是取**逆时针方向**的椭圆周 $\\frac{x^2}{4} + \\frac{y^2}{9} = 1$。",
+    "interactive_check": {
+      "question": "关键卡点一步：原点 $(0, 0)$ 在 $L$ 内部且为奇点，使用格林公式“挖洞法”求得的精确结果是多少？",
+      "options": [
+        "A. 因为 $\\frac{\\partial Q}{\\partial x} = \\frac{\\partial P}{\\partial y}$ 处处成立，直接用格林公式得 $I = 0$",
+        "B. 挖洞后取反号，结果为 $-2\\pi$",
+        "C. 与椭圆面积成正比，结果为 $2\\pi \\cdot 2 \\cdot 3 = 12\\pi$",
+        "D. 在内部挖去顺时针小圆 $C_\\varepsilon: x^2+y^2=\\varepsilon^2$，转化为逆时针小圆 $I = \\frac{1}{\\varepsilon^2}\\oint_{C_\\varepsilon^+} (-y\\,\\mathrm{d}x + x\\,\\mathrm{d}y) = \\frac{2}{\\varepsilon^2}\\cdot\\pi\\varepsilon^2 = 2\\pi$"
+      ],
+      "answer_index": 3,
+      "explanation": "格林公式挖洞经典母题：在除去原点的双连通区域上 $Q'_x - P'_y = 0$，但**原点在闭曲线内部绝对不能直接套格林得出 $0$**！在内部挖小圆 $C_\\varepsilon$（顺时针），由格林得 $I + I_{C_\\varepsilon^-} = 0 \\implies I = I_{C_\\varepsilon^+}$，再把分母代入常数 $\\varepsilon^2$ 提出，对光滑无奇点的分子用格林得 $\\frac{1}{\\varepsilon^2}\\iint_{D_\\varepsilon} 2\\,\\mathrm{d}\\sigma = 2\\pi$（只要逆时针绕原点一圈，不论外圈是椭圆还是多边形，值恒为 $2\\pi$！）。"
     }
   },
   {
@@ -1423,6 +1543,18 @@
       "wrong_intuition": "考场直觉：展开斯托克斯三阶行列式时，忘记中间一列代数余子式自带负号，错把 $\\mathrm{d}z\\mathrm{d}x$ 的系数写成 $\\frac{\\partial R}{\\partial x} - \\frac{\\partial P}{\\partial z}$；或者把旋度算成了标量相加。",
       "accurate_conclusion": "两大高频失误！\n1. 按三阶行列式展开：第 2 列余子式自带负号，$-(\\frac{\\partial R}{\\partial x} - \\frac{\\partial P}{\\partial z}) = \\frac{\\partial P}{\\partial z} - \\frac{\\partial R}{\\partial x}$（记住循环顺序：$x\\to y\\to z\\to x$）；\n2. **散度是数（点积），旋度是向量（叉积）**，斯托克斯公式右端其实就是旋度在曲面 $\\Sigma$ 上的通量 $\\iint_\\Sigma (\\operatorname{rot}\\mathbf{A})\\cdot\\mathbf{n}\\,\\mathrm{d}S$！",
       "mnemonic": "空间闭线斯托克斯，取最简平面右手定；散度点积是个数，旋度叉积是向量。"
+    },
+    "concrete_problem": "计算空间第二类曲线积分 $I = \\oint_\\Gamma y\\,\\mathrm{d}x + z\\,\\mathrm{d}y + x\\,\\mathrm{d}z$，其中 $\\Gamma$ 是平面 $x + y + z = 1$ 与球面 $x^2 + y^2 + z^2 = 1$ 的交线，从 $z$ 轴正向看为逆时针方向。",
+    "interactive_check": {
+      "question": "关键卡点一步：套用斯托克斯公式转化为平面圆盘 $\\Sigma$ 上的曲面积分时，旋度 $\\nabla \\times \\mathbf{F}$ 与最终积分值分别是多少？",
+      "options": [
+        "A. 旋度为 $(1, 1, 1)$；积分值为 $\\frac{2\\sqrt{3}\\pi}{3}$",
+        "B. 旋度为 $(-1, -1, -1)$，误取交圆半径 $r = 1$，算得 $I = -\\sqrt{3}\\pi$",
+        "C. 旋度为 $(-1, -1, -1)$，平面上侧单位法向量 $\\mathbf{n} = \\frac{1}{\\sqrt{3}}(1,1,1)$，交圆半径 $r = \\sqrt{1 - \\frac{1}{3}} = \\sqrt{\\frac{2}{3}}$，故 $I = -\\sqrt{3}\\cdot\\frac{2\\pi}{3} = -\\frac{2\\sqrt{3}\\pi}{3}$",
+        "D. 旋度为 $(0, 0, 0)$，积分值为 $0$"
+      ],
+      "answer_index": 2,
+      "explanation": "斯托克斯公式三步拆解：① 算旋度 $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\\\partial_x&\\partial_y&\\partial_z\\\\y&z&x\\end{vmatrix} = (-1, -1, -1)$（符号最易写反！）；② 找右手系法向量：从 $+z$ 看逆时针对应平面上侧，$\\mathbf{n} = \\frac{1}{\\sqrt{3}}(1,1,1)$，点乘得 $-\\sqrt{3}$；③ **算交圆半径千万别直接当成球半径 $1$！**球心到平面距离 $d = \\frac{1}{\\sqrt{3}}$，故交圆半径 $r = \\sqrt{1 - d^2} = \\sqrt{\\frac{2}{3}}$，面积 $\\frac{2\\pi}{3}$，相乘得 $-\\frac{2\\sqrt{3}\\pi}{3}$！"
     }
   },
   {
@@ -1449,6 +1581,18 @@
       "wrong_intuition": "考场直觉：看到 $\\sum_{n=1}^\\infty \\sin\\frac{1}{n}$，觉得 $\\lim_{n\\to\\infty}\\sin\\frac{1}{n} = 0$，或者觉得 $\\sin x \\le 1$ 很小，就误以为收敛；另外遇到比值法算出 $\\rho = 1$ 就以为发散。",
       "accurate_conclusion": "两大高频概念误区！\n1. $\\sin\\frac{1}{n} \\sim \\frac{1}{n}$，而调和级数 $\\sum \\frac{1}{n}$ **发散**，所以 $\\sum \\sin\\frac{1}{n}$ **发散**！$\\lim u_n = 0$ 只是收敛的**必要非充分条件**；\n2. 比值法/根值法算出 $\\rho = 1$ 时是**方法失效**（$\\sum \\frac{1}{n}$ 和 $\\sum \\frac{1}{n^2}$ 的比值极限都是 $1$，一发一收！），必须换比较法或积分判别法！",
       "mnemonic": "先看通项趋不趋零，阶乘比值幂次根；分式三角等价比p，比值等于一莫瞎猜。"
+    },
+    "concrete_problem": "判别正项级数 $\\sum_{n=1}^\\infty \\frac{2^n n!}{n^n}$ 的敛散性。",
+    "interactive_check": {
+      "question": "关键卡点一步：通项同时含有阶乘 $n!$ 与 $n^n$，应首选哪种判别法？求出的极限 $\\rho$ 与敛散性结论分别是多少？",
+      "options": [
+        "A. 首选比值判别法：$\\rho = \\lim_{n\\to\\infty}\\frac{u_{n+1}}{u_n} = \\lim_{n\\to\\infty}\\frac{2}{(1 + 1/n)^n} = \\frac{2}{e} < 1$，故级数**收敛**",
+        "B. 首选比值判别法：$\\rho = \\frac{2}{e} > 1$，故级数发散",
+        "C. 首选根值判别法，且因 $2^n$ 增长快于 $n^n$ 故级数发散",
+        "D. $\\rho = \\lim_{n\\to\\infty} 2\\left(1 + \\frac{1}{n}\\right)^n = 2e > 1$，故级数发散"
+      ],
+      "answer_index": 0,
+      "explanation": "正项级数选型铁律：**见阶乘 $n!$ 或乘积型通项，第一时间上比值判别法！**小心分子分母别翻反：$\\frac{u_{n+1}}{u_n} = \\frac{2^{n+1}(n+1)!}{(n+1)^{n+1}} \\cdot \\frac{n^n}{2^n n!} = 2\\left(\\frac{n}{n+1}\\right)^n = \\frac{2}{(1 + 1/n)^n} \\to \\frac{2}{e} \\approx 0.736 < 1$，直接断定收敛！"
     }
   },
   {
@@ -1475,6 +1619,18 @@
       "wrong_intuition": "考场直觉：看到 $\\sum_{n=2}^\\infty \\ln\\left(1 + \\frac{(-1)^n}{\\sqrt{n}}\\right)$，利用等价无穷小 $\\ln(1+x) \\sim x$，把它等价成 $\\sum \\frac{(-1)^n}{\\sqrt{n}}$，再用莱布尼茨判别法得出收敛！",
       "accurate_conclusion": "超级经典大坑！**比较判别法（含等价无穷小替换）只适用于同号级数（正项/负项级数），严禁直接用于变号/交错级数！** 变号级数必须用泰勒展开保留到第一个**绝对收敛项**（如 $\\frac{1}{n^{3/2}}$），再逐项利用“收+收=收、收+发=发”判定！",
       "mnemonic": "先加绝对判正项，发散再验莱布尼茨；变号严禁直接等价，泰勒展到绝对收。"
+    },
+    "concrete_problem": "判别交错级数 $\\sum_{n=1}^\\infty (-1)^{n-1}\\frac{1}{\\sqrt{n}}$ 的敛散性（发散、条件收敛还是绝对收敛）。",
+    "interactive_check": {
+      "question": "关键卡点一步：按“先查绝对值级数、再用莱布尼茨判别法”两步检验，该级数的敛散性结论是什么？",
+      "options": [
+        "A. 绝对收敛（因 $\\lim_{n\\to\\infty}\\frac{1}{\\sqrt{n}} = 0$）",
+        "B. 发散（因 $p = \\frac{1}{2} \\le 1$）",
+        "C. **条件收敛**（加绝对值 $\\sum \\frac{1}{n^{1/2}}$ 发散，但原交错级数满足 $u_n = \\frac{1}{\\sqrt{n}}$ 单调递减趋于 $0$，由莱布尼茨判别法收敛）",
+        "D. 仅由莱布尼茨判别法就能直接断定绝对收敛"
+      ],
+      "answer_index": 2,
+      "explanation": "交错级数最常见两个概念错：① 把 $\\lim u_n = 0$ 错当成收敛充分条件；② 看到 $p$-级数 $p = \\frac{1}{2} \\le 1$ 就直接判原交错级数发散！记住：**加绝对值发散后，不能停步，必须用莱布尼茨判别法检验原级数**——本题 $u_n = \\frac{1}{\\sqrt{n}}$ 单调递减且趋于 $0$，故原级数收敛，最终结论为**条件收敛**！"
     }
   },
   {
@@ -1501,6 +1657,18 @@
       "wrong_intuition": "考场直觉：对缺项级数 $\\sum \\frac{x^{2n}}{4^n}$，套公式 $\\rho = \\lim \\frac{a_{n+1}}{a_n} = \\frac{1}{4}$，直接写收敛半径 $R = 4$！或者算出收敛半径后忘了代入左右端点，直接把开区间当收敛域交卷。",
       "accurate_conclusion": "两大高频失分坑！\n1. $R = 1/\\rho$ 仅适用于不缺项的标准幂级数 $\\sum a_n x^n$！缺项级数 $\\sum \\frac{x^{2n}}{4^n}$ 满足 $\\frac{x^2}{4} < 1 \\implies |x| < 2$，收敛半径其实是 **$2$**（不是 $4$）！一律对**含 $x$ 整体做比值法**最稳；\n2. **收敛区间**不含端点，**收敛域**必须逐个检验左右端点，漏检必扣分！",
       "mnemonic": "缺项整体做比值，绝不死套系数比；收敛域必验两端点，条件收敛定半径。"
+    },
+    "concrete_problem": "求幂级数 $\\sum_{n=1}^\\infty \\frac{(x - 1)^n}{n \\cdot 2^n}$ 的收敛半径 $R$ 与收敛域。",
+    "interactive_check": {
+      "question": "关键卡点一步：求出收敛半径 $R = 2$（开区间 $(-1, 3)$）后，代入左右端点 $x = -1$ 与 $x = 3$ 逐一检验，最终收敛域是什么？",
+      "options": [
+        "A. $(-1, 3)$（未检验端点或两头均发散）",
+        "B. $(-1, 3]$（把左右端点的奇偶号看反）",
+        "C. $[-1, 3)$（左端点 $x = -1$ 化为交错调和级数 $\\sum \\frac{(-1)^n}{n}$ 收敛；右端点 $x = 3$ 化为调和级数 $\\sum \\frac{1}{n}$ 发散）",
+        "D. $[-1, 3]$（两头均收敛）"
+      ],
+      "answer_index": 2,
+      "explanation": "求幂级数收敛域必须坚持**“求半径 $\\to$ 写开区间 $\\to$ 必验两头端点”**！本题中心 $x_0 = 1$，$R = \\lim \\left|\\frac{a_n}{a_{n+1}}\\right| = 2$，开区间 $(1-2, 1+2) = (-1, 3)$。① 代入 $x = -1$：$\\sum \\frac{(-2)^n}{n\\cdot 2^n} = \\sum \\frac{(-1)^n}{n}$，收敛；② 代入 $x = 3$：$\\sum \\frac{2^n}{n\\cdot 2^n} = \\sum \\frac{1}{n}$，发散。故收敛域为 $[-1, 3)$！"
     }
   },
   {
@@ -1527,6 +1695,18 @@
       "wrong_intuition": "考场直觉：算出 $S(x) = \\frac{1 - x}{x}\\ln(1 - x) + 1$ 后直接写“$x \\in [-1, 1]$”，既没处理 $x = 0$ 处分母为 $0$，也没检查 $x = 1$ 处 $\\ln 0$ 无定义！",
       "accurate_conclusion": "考研大题必扣 2-3 分的细节！\n1. 和函数表达式一旦出现分母 $x$（由于提过 $1/x$），**必须把 $x = 0$ 单独拆成分段函数**并由原级数直接代入算出 $S(0)$；\n2. 若收敛域包含端点（如 $x = 1$）而闭式表达式在端点无定义，必须利用**和函数在收敛域上的连续性**取单侧极限补上端点值！",
       "mnemonic": "分子n先积再导，分母n先导再积；下标起始核首项，分母为零必分段。"
+    },
+    "concrete_problem": "求幂级数 $S(x) = \\sum_{n=1}^\\infty \\frac{x^{2n-1}}{2n - 1}$ 在其收敛域 $(-1, 1)$ 内的和函数。",
+    "interactive_check": {
+      "question": "关键卡点一步：对 $S(x)$ 逐项求导消去分母 $(2n-1)$ 化为等比级数后再积分还原，正确的推导与和函数结果是什么？",
+      "options": [
+        "A. $S'(x) = \\sum_{n=1}^\\infty x^{2n-2} = \\frac{1}{1 - x^2}$，由 $S(0) = 0$ 积分得 $S(x) = \\int_0^x \\frac{1}{1 - t^2}\\,\\mathrm{d}t = \\frac{1}{2}\\ln\\frac{1 + x}{1 - x}$",
+        "B. $S'(x) = \\frac{1}{1 + x^2}$，积分得 $S(x) = \\arctan x$",
+        "C. $S'(x) = \\frac{x}{1 - x^2}$，积分得 $S(x) = -\\frac{1}{2}\\ln(1 - x^2)$",
+        "D. $S(x) = \\ln\\frac{1 + x}{1 - x}$（漏写系数 $\\frac{1}{2}$）"
+      ],
+      "answer_index": 0,
+      "explanation": "幂级数求和三板斧之一——**先导后积（分母含 $n$ 就求导消分母！）**：① 先记初值 $S(0) = 0$；② 逐项求导得 $S'(x) = \\sum_{n=1}^\\infty x^{2n-2} = 1 + x^2 + x^4 + \\cdots$（首项为 $1$、公比 $x^2$），求和得 $\\frac{1}{1 - x^2}$（$|x| < 1$）；③ 定积分还原：$S(x) = S(0) + \\int_0^x \\frac{1}{1 - t^2}\\,\\mathrm{d}t = \\frac{1}{2}\\ln\\frac{1 + x}{1 - x}$！"
     }
   },
   {
@@ -1553,6 +1733,18 @@
       "wrong_intuition": "考场直觉：求周期为 $2\\pi$ 的傅里叶级数在端点 $x = \\pi$ 处的和 $S(\\pi)$ 时，直接把 $\\pi$ 代入题干给定的表达式 $f(\\pi)$ 完事；或者把首项常数直接写成 $a_0$ 忘了除以 $2$。",
       "accurate_conclusion": "两个必考送分陷阱！\n1. 周期延拓后，$x = \\pm\\pi$ 通常是**跳跃间断点**，其和必须等于**区间两端单侧极限的平均值** $\\frac{f(-\\pi^+) + f(\\pi^-)}{2}$，与原函数在端点处如何单独赋值毫无关系！\n2. 展开式常数项永远是 **$\\frac{a_0}{2}$**（因为 $a_0 = \\frac{1}{l}\\int_{-l}^l f(x)\\,\\mathrm{d}x$ 相当于均值乘以 $2$）。",
       "mnemonic": "间接展开先平移，分式裂项对数导；傅氏首项a0除2，端点求和平左右。"
+    },
+    "concrete_problem": "设以 $2\\pi$ 为周期的函数 $f(x)$ 在 $[-\\pi, \\pi)$ 上的表达式为 $f(x) = \\begin{cases} 0, & -\\pi \\le x < 0 \\\\ x + 2, & 0 \\le x < \\pi \\end{cases}$，将其展开为傅里叶级数，记其和函数为 $S(x)$。",
+    "interactive_check": {
+      "question": "关键卡点一步：根据狄利克雷收敛定理，傅里叶级数在间断点 $x = 0$ 与区间端点 $x = \\pi$ 处的收敛值 $S(0)$ 和 $S(\\pi)$ 分别是多少？",
+      "options": [
+        "A. $S(0) = 2$，$S(\\pi) = \\pi + 2$（误取函数单侧值）",
+        "B. $S(0) = 1$，$S(\\pi) = 0$",
+        "C. $S(0) = \\frac{0 + 2}{2} = 1$；由周期延拓 $f(\\pi^+) = f(-\\pi^+) = 0$，得 $S(\\pi) = \\frac{(\\pi + 2) + 0}{2} = \\frac{\\pi}{2} + 1$",
+        "D. $S(0) = 1$，$S(\\pi) = \\pi + 2$"
+      ],
+      "answer_index": 2,
+      "explanation": "傅里叶级数端点求和头号坑：**必须做 $2\\pi$ 周期延拓，绝不能只看区间内部的单侧极限！**① 在 $x = 0$：$S(0) = \\frac{f(0^-) + f(0^+)}{2} = \\frac{0 + 2}{2} = 1$；② 在端点 $x = \\pi$：左极限 $f(\\pi^-) = \\pi + 2$，右极限由周期性等于左端点右极限 $f(-\\pi^+) = 0$，故 $S(\\pi) = \\frac{(\\pi + 2) + 0}{2} = \\frac{\\pi}{2} + 1$！"
     }
   },
   {
@@ -1579,6 +1771,18 @@
       "wrong_intuition": "考场直觉：看到 $x y' + y = \\sin x$，没先除以 $x$ 就直接把 $P(x) = 1, Q(x) = \\sin x$ 代进一阶线性通解公式；或者对 $y' = \\frac{1}{x + y^2}$ 死磕 $y(x)$ 根本解不出。",
       "accurate_conclusion": "两大高频翻车点：\n1. 套一阶线性通解公式前，**必须先把 $y'$ 的系数化为 $1$**（对于 $x y' + y = \\sin x$ 更爽的是直接看出左边是 $(xy)' = \\sin x$ 一步积分！）；\n2. 遇到 $y' = \\frac{1}{x + y^2}$ 这种分母含 $x$ 一次项的方程，立刻倒过来写 $\\frac{\\mathrm{d}x}{\\mathrm{d}y} - x = y^2$，瞬间变成标准一阶线性方程！",
       "mnemonic": "一阶线性先归一，外负内正莫记反；关于y非线性时，立刻倒置看x(y)。"
+    },
+    "concrete_problem": "求解一阶线性非齐次微分方程 $y' + \\frac{1}{x}y = \\frac{\\sin x}{x}\\ (x > 0)$ 的通解。",
+    "interactive_check": {
+      "question": "关键卡点一步：利用积分因子（或一阶线性通解公式）求解时，乘以积分因子 $\\mu(x) = x$ 后方程左侧凑成什么全导数？最终通解是什么？",
+      "options": [
+        "A. 凑成 $(xy)' = \\sin x$，积分得 $xy = -\\cos x + C$，通解 $y = \\frac{C - \\cos x}{x}$",
+        "B. 凑成 $(xy)' = \\sin x$，积分得通解 $y = -\\frac{\\cos x}{x} + C$（把常数 $C$ 漏除 $x$！）",
+        "C. 积分因子为 $\\mu(x) = \\frac{1}{x}$，通解为 $y = x(C - \\cos x)$",
+        "D. 通解为 $y = \\frac{C + \\cos x}{x}$"
+      ],
+      "answer_index": 0,
+      "explanation": "一阶线性方程 $y' + P(x)y = Q(x)$ 两大防错铁律：① 积分因子 $\\mu(x) = e^{\\int \\frac{1}{x}\\,\\mathrm{d}x} = x$，两边同乘 $x$ 立刻凑成 $(xy)' = \\sin x$（比死背长公式快三倍且不易错符号！）；② **积分常数 $C$ 必须在除以 $x$ 之前就加上**（B 把 $C$ 留在括号外漏除以 $x$ 是最高频丢分错误！），最终得 $y = \\frac{C - \\cos x}{x}$！"
     }
   },
   {
@@ -1605,6 +1809,18 @@
       "wrong_intuition": "考场直觉：解欧拉方程 $x^2 y'' + 3 x y' + y = 0$ 时，把 $x^2 y''$ 直接错替换成了 $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2}$（漏掉了 $-\\frac{\\mathrm{d}y}{\\mathrm{d}t}$），导致特征方程写错成 $r^2 + 3r + 1 = 0$！",
       "accurate_conclusion": "经典大坑！由链式法则 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} = \\frac{1}{x}\\frac{\\mathrm{d}y}{\\mathrm{d}t}$，再对 $x$ 求导时必须用乘积法则，多出一项 $-\\frac{1}{x^2}\\frac{\\mathrm{d}y}{\\mathrm{d}t}$，因此 $x^2 y'' = D(D - 1)y = y''_{tt} - y'_t$！上例正确特征方程应为 $r(r - 1) + 3r + 1 = r^2 + 2r + 1 = 0$（二重根 $r = -1$）！",
       "mnemonic": "伯努利设y一减n，缺x必用p dp dy；欧拉换元x等于e^t，二阶记住D乘D减一。"
+    },
+    "concrete_problem": "求解二阶欧拉微分方程 $x^2 y'' + 3x y' + y = 0\\ (x > 0)$ 的通解。",
+    "interactive_check": {
+      "question": "关键卡点一步：作自变量替换 $x = e^t$（记 $D = \\frac{\\mathrm{d}}{\\mathrm{d}t}$）化为常系数线性方程，换元后的特征方程与原方程通解分别是什么？",
+      "options": [
+        "A. 误把 $x^2 y''$ 代成 $D^2 y$，得 $r^2 + 3r + 1 = 0$",
+        "B. 化为 $(D^2 + 2D + 1)y = 0$，但漏掉重根因子 $t$，写为 $y = \\frac{C_1 + C_2}{x}$",
+        "C. 代入 $xy' = Dy$、**$x^2 y'' = D(D - 1)y$**，化为 $(D^2 + 2D + 1)y = 0$（二重根 $r = -1$），还原 $t = \\ln x$ 得 $y = \\frac{C_1 + C_2 \\ln x}{x}$",
+        "D. 通解为 $y = (C_1 + C_2 x)e^{-x}$"
+      ],
+      "answer_index": 2,
+      "explanation": "欧拉方程头号陷阱：**$x^2 y'' = D(D - 1)y$，千万不能错写成 $D^2 y$！**代入得 $[D(D-1) + 3D + 1]y = (D^2 + 2D + 1)y = 0$，特征根 $r_1 = r_2 = -1$，关于 $t$ 的通解为 $y = (C_1 + C_2 t)e^{-t}$，最后把 $t = \\ln x,\\ e^{-t} = \\frac{1}{x}$ 换回 $x$ 得 $y = \\frac{C_1 + C_2 \\ln x}{x}$！"
     }
   },
   {
@@ -1631,6 +1847,18 @@
       "wrong_intuition": "考场直觉：求 $y'' + y = 2\\cos x$ 的特解时，觉得右端只有 $\\cos x$，且忘了 $\\pm i$ 是特征根，顺手设特解 $y^* = A\\cos x$，代进去左边直接变 $0$ 傻眼！",
       "accurate_conclusion": "连踩两坑！\n1. $y'' + y = 0$ 的特征根是 $r = \\pm i$，正好与右端 $\\alpha \\pm \\beta i = 0 \\pm i$ 重合（$k = 1$），因此特解前必须乘以 **$x$**；\n2. 即使右端只有 $\\cos x$，特解中也必须把 $\\cos x$ 和 $\\sin x$ **成对设出**：$y^* = x(A\\cos x + B\\sin x)$（最终算得 $A = 0, B = 1$，特解竟然是 $x\\sin x$！）。",
       "mnemonic": "特征根重数定xk，三角特解必成对；右端相加用叠加，先提e的λx求导省一半。"
+    },
+    "concrete_problem": "求解二阶常系数非齐次线性微分方程 $y'' - 3y' + 2y = e^x$ 的通解。",
+    "interactive_check": {
+      "question": "关键卡点一步：齐次特征根为 $r_1 = 1,\\ r_2 = 2$，针对右端自由项 $e^x$（$\\lambda = 1$），特解 $y^*$ 的正确设法及算出的通解是什么？",
+      "options": [
+        "A. 设 $y^* = A e^x$，解得通解 $y = C_1 e^x + C_2 e^{2x} + e^x$",
+        "B. 因 $\\lambda = 1$ 是特征方程单根，必须乘 $x$ 设 $y^* = A x e^x$；代入解得 $A = -1$，通解 $y = C_1 e^x + C_2 e^{2x} - x e^x$",
+        "C. 设 $y^* = A x e^x$；代入解得 $A = 1$，通解 $y = C_1 e^x + C_2 e^{2x} + x e^x$",
+        "D. 设 $y^* = A x^2 e^x$；解得 $y = C_1 e^x + C_2 e^{2x} - \\frac{1}{2}x^2 e^x$"
+      ],
+      "answer_index": 1,
+      "explanation": "待定系数法特解设法铁律：先看右端 $\\lambda$ 是特征方程的几重根 $k$，就在多项式前乘 $x^k$！本题 $r^2 - 3r + 2 = 0$ 有单根 $r_1 = 1 = \\lambda$，故 $k = 1$，设 $y^* = A x e^x$。代入左端：$y^{*'} = A(1+x)e^x,\\ y^{*''} = A(2+x)e^x \\implies A[(2+x) - 3(1+x) + 2x]e^x = -A e^x = e^x \\implies A = -1$，通解 $y = C_1 e^x + C_2 e^{2x} - x e^x$！"
     }
   },
   {
@@ -1657,6 +1885,18 @@
       "wrong_intuition": "考场直觉：已知 $y_1, y_2$ 是二阶非齐次线性方程的两个特解，那 $y_1 + y_2$ 一定也是非齐次方程的解；或者直接把 $C_1 y_1 + C_2 y_2$ 当成通解！",
       "accurate_conclusion": "彻底违背线性叠加原理！设线性算子 $L[y] = f(x)$：\n- $L[y_1 + y_2] = f(x) + f(x) = 2f(x) \\ne f(x)$，所以**两个非齐次解相加不是原方程的解**！\n- 只有满足**系数和等于 $1$** 的线性组合（如 $\\frac{1}{2}y_1 + \\frac{1}{2}y_2$）才是非齐次解；**系数和等于 $0$**（如 $y_2 - y_1$）才是对应齐次方程的解！",
       "mnemonic": "非齐相减得齐次，系数和一非齐解，系数和零齐次解；反推方程先读根，特解代入出右端。"
+    },
+    "concrete_problem": "已知 $y_1 = 1,\\ y_2 = e^x,\\ y_3 = e^{2x}$ 是某个二阶非齐次线性微分方程 $y'' + p(x)y' + q(x)y = f(x)$ 的三个特解。",
+    "interactive_check": {
+      "question": "关键卡点一步：由线性微分方程解的结构定理，该非齐次方程的通解应当如何规范书写？",
+      "options": [
+        "A. $y = C_1 + C_2 e^x + C_3 e^{2x}$（其中 $C_1, C_2, C_3$ 为任意常数）",
+        "B. 两个差 $y_2 - y_1 = e^x - 1$ 与 $y_3 - y_1 = e^{2x} - 1$ 是齐次方程线性无关解，故通解为 $y = 1 + C_1(e^x - 1) + C_2(e^{2x} - 1)$",
+        "C. $y = C_1(e^x - 1) + C_2(e^{2x} - 1)$（漏加非齐次特解 $1$）",
+        "D. 必须先解出 $p(x), q(x), f(x)$ 才能写出通解"
+      ],
+      "answer_index": 1,
+      "explanation": "解的结构定理必背核心：① 二阶方程通解**只能有 $2$ 个独立任意常数**（A 写了 3 个直接错！）；② 两个非齐次特解相减得到**齐次方程的解**：$e^x - 1$ 与 $e^{2x} - 1$ 线性无关，构成齐次通解 $C_1(e^x - 1) + C_2(e^{2x} - 1)$；③ **切记加上一个非齐次特解（如 $y_1 = 1$）**，即 $y = 1 + C_1(e^x - 1) + C_2(e^{2x} - 1)$（C 写出的是齐次通解，不是原非齐次方程通解！）。"
     }
   }
 ]
