@@ -24,8 +24,44 @@
     progress: 'kaoyan2027_progress_v1',
     theme: 'kaoyan2027_theme_v1',
     prefs: 'kaoyan2027_prefs_v1',
-    hiddenIds: 'hiddenIds'
+    hiddenIds: 'hiddenIds',
+    customCards: 'kaoyan2027_custom_flow_cards_v1'
   };
+
+  const SAMPLE_FLOW_CARDS = [
+    {
+      id: 'flow-demo-gauss-cap',
+      subject: '高数',
+      category: '数学一',
+      topic: '步步解锁示例 · 第二类曲面积分',
+      title: '高斯公式补面法：抛物面通量三步推演',
+      frequency: '高频大题',
+      tags: ['高斯公式', '补面法', '步步解锁'],
+      problem: '计算第二类曲面积分 $$I = \\iint_{\\Sigma} x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x + (z + x^2)\\,\\mathrm{d}x\\mathrm{d}y$$ 其中 $\\Sigma$ 为旋转抛物面 $z = 1 - x^2 - y^2\\ (z \\ge 0)$ 的**上侧**。',
+      trigger: '看到**开放曲面**且被积表达式含三项 $\\mathrm{d}y\\mathrm{d}z, \\mathrm{d}z\\mathrm{d}x, \\mathrm{d}x\\mathrm{d}y$，优先补平面封闭后套用高斯公式。',
+      steps: [
+        {
+          title: '补平面封闭并定外侧方向',
+          action: '补底面圆盘 $\\Sigma_1: z = 0\\ (x^2 + y^2 \\le 1)$，方向取**下侧**，使 $\\Sigma + \\Sigma_1$ 构成闭区域 $\\Omega$ 的完整外侧边界。',
+          rule: '高斯公式要求闭曲面**分片光滑**且整体取**外侧**（若取内侧须加负号）。',
+          result: '可合法写出 $I + I_{\\Sigma_1} = \\iiint_{\\Omega} (P\'_x + Q\'_y + R\'_z)\\,\\mathrm{d}V$。'
+        },
+        {
+          title: '计算散度与三重积分',
+          action: '对 $P = x, Q = y, R = z + x^2$ 分别求偏导并相加，再利用柱坐标算体积。',
+          rule: '$\\frac{\\partial P}{\\partial x} + \\frac{\\partial Q}{\\partial y} + \\frac{\\partial R}{\\partial z} = 1 + 1 + 1 = 3$。',
+          result: '$I + I_{\\Sigma_1} = 3\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^1 (1 - r^2)r\\,\\mathrm{d}r = \\frac{3\\pi}{2}$。'
+        },
+        {
+          title: '扣除补面通量并移项收尾',
+          action: '在 $\\Sigma_1$（$z = 0$ 下侧）上单独计算 $I_{\\Sigma_1}$，再由 $I = \\frac{3\\pi}{2} - I_{\\Sigma_1}$ 得出原积分。',
+          rule: '$z = 0$ 平面上 $\\mathrm{d}y\\mathrm{d}z = \\mathrm{d}z\\mathrm{d}x = 0$，下侧投影定号取**负号**。',
+          result: '$I_{\\Sigma_1} = -\\iint_{x^2+y^2\\le 1} x^2\\,\\mathrm{d}x\\mathrm{d}y = -\\frac{\\pi}{4}$，故 $I = \\frac{3\\pi}{2} - \\left(-\\frac{\\pi}{4}\\right) = \\frac{7\\pi}{4}$。'
+        }
+      ],
+      pitfall: '1. 在补面 $z=0$ 上千万别想当然认为整项归零——$R = z + x^2$ 代入 $z=0$ 后还留着 $x^2$！\n2. 补面 $\\Sigma_1$ 取**下侧**自带负号，移项减 $I_{\\Sigma_1}$ 时负负得正，最容易算错成 $\\frac{5\\pi}{4}$。'
+    }
+  ];
 
   const STATUS_LABELS = {
     unmastered: '未掌握',
@@ -34,6 +70,9 @@
   };
 
   const state = {
+    builtInRawCards: [],
+    builtInCards: [],
+    customRawCards: [],
     allCards: [],
     filteredCards: [],
     sourceStats: [],
@@ -46,6 +85,7 @@
     currentIndex: 0,
     currentMode: 'scaffold', // 'scaffold' | 'trap'
     scaffoldStep: 0, // 0..3
+    flowStep: 0, // 0..card.steps.length
     trapFlipped: false,
     selectedQuizOption: null,
     touchStartX: 0,
@@ -60,10 +100,12 @@
       'meta-theme-color',
       'progress-text',
       'mini-progress-fill',
+      'btn-open-import',
       'btn-drawer',
       'btn-theme',
       'subject-filters',
       'status-filters',
+      'flow-count',
       'concrete-count',
       'hidden-count',
       'btn-shuffle',
@@ -91,6 +133,19 @@
       'quiz-exp-verdict',
       'btn-quiz-retry',
       'content-quiz-explanation',
+      'flow-panel',
+      'flow-problem-wrap',
+      'content-flow-problem',
+      'flow-trigger-wrap',
+      'content-flow-trigger',
+      'flow-progress-text',
+      'flow-progress-fill',
+      'btn-flow-expand-all',
+      'btn-flow-collapse-all',
+      'flow-steps-list',
+      'flow-pitfall-box',
+      'content-flow-pitfall',
+      'btn-flow-next',
       'scaffold-panel',
       'step-track',
       'scaffold-blocks',
@@ -132,6 +187,18 @@
       'source-status',
       'btn-reset-progress',
       'btn-restore-hidden',
+      'import-modal-backdrop',
+      'import-modal',
+      'btn-close-import',
+      'btn-fill-sample',
+      'import-file-input',
+      'btn-clear-textarea',
+      'import-json-input',
+      'import-feedback',
+      'btn-confirm-import',
+      'custom-cards-count',
+      'btn-export-all',
+      'btn-clear-custom',
       'toast'
     ];
     ids.forEach((id) => {
@@ -168,11 +235,23 @@
     }
 
     try {
+      const savedCustom = localStorage.getItem(STORAGE_KEYS.customCards);
+      if (savedCustom) {
+        const parsedCustom = JSON.parse(savedCustom);
+        if (Array.isArray(parsedCustom)) {
+          state.customRawCards = parsedCustom.filter((item) => item && typeof item === 'object');
+        }
+      }
+    } catch (_) {
+      state.customRawCards = [];
+    }
+
+    try {
       const savedPrefs = localStorage.getItem(STORAGE_KEYS.prefs);
       if (savedPrefs) {
         const prefs = JSON.parse(savedPrefs);
         if (prefs.subjectFilter) state.subjectFilter = prefs.subjectFilter;
-        if (['all', 'unmastered', 'stuck', 'mastered', 'concrete', 'hidden'].includes(prefs.statusFilter)) {
+        if (['all', 'unmastered', 'stuck', 'mastered', 'flow', 'concrete', 'hidden'].includes(prefs.statusFilter)) {
           state.statusFilter = prefs.statusFilter;
         }
         if (prefs.currentMode === 'scaffold' || prefs.currentMode === 'trap') {
@@ -197,6 +276,15 @@
       localStorage.setItem(STORAGE_KEYS.hiddenIds, JSON.stringify(state.hiddenIds));
     } catch (_) {
       // ignore storage quota errors
+    }
+  }
+
+  function saveCustomCards() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.customCards, JSON.stringify(state.customRawCards));
+      return true;
+    } catch (_) {
+      return false;
     }
   }
 
@@ -269,38 +357,74 @@
       })
     );
 
-    const merged = [];
+    const builtInRaw = [];
+    const builtInNorm = [];
     const stats = [];
 
     results.forEach((result, idx) => {
       const label = DATA_SOURCES[idx].label;
       if (result.status === 'fulfilled') {
-        const validCards = result.value.cards
-          .filter((item) => item && typeof item === 'object')
-          .map((item, cardIdx) => normalizeCard(item, label, cardIdx));
-        merged.push(...validCards);
+        const rawValid = result.value.cards.filter((item) => item && typeof item === 'object');
+        const validCards = rawValid.map((item, cardIdx) => normalizeCard(item, label, cardIdx));
+        builtInRaw.push(...rawValid);
+        builtInNorm.push(...validCards);
         stats.push({ label, count: validCards.length, ok: true });
       } else {
         stats.push({ label, count: 0, ok: false });
       }
     });
 
-    state.allCards = merged;
+    state.builtInRawCards = builtInRaw;
+    state.builtInCards = builtInNorm;
     state.sourceStats = stats;
+
+    rebuildAllCards();
+    applyFilters(true);
+  }
+
+  function rebuildAllCards() {
+    const customNorm = state.customRawCards
+      .filter((item) => item && typeof item === 'object')
+      .map((item, idx) => normalizeCard(item, 'local-import', idx));
+
+    state.allCards = [...state.builtInCards, ...customNorm];
 
     // Validate stored subjectFilter still makes sense
     const knownSubjects = new Set(SUBJECT_ORDER);
-    merged.forEach((c) => knownSubjects.add(c.subject));
+    state.allCards.forEach((c) => knownSubjects.add(c.subject));
     if (!knownSubjects.has(state.subjectFilter)) {
       state.subjectFilter = '全部';
     }
 
     renderSourceStatus();
-    applyFilters(true);
+    updateCustomCardsMeta();
+  }
+
+  function inferCategory(subject, explicitCategory) {
+    if (typeof explicitCategory === 'string' && explicitCategory.trim()) {
+      return explicitCategory.trim();
+    }
+    const s = String(subject || '');
+    if (/高数|高等数学|线代|线性代数|概率|数一|数学/.test(s)) {
+      return '数学一';
+    }
+    return '408';
+  }
+
+  function joinStringOrArray(val, sep = '\n') {
+    if (typeof val === 'string') return val.trim();
+    if (Array.isArray(val)) {
+      return val
+        .map((v) => (typeof v === 'string' ? v.trim() : ''))
+        .filter(Boolean)
+        .join(sep);
+    }
+    return '';
   }
 
   function normalizeCard(raw, sourceLabel, idx) {
     const id = String(raw.id || `${sourceLabel}-${idx + 1}`);
+    const subject = raw.subject || '未分类';
     const hasScaffold = Boolean(
       raw.scaffold &&
       (raw.scaffold.trigger_features ||
@@ -332,19 +456,43 @@
           }
         : null;
 
+    // Normalize optional step-by-step flow structure (steps[] + pitfall)
+    const rawSteps = Array.isArray(raw.steps) ? raw.steps : [];
+    const steps = rawSteps
+      .filter((st) => st && typeof st === 'object')
+      .map((st) => ({
+        title: typeof st.title === 'string' ? st.title.trim() : '',
+        action: joinStringOrArray(st.action),
+        rule: joinStringOrArray(st.rule),
+        result: joinStringOrArray(st.result)
+      }))
+      .filter((st) => st.action || st.rule || st.result);
+
+    const pitfall = joinStringOrArray(raw.pitfall);
+    const problem = joinStringOrArray(raw.problem || raw.question || raw.stem || '');
+    const trigger = joinStringOrArray(
+      raw.trigger || raw.trigger_features || raw.condition || raw.triggers || ''
+    );
+
     return {
       id,
-      subject: raw.subject || '未分类',
-      category: raw.category || '408',
-      topic: raw.topic || '核心专题',
+      subject,
+      category: inferCategory(subject, raw.category),
+      topic: raw.topic || (steps.length ? '步步解锁流程' : '核心专题'),
       title: raw.title || `卡片 ${id}`,
       difficulty: Number(raw.difficulty) || 3,
-      frequency: raw.frequency || '高频考点',
-      tags: Array.isArray(raw.tags) ? raw.tags : [],
+      frequency: raw.frequency || (sourceLabel === 'local-import' ? '自定义导入' : '高频考点'),
+      tags: Array.isArray(raw.tags) ? raw.tags.map(String) : [],
       defaultMode: raw.default_mode === 'trap' ? 'trap' : 'scaffold',
+      isCustom: sourceLabel === 'local-import',
       concreteProblem,
       interactiveCheck,
       hasConcrete: Boolean(concreteProblem || interactiveCheck),
+      problem,
+      trigger,
+      steps,
+      pitfall,
+      hasSteps: steps.length > 0,
       scaffold: hasScaffold
         ? {
             trigger_features: raw.scaffold.trigger_features || '',
@@ -589,6 +737,8 @@
       const hidden = isCardHidden(card.id);
       if (state.statusFilter === 'hidden') {
         if (!hidden) return false;
+      } else if (state.statusFilter === 'flow') {
+        if (hidden || !card.hasSteps) return false;
       } else if (state.statusFilter === 'concrete') {
         if (hidden || !card.hasConcrete) return false;
       } else {
@@ -601,12 +751,19 @@
         return false;
       }
       if (query) {
+        const stepsText = card.hasSteps
+          ? card.steps.map((s) => `${s.title} ${s.action} ${s.rule} ${s.result}`).join(' ')
+          : '';
         const hay = [
           card.title,
           card.topic,
           card.subject,
           card.tags.join(' '),
           card.concreteProblem || '',
+          card.problem || '',
+          card.trigger || '',
+          card.pitfall || '',
+          stepsText,
           card.interactiveCheck ? card.interactiveCheck.question : '',
           card.scaffold ? card.scaffold.trigger_features : '',
           card.trap ? card.trap.wrong_intuition : ''
@@ -641,6 +798,7 @@
 
   function resetCardInteractionState(keepQuiz = false) {
     state.scaffoldStep = 0;
+    state.flowStep = 0;
     state.trapFlipped = false;
     if (!keepQuiz) {
       state.selectedQuizOption = null;
@@ -655,6 +813,7 @@
     let mastered = 0;
     let stuck = 0;
     let unmastered = 0;
+    let flowCount = 0;
     let concreteCount = 0;
     let hiddenCount = 0;
 
@@ -664,6 +823,7 @@
         return;
       }
       total += 1;
+      if (card.hasSteps) flowCount += 1;
       if (card.hasConcrete) concreteCount += 1;
       const st = getCardStatus(card.id);
       if (st === 'mastered') mastered += 1;
@@ -680,6 +840,9 @@
     dom['stat-stuck'].textContent = String(stuck);
     dom['stat-mastered'].textContent = String(mastered);
 
+    if (dom['flow-count']) {
+      dom['flow-count'].textContent = String(flowCount);
+    }
     if (dom['concrete-count']) {
       dom['concrete-count'].textContent = String(concreteCount);
     }
@@ -693,6 +856,7 @@
 
   function renderSubjectFilters() {
     const showOnlyHidden = state.statusFilter === 'hidden';
+    const showOnlyFlow = state.statusFilter === 'flow';
     const showOnlyConcrete = state.statusFilter === 'concrete';
     const counts = {};
     let totalCount = 0;
@@ -700,6 +864,7 @@
     state.allCards.forEach((card) => {
       const hidden = isCardHidden(card.id);
       if (showOnlyHidden ? !hidden : hidden) return;
+      if (showOnlyFlow && !card.hasSteps) return;
       if (showOnlyConcrete && !card.hasConcrete) return;
       totalCount += 1;
       counts[card.subject] = (counts[card.subject] || 0) + 1;
@@ -736,9 +901,23 @@
   }
 
   function renderSourceStatus() {
-    dom['source-status'].innerHTML = state.sourceStats
-      .map((s) => `<span class="source-pill">${escapeHtml(s.label)}: ${s.count}</span>`)
-      .join('');
+    const pills = state.sourceStats.map(
+      (s) => `<span class="source-pill">${escapeHtml(s.label)}: ${s.count}</span>`
+    );
+    if (state.customRawCards.length > 0) {
+      pills.push(`<span class="source-pill">本地导入: ${state.customRawCards.length}</span>`);
+    }
+    dom['source-status'].innerHTML = pills.join('');
+  }
+
+  function updateCustomCardsMeta() {
+    const count = state.customRawCards.length;
+    if (dom['custom-cards-count']) {
+      dom['custom-cards-count'].textContent = `已导入 ${count} 张自定义卡片`;
+    }
+    if (dom['btn-clear-custom']) {
+      dom['btn-clear-custom'].hidden = count === 0;
+    }
   }
 
   function renderConcreteSection(card) {
@@ -830,6 +1009,154 @@
     }
   }
 
+  function renderFlowPanel(card) {
+    const showProblem = Boolean(card.problem && card.problem !== card.concreteProblem);
+    if (showProblem) {
+      dom['flow-problem-wrap'].hidden = false;
+      dom['content-flow-problem'].innerHTML = renderRichContent(card.problem);
+    } else {
+      dom['flow-problem-wrap'].hidden = true;
+      dom['content-flow-problem'].innerHTML = '';
+    }
+
+    const triggerText = card.trigger || (card.scaffold ? card.scaffold.trigger_features : '');
+    if (triggerText) {
+      dom['flow-trigger-wrap'].hidden = false;
+      dom['content-flow-trigger'].innerHTML = renderRichContent(triggerText);
+    } else {
+      dom['flow-trigger-wrap'].hidden = true;
+      dom['content-flow-trigger'].innerHTML = '';
+    }
+
+    updateFlowVisibility(card, false);
+  }
+
+  function buildFlowStepHtml(step, idx) {
+    const rows = [];
+    if (step.action) {
+      rows.push(
+        `<div class="flow-row">` +
+          `<span class="flow-row-tag is-action">做什么</span>` +
+          `<div class="flow-row-body rich-content">${renderRichContent(step.action)}</div>` +
+        `</div>`
+      );
+    }
+    if (step.rule) {
+      rows.push(
+        `<div class="flow-row">` +
+          `<span class="flow-row-tag is-rule">用什么</span>` +
+          `<div class="flow-row-body rich-content">${renderRichContent(step.rule)}</div>` +
+        `</div>`
+      );
+    }
+    if (step.result) {
+      rows.push(
+        `<div class="flow-row">` +
+          `<span class="flow-row-tag is-result">得结果</span>` +
+          `<div class="flow-row-body rich-content">${renderRichContent(step.result)}</div>` +
+        `</div>`
+      );
+    }
+
+    const titleHtml = step.title
+      ? `<span class="flow-step-title">${escapeHtml(step.title)}</span>`
+      : '';
+
+    return (
+      `<section class="flow-step-card" data-flow-step="${idx + 1}">` +
+        `<div class="flow-step-head">` +
+          `<span class="flow-step-num">第 ${idx + 1} 步</span>` +
+          titleHtml +
+        `</div>` +
+        `<div class="flow-step-rows">${rows.join('')}</div>` +
+      `</section>`
+    );
+  }
+
+  function updateFlowVisibility(card, scrollToLatest) {
+    if (!card || !card.hasSteps) return;
+    const total = card.steps.length;
+    const unlocked = Math.max(0, Math.min(state.flowStep, total));
+    state.flowStep = unlocked;
+
+    const pct = total > 0 ? Math.round((unlocked / total) * 100) : 0;
+    dom['flow-progress-text'].textContent = `已解锁 ${unlocked} / ${total} 步`;
+    dom['flow-progress-fill'].style.width = `${pct}%`;
+    dom['btn-flow-expand-all'].disabled = unlocked >= total;
+    dom['btn-flow-collapse-all'].disabled = unlocked === 0;
+
+    if (unlocked === 0) {
+      dom['flow-steps-list'].innerHTML =
+        `<div class="flow-step-empty">已隐藏全部 ${total} 个推演步骤，先在脑中构思第 1 步，再点击「揭晓下一步」逐步验证。</div>`;
+    } else {
+      dom['flow-steps-list'].innerHTML = card.steps
+        .slice(0, unlocked)
+        .map((st, idx) => buildFlowStepHtml(st, idx))
+        .join('');
+    }
+
+    const allUnlocked = unlocked >= total;
+    if (allUnlocked && card.pitfall) {
+      dom['flow-pitfall-box'].hidden = false;
+      dom['content-flow-pitfall'].innerHTML = renderRichContent(card.pitfall);
+    } else {
+      dom['flow-pitfall-box'].hidden = true;
+      dom['content-flow-pitfall'].innerHTML = '';
+    }
+
+    const revealBtn = dom['btn-flow-next'];
+    revealBtn.classList.toggle('is-done', allUnlocked);
+    if (!allUnlocked) {
+      const nextStep = unlocked + 1;
+      revealBtn.textContent =
+        nextStep === total && card.pitfall
+          ? `揭晓下一步（第 ${nextStep}/${total} 步 + 易错卡点）`
+          : `揭晓下一步（第 ${nextStep} / ${total} 步）`;
+    } else {
+      revealBtn.textContent = '已全部解锁 · 点击收起重练';
+    }
+
+    if (scrollToLatest && unlocked > 0) {
+      requestAnimationFrame(() => {
+        const target =
+          allUnlocked && card.pitfall
+            ? dom['flow-pitfall-box']
+            : dom['flow-steps-list'].lastElementChild;
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+    }
+
+    updateBottomDock(card);
+  }
+
+  function revealNextFlowStep() {
+    const card = state.filteredCards[state.currentIndex];
+    if (!card || !card.hasSteps) return;
+    if (state.flowStep < card.steps.length) {
+      state.flowStep += 1;
+      updateFlowVisibility(card, true);
+    } else {
+      collapseAllFlowSteps();
+    }
+  }
+
+  function expandAllFlowSteps() {
+    const card = state.filteredCards[state.currentIndex];
+    if (!card || !card.hasSteps) return;
+    state.flowStep = card.steps.length;
+    updateFlowVisibility(card, true);
+  }
+
+  function collapseAllFlowSteps() {
+    const card = state.filteredCards[state.currentIndex];
+    if (!card || !card.hasSteps) return;
+    state.flowStep = 0;
+    updateFlowVisibility(card, false);
+    dom['card-stage'].scrollTop = 0;
+  }
+
   function renderCurrentCard() {
     const list = state.filteredCards;
 
@@ -847,6 +1174,13 @@
             : `“${state.subjectFilter}”下暂无已跳过的卡片`;
         dom['empty-desc'].textContent =
           '点击任意卡片底部的“这类题已不需要 / 彻底跳过”后，卡片会立即隐藏并归档到这里，可随时恢复。';
+      } else if (state.statusFilter === 'flow') {
+        dom['empty-title'].textContent =
+          state.subjectFilter === '全部'
+            ? '暂无「步步解锁」流程卡片'
+            : `“${state.subjectFilter}”下暂无「步步解锁」流程卡片`;
+        dom['empty-desc'].textContent =
+          '点击顶部右上角「导入」按钮粘贴包含 steps 数组的 JSON，即可立即体验步步解锁推演。';
       } else if (state.statusFilter === 'concrete') {
         dom['empty-title'].textContent =
           state.subjectFilter === '全部'
@@ -870,10 +1204,11 @@
     dom['study-card'].hidden = false;
 
     const card = list[state.currentIndex];
+    const hasPrimaryPanel = Boolean(card.hasSteps || card.scaffold);
     // Ensure mode is supported by current card
-    if (state.currentMode === 'scaffold' && !card.scaffold && card.trap) {
+    if (state.currentMode === 'scaffold' && !hasPrimaryPanel && card.trap) {
       state.currentMode = 'trap';
-    } else if (state.currentMode === 'trap' && !card.trap && card.scaffold) {
+    } else if (state.currentMode === 'trap' && !card.trap && hasPrimaryPanel) {
       state.currentMode = 'scaffold';
     }
 
@@ -883,8 +1218,11 @@
     dom['card-topic'].textContent = card.topic;
     dom['card-title'].textContent = card.title;
 
-    // Mode tabs
-    dom['mode-tab-scaffold'].disabled = !card.scaffold;
+    // Mode tabs (keep clean when card only has steps[] without trap)
+    const showModeSwitch = Boolean(hasPrimaryPanel && card.trap);
+    dom['mode-switch'].hidden = !showModeSwitch;
+    dom['mode-tab-scaffold'].textContent = card.hasSteps ? '步步解锁' : '大题脚手架';
+    dom['mode-tab-scaffold'].disabled = !hasPrimaryPanel;
     dom['mode-tab-trap'].disabled = !card.trap;
     dom['mode-tab-scaffold'].classList.toggle('is-active', state.currentMode === 'scaffold');
     dom['mode-tab-trap'].classList.toggle('is-active', state.currentMode === 'trap');
@@ -915,7 +1253,13 @@
         : '这类题已不需要，点击彻底跳过并隐藏';
     }
 
-    if (state.currentMode === 'scaffold' && card.scaffold) {
+    if (state.currentMode === 'scaffold' && card.hasSteps) {
+      dom['flow-panel'].hidden = false;
+      dom['scaffold-panel'].hidden = true;
+      dom['trap-panel'].hidden = true;
+      renderFlowPanel(card);
+    } else if (state.currentMode === 'scaffold' && card.scaffold) {
+      dom['flow-panel'].hidden = true;
       dom['scaffold-panel'].hidden = false;
       dom['trap-panel'].hidden = true;
       dom['content-step-0'].innerHTML = renderRichContent(card.scaffold.trigger_features);
@@ -924,12 +1268,17 @@
       dom['content-step-3'].innerHTML = renderRichContent(card.scaffold.stuck_steps_or_code);
       updateScaffoldVisibility(false);
     } else if (card.trap) {
+      dom['flow-panel'].hidden = true;
       dom['scaffold-panel'].hidden = true;
       dom['trap-panel'].hidden = false;
       dom['content-trap-front'].innerHTML = renderRichContent(card.trap.wrong_intuition);
       dom['content-trap-back'].innerHTML = renderRichContent(card.trap.accurate_conclusion);
       dom['content-trap-mnemonic'].innerHTML = renderRichContent(card.trap.mnemonic);
       updateTrapFlipUI();
+    } else {
+      dom['flow-panel'].hidden = true;
+      dom['scaffold-panel'].hidden = true;
+      dom['trap-panel'].hidden = true;
     }
 
     updateBottomDock(card);
@@ -1006,7 +1355,15 @@
       return;
     }
 
-    if (state.currentMode === 'scaffold') {
+    if (state.currentMode === 'scaffold' && card.hasSteps) {
+      const n = card.steps.length;
+      if (state.flowStep < n) {
+        cta.textContent = `揭晓第 ${state.flowStep + 1} / ${n} 步`;
+      } else {
+        cta.textContent = '收起重练 · 重新推演';
+        cta.classList.add('is-secondary');
+      }
+    } else if (state.currentMode === 'scaffold') {
       const labels = [
         '展开第 1 步：破题与保底',
         '展开第 2 步：起手与边界',
@@ -1039,13 +1396,15 @@
       .map((card, idx) => {
         const st = getCardStatus(card.id);
         const hiddenTag = isCardHidden(card.id) ? '已跳过 · ' : '';
+        const flowTag = card.hasSteps ? '步步解锁 · ' : '';
+        const concreteTag = !card.hasSteps && card.hasConcrete ? '含母题 · ' : '';
         const currentClass = idx === state.currentIndex ? 'is-current' : '';
         return (
           `<button type="button" class="drawer-item ${currentClass}" data-jump-index="${idx}">` +
             `<span class="status-dot dot-${st} drawer-item-dot"></span>` +
             `<span class="drawer-item-body">` +
               `<div class="drawer-item-title">${idx + 1}. ${escapeHtml(card.title)}</div>` +
-              `<div class="drawer-item-meta">${escapeHtml(card.subject)} · ${card.hasConcrete ? '含母题 · ' : ''}${hiddenTag}${escapeHtml(STATUS_LABELS[st])} · ${escapeHtml(card.frequency)}</div>` +
+              `<div class="drawer-item-meta">${escapeHtml(card.subject)} · ${flowTag}${concreteTag}${hiddenTag}${escapeHtml(STATUS_LABELS[st])} · ${escapeHtml(card.frequency)}</div>` +
             `</span>` +
           `</button>`
         );
@@ -1060,7 +1419,9 @@
     const card = state.filteredCards[state.currentIndex];
     if (!card) return;
 
-    if (state.currentMode === 'scaffold') {
+    if (state.currentMode === 'scaffold' && card.hasSteps) {
+      revealNextFlowStep();
+    } else if (state.currentMode === 'scaffold') {
       if (state.scaffoldStep < 3) {
         state.scaffoldStep += 1;
         updateScaffoldVisibility(true);
@@ -1087,7 +1448,8 @@
   function switchMode(mode) {
     const card = state.filteredCards[state.currentIndex];
     if (!card) return;
-    if (mode === 'scaffold' && !card.scaffold) return;
+    const hasPrimaryPanel = Boolean(card.hasSteps || card.scaffold);
+    if (mode === 'scaffold' && !hasPrimaryPanel) return;
     if (mode === 'trap' && !card.trap) return;
     if (state.currentMode === mode) return;
 
@@ -1146,6 +1508,7 @@
   }
 
   function openDrawer() {
+    closeImportModal();
     dom['drawer-backdrop'].hidden = false;
     dom['drawer'].classList.add('is-open');
     dom['drawer'].setAttribute('aria-hidden', 'false');
@@ -1156,6 +1519,261 @@
     dom['drawer-backdrop'].hidden = true;
     dom['drawer'].classList.remove('is-open');
     dom['drawer'].setAttribute('aria-hidden', 'true');
+  }
+
+  /* ========================================================================
+     Import Flow Cards (JSON) & Full Backup Export
+     ======================================================================== */
+  function openImportModal() {
+    closeDrawer();
+    updateCustomCardsMeta();
+    setImportFeedback('', null);
+    dom['import-modal-backdrop'].hidden = false;
+    dom['import-modal'].hidden = false;
+  }
+
+  function closeImportModal() {
+    if (!dom['import-modal'] || dom['import-modal'].hidden) return;
+    dom['import-modal-backdrop'].hidden = true;
+    dom['import-modal'].hidden = true;
+  }
+
+  function setImportFeedback(msg, type) {
+    const el = dom['import-feedback'];
+    if (!el) return;
+    if (!msg) {
+      el.hidden = true;
+      el.textContent = '';
+      el.classList.remove('is-error', 'is-success');
+      return;
+    }
+    el.hidden = false;
+    el.textContent = msg;
+    el.classList.toggle('is-error', type === 'error');
+    el.classList.toggle('is-success', type === 'success');
+  }
+
+  function validateImportedFlowCards(rawText) {
+    const trimmed = String(rawText || '').trim();
+    if (!trimmed) {
+      return { ok: false, error: '请先粘贴 JSON 内容，或点击「填入示例模板」/「选择 .json 文件」。' };
+    }
+
+    let parsed;
+    try {
+      parsed = JSON.parse(trimmed);
+    } catch (err) {
+      return { ok: false, error: `JSON 语法解析失败：${err.message}` };
+    }
+
+    // Support pasting either a JSON array [...] or a single card object {...}
+    // Also support re-importing a backup object that contains { customCards: [...] }
+    let items;
+    if (Array.isArray(parsed)) {
+      items = parsed;
+    } else if (parsed && typeof parsed === 'object' && Array.isArray(parsed.customCards)) {
+      items = parsed.customCards;
+    } else if (parsed && typeof parsed === 'object') {
+      items = [parsed];
+    } else {
+      return { ok: false, error: '根节点必须是 JSON 数组（[...]）或单张卡片对象（{...}）。' };
+    }
+
+    if (!items.length) {
+      return { ok: false, error: 'JSON 数组为空，请至少包含 1 张流程卡片。' };
+    }
+
+    const builtInIdSet = new Set(state.builtInCards.map((c) => c.id));
+    const validated = [];
+    const nowStamp = Date.now();
+
+    for (let i = 0; i < items.length; i += 1) {
+      const item = items[i];
+      const label = `第 ${i + 1} 张卡片`;
+
+      if (!item || typeof item !== 'object' || Array.isArray(item)) {
+        return { ok: false, error: `${label} 不是有效的 JSON 对象。` };
+      }
+
+      const hasTitleOrStem = Boolean(
+        (typeof item.title === 'string' && item.title.trim()) ||
+          (typeof item.problem === 'string' && item.problem.trim()) ||
+          (typeof item.concrete_problem === 'string' && item.concrete_problem.trim()) ||
+          (typeof item.question === 'string' && item.question.trim())
+      );
+      if (!hasTitleOrStem) {
+        return { ok: false, error: `${label} 缺少标题（title）或题干（problem）。` };
+      }
+
+      if (!Array.isArray(item.steps) || item.steps.length === 0) {
+        return { ok: false, error: `${label} 缺少非空的 steps 步骤数组。` };
+      }
+
+      for (let s = 0; s < item.steps.length; s += 1) {
+        const st = item.steps[s];
+        if (!st || typeof st !== 'object' || Array.isArray(st)) {
+          return { ok: false, error: `${label} 的第 ${s + 1} 步不是有效对象。` };
+        }
+        const hasStepContent = Boolean(
+          joinStringOrArray(st.action) ||
+            joinStringOrArray(st.rule) ||
+            joinStringOrArray(st.result)
+        );
+        if (!hasStepContent) {
+          return {
+            ok: false,
+            error: `${label} 的第 ${s + 1} 步缺少有效内容（至少包含 action / rule / result 之一）。`
+          };
+        }
+      }
+
+      const copy = Object.assign({}, item);
+      let resolvedId =
+        typeof copy.id === 'string' && copy.id.trim()
+          ? copy.id.trim()
+          : `custom-flow-${nowStamp}-${i + 1}`;
+      if (builtInIdSet.has(resolvedId)) {
+        resolvedId = `${resolvedId}-custom-${nowStamp}`;
+      }
+      copy.id = resolvedId;
+      validated.push(copy);
+    }
+
+    return { ok: true, cards: validated };
+  }
+
+  function handleConfirmImport() {
+    const rawText = dom['import-json-input'] ? dom['import-json-input'].value : '';
+    const check = validateImportedFlowCards(rawText);
+    if (!check.ok) {
+      setImportFeedback(check.error, 'error');
+      return;
+    }
+
+    const existingMap = new Map();
+    state.customRawCards.forEach((c, idx) => {
+      if (c && c.id) existingMap.set(String(c.id), idx);
+    });
+
+    let added = 0;
+    let updated = 0;
+    const firstImportedId = check.cards[0].id;
+
+    check.cards.forEach((cardObj) => {
+      const key = String(cardObj.id);
+      if (existingMap.has(key)) {
+        state.customRawCards[existingMap.get(key)] = cardObj;
+        updated += 1;
+      } else {
+        existingMap.set(key, state.customRawCards.length);
+        state.customRawCards.push(cardObj);
+        added += 1;
+      }
+    });
+
+    const saved = saveCustomCards();
+    if (!saved) {
+      setImportFeedback('保存到 localStorage 失败，可能超出浏览器本地存储配额。', 'error');
+      return;
+    }
+
+    rebuildAllCards();
+
+    // Switch to 'flow' view on '全部' so the newly imported step-by-step card is immediately showcased
+    state.subjectFilter = '全部';
+    state.statusFilter = 'flow';
+    state.searchQuery = '';
+    if (dom['drawer-search']) dom['drawer-search'].value = '';
+    state.isShuffled = false;
+
+    applyFilters(true);
+
+    // Jump directly to the first imported card
+    const targetIdx = state.filteredCards.findIndex((c) => c.id === firstImportedId);
+    if (targetIdx >= 0) {
+      state.currentIndex = targetIdx;
+      resetCardInteractionState();
+      renderCurrentCard();
+      renderDrawerList();
+    }
+
+    const summary = updated > 0
+      ? `成功导入：新增 ${added} 张，更新 ${updated} 张流程卡片`
+      : `成功追加导入 ${added} 张步步解锁流程卡片`;
+    setImportFeedback(summary, 'success');
+    showToast(summary);
+    closeImportModal();
+  }
+
+  function handleExportAllData() {
+    const now = new Date();
+    const pad = (n) => String(n).padStart(2, '0');
+    const stamp = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}-${pad(now.getHours())}${pad(now.getMinutes())}`;
+    const backup = {
+      schemaVersion: 2,
+      exportedAt: now.toISOString(),
+      summary: {
+        builtInCardsCount: state.builtInRawCards.length,
+        customCardsCount: state.customRawCards.length,
+        progressCount: Object.keys(state.progress).length,
+        hiddenIdsCount: state.hiddenIds.length
+      },
+      localState: {
+        progress: state.progress,
+        hiddenIds: state.hiddenIds,
+        theme: document.documentElement.getAttribute('data-theme') || 'light',
+        prefs: {
+          subjectFilter: state.subjectFilter,
+          statusFilter: state.statusFilter,
+          currentMode: state.currentMode
+        }
+      },
+      customCards: state.customRawCards,
+      builtInCards: state.builtInRawCards
+    };
+
+    const jsonStr = JSON.stringify(backup, null, 2);
+    const filename = `kaoyan2027-backup-${stamp}.json`;
+
+    try {
+      const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 2000);
+      showToast(
+        `已导出全部备份（共 ${state.builtInRawCards.length + state.customRawCards.length} 题 + 进度与跳过记录）`
+      );
+    } catch (_) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(jsonStr).then(
+          () => showToast('浏览器限制下载，已将全部备份 JSON 复制到剪贴板'),
+          () => showToast('导出失败，请检查浏览器权限')
+        );
+      } else {
+        showToast('导出失败，请检查浏览器权限');
+      }
+    }
+  }
+
+  function handleClearCustomCards() {
+    if (!state.customRawCards.length) return;
+    if (!window.confirm(`确认清空全部 ${state.customRawCards.length} 张本地导入的自定义卡片吗？（不会影响内置题库、学习进度和已跳过记录）`)) {
+      return;
+    }
+    state.customRawCards = [];
+    saveCustomCards();
+    rebuildAllCards();
+    if (state.statusFilter === 'flow') {
+      state.statusFilter = 'all';
+    }
+    applyFilters(true);
+    setImportFeedback('已清空本地导入的自定义卡片，内置题库与学习进度完整保留。', 'success');
+    showToast('已清空本地导入卡片');
   }
 
   let toastTimer = null;
@@ -1177,6 +1795,66 @@
     dom['btn-close-drawer'].addEventListener('click', closeDrawer);
     dom['drawer-backdrop'].addEventListener('click', closeDrawer);
 
+    // Import / Export Modal events
+    if (dom['btn-open-import']) {
+      dom['btn-open-import'].addEventListener('click', openImportModal);
+    }
+    if (dom['btn-close-import']) {
+      dom['btn-close-import'].addEventListener('click', closeImportModal);
+    }
+    if (dom['import-modal-backdrop']) {
+      dom['import-modal-backdrop'].addEventListener('click', closeImportModal);
+    }
+    if (dom['btn-fill-sample']) {
+      dom['btn-fill-sample'].addEventListener('click', () => {
+        dom['import-json-input'].value = JSON.stringify(SAMPLE_FLOW_CARDS, null, 2);
+        setImportFeedback('已填入带 KaTeX 公式的示例流程卡片，可直接点击下方「校验并追加导入」体验步步解锁。', 'success');
+      });
+    }
+    if (dom['btn-clear-textarea']) {
+      dom['btn-clear-textarea'].addEventListener('click', () => {
+        dom['import-json-input'].value = '';
+        setImportFeedback('', null);
+        dom['import-json-input'].focus();
+      });
+    }
+    if (dom['import-file-input']) {
+      dom['import-file-input'].addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          dom['import-json-input'].value = String(reader.result || '');
+          setImportFeedback(`已读取文件「${file.name}」，请点击「校验并追加导入」。`, 'success');
+        };
+        reader.onerror = () => {
+          setImportFeedback('读取所选文件失败，请重试或直接粘贴 JSON。', 'error');
+        };
+        reader.readAsText(file, 'utf-8');
+        e.target.value = '';
+      });
+    }
+    if (dom['btn-confirm-import']) {
+      dom['btn-confirm-import'].addEventListener('click', handleConfirmImport);
+    }
+    if (dom['btn-export-all']) {
+      dom['btn-export-all'].addEventListener('click', handleExportAllData);
+    }
+    if (dom['btn-clear-custom']) {
+      dom['btn-clear-custom'].addEventListener('click', handleClearCustomCards);
+    }
+
+    // Flow step-by-step controls
+    if (dom['btn-flow-next']) {
+      dom['btn-flow-next'].addEventListener('click', revealNextFlowStep);
+    }
+    if (dom['btn-flow-expand-all']) {
+      dom['btn-flow-expand-all'].addEventListener('click', expandAllFlowSteps);
+    }
+    if (dom['btn-flow-collapse-all']) {
+      dom['btn-flow-collapse-all'].addEventListener('click', collapseAllFlowSteps);
+    }
+
     dom['subject-filters'].addEventListener('click', (e) => {
       const btn = e.target.closest('.subject-chip');
       if (!btn) return;
@@ -1193,6 +1871,13 @@
           (c) => isCardHidden(c.id) && c.subject === state.subjectFilter
         );
         if (!hasHiddenInSubject) {
+          state.subjectFilter = '全部';
+        }
+      } else if (state.statusFilter === 'flow' && state.subjectFilter !== '全部') {
+        const hasFlowInSubject = state.allCards.some(
+          (c) => !isCardHidden(c.id) && c.hasSteps && c.subject === state.subjectFilter
+        );
+        if (!hasFlowInSubject) {
           state.subjectFilter = '全部';
         }
       } else if (state.statusFilter === 'concrete' && state.subjectFilter !== '全部') {
@@ -1365,6 +2050,10 @@
 
     // Keyboard shortcuts (Desktop convenience)
     document.addEventListener('keydown', (e) => {
+      if (dom['import-modal'] && !dom['import-modal'].hidden) {
+        if (e.key === 'Escape') closeImportModal();
+        return;
+      }
       if (e.target && ['INPUT', 'TEXTAREA'].includes(e.target.tagName)) return;
       if (dom['drawer'].classList.contains('is-open')) {
         if (e.key === 'Escape') closeDrawer();

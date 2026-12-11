@@ -41,6 +41,14 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" class="header-pill-btn" id="btn-open-import" aria-label="导入新流程卡片（JSON）与数据备份" title="导入新流程卡片（JSON）/ 导出备份">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+          <span>导入</span>
+        </button>
         <button type="button" class="icon-btn" id="btn-drawer" aria-label="打开题目目录与统计" title="题目目录与统计">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="4" y1="6" x2="20" y2="6"></line>
@@ -69,6 +77,10 @@
           <button type="button" class="status-chip" data-status="unmastered" id="filter-status-unmastered">未掌握</button>
           <button type="button" class="status-chip" data-status="stuck" id="filter-status-stuck">易卡壳</button>
           <button type="button" class="status-chip" data-status="mastered" id="filter-status-mastered">已斩杀</button>
+          <button type="button" class="status-chip status-chip-flow" data-status="flow" id="filter-status-flow">
+            <span>步步解锁</span>
+            <span class="chip-count" id="flow-count">0</span>
+          </button>
           <button type="button" class="status-chip status-chip-concrete" data-status="concrete" id="filter-status-concrete">
             <span>已含具体母题</span>
             <span class="chip-count" id="concrete-count">0</span>
@@ -152,6 +164,54 @@
             </div>
           </div>
         </section>
+
+        <!-- Mode Flow: Step-by-Step Progressive Deduction (for cards with steps[]) -->
+        <div class="mode-panel flow-panel" id="flow-panel" hidden>
+          <div class="flow-stem-box" id="flow-problem-wrap" hidden>
+            <div class="flow-box-header">
+              <span class="flow-pill">题目题干</span>
+            </div>
+            <div class="rich-content flow-stem-body" id="content-flow-problem"></div>
+          </div>
+
+          <div class="flow-trigger-box" id="flow-trigger-wrap" hidden>
+            <div class="flow-box-header">
+              <span class="flow-pill is-trigger">触发条件 / 题眼特征</span>
+            </div>
+            <div class="rich-content flow-trigger-body" id="content-flow-trigger"></div>
+          </div>
+
+          <div class="flow-toolbar">
+            <div class="flow-progress-meta">
+              <span class="flow-progress-text" id="flow-progress-text">已解锁 0 / 0 步</span>
+              <div class="flow-progress-track" aria-hidden="true">
+                <div class="flow-progress-fill" id="flow-progress-fill" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="flow-toolbar-actions">
+              <button type="button" class="flow-mini-btn" id="btn-flow-expand-all">一键展开全部</button>
+              <button type="button" class="flow-mini-btn" id="btn-flow-collapse-all">收起重练</button>
+            </div>
+          </div>
+
+          <div class="flow-steps-list" id="flow-steps-list"></div>
+
+          <div class="flow-pitfall-box" id="flow-pitfall-box" hidden>
+            <div class="flow-pitfall-header">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                <line x1="12" y1="9" x2="12" y2="13"></line>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+              <span>高频易错卡点</span>
+            </div>
+            <div class="rich-content flow-pitfall-body" id="content-flow-pitfall"></div>
+          </div>
+
+          <button type="button" class="flow-reveal-btn" id="btn-flow-next">
+            揭晓下一步
+          </button>
+        </div>
 
         <!-- Mode A: Scaffold (3-click progressive reveal) -->
         <div class="mode-panel scaffold-panel" id="scaffold-panel">
@@ -355,6 +415,66 @@
       </div>
     </div>
   </aside>
+
+  <!-- Import Flow Cards (JSON) & Export Backup Modal -->
+  <div class="modal-backdrop" id="import-modal-backdrop" hidden></div>
+  <section class="modal-dialog" id="import-modal" role="dialog" aria-modal="true" aria-labelledby="import-modal-title" hidden>
+    <div class="modal-header">
+      <div>
+        <h2 class="modal-title" id="import-modal-title">导入新流程卡片（JSON）</h2>
+        <p class="modal-sub" id="import-modal-sub">追加保存至独立本地存储，与内置题库合并，绝不覆盖旧进度与已跳过记录</p>
+      </div>
+      <button type="button" class="icon-btn" id="btn-close-import" aria-label="关闭导入弹窗">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="import-helper-row">
+        <button type="button" class="modal-chip-btn" id="btn-fill-sample">填入示例模板</button>
+        <label class="modal-chip-btn file-pick-label" for="import-file-input">
+          <span>选择 .json 文件</span>
+          <input type="file" id="import-file-input" accept=".json,application/json" hidden>
+        </label>
+        <button type="button" class="modal-chip-btn" id="btn-clear-textarea">清空输入</button>
+      </div>
+
+      <textarea
+        class="import-textarea"
+        id="import-json-input"
+        rows="9"
+        spellcheck="false"
+        placeholder='粘贴包含 steps 结构的 JSON 数组，例如：[{"subject":"高数","title":"...","problem":"...","trigger":"...","steps":[{"action":"...","rule":"...","result":"..."}],"pitfall":"..."}]'
+      ></textarea>
+
+      <div class="import-feedback" id="import-feedback" hidden></div>
+
+      <div class="modal-primary-actions">
+        <button type="button" class="modal-confirm-btn" id="btn-confirm-import">校验并追加导入</button>
+      </div>
+
+      <div class="modal-backup-section">
+        <div class="backup-meta-row">
+          <span class="backup-label">数据备份与本地导入管理</span>
+          <span class="backup-count" id="custom-cards-count">已导入 0 张自定义卡片</span>
+        </div>
+        <div class="backup-actions-row">
+          <button type="button" class="modal-secondary-btn" id="btn-export-all">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>导出全部数据（备份）</span>
+          </button>
+          <button type="button" class="modal-danger-btn" id="btn-clear-custom" hidden>清空本地导入卡片</button>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Toast feedback -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
