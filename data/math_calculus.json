@@ -35,7 +35,29 @@
       ],
       "answer_index": 3,
       "explanation": "“一投二代三定号”三步走：① 投影区域 $D_{xy}: x^2 + y^2 \\le 1$；② 代入曲面方程 $z = 1 - x^2 - y^2$；③ 定号看方向：**下侧**法向量与 $+z$ 轴成钝角（$\\cos\\gamma < 0$），必须加**负号**！转极坐标计算：$I = -\\int_0^{2\\pi}\\mathrm{d}\\theta \\int_0^1 (1 - r^2)r\\,\\mathrm{d}r = -2\\pi\\left[\\frac{1}{2} - \\frac{1}{4}\\right] = -\\frac{\\pi}{2}$。"
-    }
+    },
+    "trigger": "题干给出非封闭单值显式曲面 $z = z(x,y)$ 且指定上/下侧，被积式仅含单项 $\\mathrm{d}x\\mathrm{d}y$ 时，立刻启动“一投二代三定号”。",
+    "steps": [
+      {
+        "title": "一投定投影区域",
+        "action": "令旋转抛物面 $z = 1 - x^2 - y^2$ 与底面 $z = 0$ 相交，将 $\\Sigma$ 垂直投影到 $xOy$ 平面确定积分域 $D_{xy}$。",
+        "rule": "显式曲面单值无重叠时，直接按 $\\mathrm{d}x\\mathrm{d}y \\to D_{xy}$ 确定平面投影边界 $z(x,y) \\ge 0$。",
+        "result": "得单位圆盘投影区域 $D_{xy}: x^2 + y^2 \\le 1$，极坐标下 $0 \\le \\theta \\le 2\\pi$ 且 $0 \\le r \\le 1$。"
+      },
+      {
+        "title": "二代三定号化重积分",
+        "action": "将曲面方程 $z = 1 - x^2 - y^2$ 代入被积函数，再根据题目指定的“下侧”判断投影前的正负号。",
+        "rule": "$\\iint_\\Sigma R(x,y,z)\\,\\mathrm{d}x\\mathrm{d}y = \\pm\\iint_{D_{xy}} R(x,y,z(x,y))\\,\\mathrm{d}x\\mathrm{d}y$，下侧法向量与 $+z$ 轴成钝角（$\\cos\\gamma < 0$）取负号。",
+        "result": "化为平面二重积分 $I = -\\iint_{D_{xy}} (1 - x^2 - y^2)\\,\\mathrm{d}x\\mathrm{d}y$。"
+      },
+      {
+        "title": "极坐标收尾求值",
+        "action": "在圆盘 $D_{xy}$ 上引入极坐标 $x = r\\cos\\theta,\\; y = r\\sin\\theta$ 并带入面积微元计算定积分。",
+        "rule": "极坐标换元公式 $\\mathrm{d}x\\mathrm{d}y = r\\,\\mathrm{d}r\\mathrm{d}\\theta$，分离角度与半径两次积分。",
+        "result": "$I = -\\int_0^{2\\pi}\\mathrm{d}\\theta \\int_0^1 (1 - r^2)r\\,\\mathrm{d}r = -2\\pi\\left[\\frac{1}{2} - \\frac{1}{4}\\right] = -\\frac{\\pi}{2}$。"
+      }
+    ],
+    "pitfall": "定号只取决于指定法向量与 $+z$ 轴夹角（上侧取 $+$、下侧取 $-$），与曲面处于 $z>0$ 还是 $z<0$ 半空间毫无关系；若曲面在 $xOy$ 投影有重叠（如整球面），必须拆片分别定号。"
   },
   {
     "id": "calc-surf-02",
@@ -73,7 +95,29 @@
       ],
       "answer_index": 3,
       "explanation": "转换投影法公式：对显式曲面 $z = z(x, y)$（上侧取 $+$），有 $\\mathrm{d}y\\mathrm{d}z = -z'_x\\,\\mathrm{d}x\\mathrm{d}y$，$\\mathrm{d}z\\mathrm{d}x = -z'_y\\,\\mathrm{d}x\\mathrm{d}y$（切记公式里自带负号！）。本题 $z = 1 - x - y \\implies z'_x = -1, z'_y = -1$，负负得正全都变成 $+\\mathrm{d}x\\mathrm{d}y$！三项合一得 $\\iint_{D_{xy}} (x + y + z)\\,\\mathrm{d}x\\mathrm{d}y = \\iint_{D_{xy}} 1\\,\\mathrm{d}x\\mathrm{d}y = \\text{面积}(D_{xy}) = \\frac{1}{2}$！"
-    }
+    },
+    "trigger": "非封闭单值显式曲面 $z = z(x,y)$ 上同时出现 $\\mathrm{d}y\\mathrm{d}z$、$\\mathrm{d}z\\mathrm{d}x$、$\\mathrm{d}x\\mathrm{d}y$ 三项时，用“转换投影法（三合一）”统一投向 $xOy$ 面最快。",
+    "steps": [
+      {
+        "title": "写显式方程求偏导",
+        "action": "将第一卦限斜平面 $x + y + z = 1$ 改写为显式函数 $z(x,y)$，求出偏导数 $z'_x$ 与 $z'_y$ 及上侧法向量。",
+        "rule": "令 $F(x,y,z) = z - z(x,y) = 0$，梯度 $\\nabla F = (-z'_x, -z'_y, 1)$ 第三分量为 $+1$，天然指向曲面上侧。",
+        "result": "得 $z = 1 - x - y$，$z'_x = -1$，$z'_y = -1$，上侧法向量为 $\\mathbf{n} = (1, 1, 1)$。"
+      },
+      {
+        "title": "三元合一投向底面",
+        "action": "将 $\\mathrm{d}y\\mathrm{d}z$ 与 $\\mathrm{d}z\\mathrm{d}x$ 全部转换成 $\\mathrm{d}x\\mathrm{d}y$，并确定平面在 $xOy$ 面的投影三角形区域 $D_{xy}$。",
+        "rule": "转换投影公式（上侧取 $+$）：$\\iint_\\Sigma P\\,\\mathrm{d}y\\mathrm{d}z + Q\\,\\mathrm{d}z\\mathrm{d}x + R\\,\\mathrm{d}x\\mathrm{d}y = \\iint_{D_{xy}} (-P z'_x - Q z'_y + R)\\,\\mathrm{d}x\\mathrm{d}y$。",
+        "result": "因 $-z'_x = 1$ 且 $-z'_y = 1$，原积分化为 $\\iint_{D_{xy}} (x + y + z)\\,\\mathrm{d}x\\mathrm{d}y$，其中 $D_{xy}: x \\ge 0,\\; y \\ge 0,\\; x + y \\le 1$。"
+      },
+      {
+        "title": "代入曲面方程秒算",
+        "action": "将曲面方程 $x + y + z = 1$ 代入合并后的被积函数，直接用投影三角形面积收尾。",
+        "rule": "曲面积分在投影化简后，常数 $1$ 在 $D_{xy}$ 上的二重积分等于投影区域面积 $S(D_{xy})$。",
+        "result": "$I = \\iint_{D_{xy}} 1\\,\\mathrm{d}x\\mathrm{d}y = \\frac{1}{2} \\times 1 \\times 1 = \\frac{1}{2}$。"
+      }
+    ],
+    "pitfall": "三合一公式 $(-P z'_x - Q z'_y + R)\\,\\mathrm{d}x\\mathrm{d}y$ 中前两项自带负号，源于 $F = z - z(x,y) = 0$ 的偏导符号；切勿漏写负号，且下侧必须整体再乘 $-1$。"
   },
   {
     "id": "calc-surf-03",
@@ -111,7 +155,29 @@
       ],
       "answer_index": 1,
       "explanation": "球面 $x^2+y^2+z^2=R^2$ 外侧**单位**法向量必须除以半径 $R=2$（A 忘了单位化，C 错除以了 $R^2=4$！）：$(\\cos\\alpha,\\cos\\beta,\\cos\\gamma) = \\left(\\frac{x}{2}, \\frac{y}{2}, \\frac{z}{2}\\right)$。互化后直接把曲面方程 $x^2+y^2+z^2=4$ 代入第一类曲面积分：$\\iint_\\Sigma \\frac{4}{2}\\,\\mathrm{d}S = 2 \\cdot 4\\pi R^2 = 32\\pi$！"
-    }
+    },
+    "trigger": "球面、柱面或平面上的第二类曲面积分，当被积式与法向量点积能借曲面方程化为常数时，用“两类曲面积分互化”直接免算重积分。",
+    "steps": [
+      {
+        "title": "求球面外单位法向",
+        "action": "由球面方程 $F(x,y,z) = x^2 + y^2 + z^2 - 4 = 0$ 求外侧梯度并除以模长，得到方向余弦。",
+        "rule": "球面 $x^2 + y^2 + z^2 = R^2$ 外侧单位法向量 $\\mathbf{n}_0 = (\\cos\\alpha, \\cos\\beta, \\cos\\gamma) = \\left(\\frac{x}{R}, \\frac{y}{R}, \\frac{z}{R}\\right)$。",
+        "result": "此处半径 $R = 2$，得外侧单位法向量 $\\mathbf{n}_0 = \\left(\\frac{x}{2}, \\frac{y}{2}, \\frac{z}{2}\\right)$。"
+      },
+      {
+        "title": "互化转为第一类积分",
+        "action": "用方向余弦将 $x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x + z\\,\\mathrm{d}x\\mathrm{d}y$ 转化为对面积的第一类曲面积分。",
+        "rule": "两类互化公式 $\\iint_\\Sigma P\\,\\mathrm{d}y\\mathrm{d}z + Q\\,\\mathrm{d}z\\mathrm{d}x + R\\,\\mathrm{d}x\\mathrm{d}y = \\iint_\\Sigma (P\\cos\\alpha + Q\\cos\\beta + R\\cos\\gamma)\\,\\mathrm{d}S$。",
+        "result": "得 $I = \\iint_\\Sigma \\left(x\\cdot\\frac{x}{2} + y\\cdot\\frac{y}{2} + z\\cdot\\frac{z}{2}\\right)\\mathrm{d}S = \\iint_\\Sigma \\frac{x^2 + y^2 + z^2}{2}\\,\\mathrm{d}S$。"
+      },
+      {
+        "title": "代曲面方程套球面积",
+        "action": "在第一类曲面积分中直接代入球面方程 $x^2 + y^2 + z^2 = 4$，提出常数后乘以球面总面积。",
+        "rule": "第一类曲面积分允许直接代入曲面方程，半径 $R$ 的球表面积为 $S = 4\\pi R^2$。",
+        "result": "$I = \\iint_\\Sigma \\frac{4}{2}\\,\\mathrm{d}S = 2 \\times 4\\pi \\cdot 2^2 = 32\\pi$。"
+      }
+    ],
+    "pitfall": "球面外法向量必须除以半径 $R$ 完成单位化（绝不能忘除 $R$ 或错除 $R^2$）；若遇到锥面 $z = \\sqrt{x^2+y^2}$，其外侧（下侧）法向量第三分量为负，切勿把内外侧画反。"
   },
   {
     "id": "calc-surf-04",
@@ -149,7 +215,29 @@
       ],
       "answer_index": 2,
       "explanation": "垂直于坐标平面的柱面在该坐标面上的投影是曲线（二维面积为 $0$），因此 $\\mathrm{d}x\\mathrm{d}y = 0$，第一项直接秒杀归零！剩下 $\\iint_\\Sigma y\\,\\mathrm{d}z\\mathrm{d}x$，柱面外侧单位法向量为 $\\left(\\frac{x}{2}, \\frac{y}{2}, 0\\right)$，转第一类曲面积分得 $\\iint_\\Sigma \\frac{y^2}{2}\\,\\mathrm{d}S = \\frac{1}{2}\\int_0^3 \\mathrm{d}z \\int_0^{2\\pi} (4\\sin^2\\theta)\\cdot 2\\,\\mathrm{d}\\theta = 12\\pi$（或补上下底面用高斯公式：上下底面 $\\mathrm{d}z\\mathrm{d}x = 0$ 无贡献，直接等于 $\\iiint 1\\,\\mathrm{d}V = \\pi \\cdot 2^2 \\cdot 3 = 12\\pi$！）。"
-    }
+    },
+    "trigger": "积分曲面为母线平行坐标轴的柱面（或平行坐标面的平面）时，先用“投影退化归零”消掉垂直坐标面的微分项再算剩余项。",
+    "steps": [
+      {
+        "title": "投影退化消第一项",
+        "action": "分析圆柱侧面 $\\Sigma: x^2 + y^2 = 4\\;(0 \\le z \\le 3)$ 在 $xOy$ 平面上的投影形状，直接判定第一项的值。",
+        "rule": "圆柱面垂直于 $xOy$ 面，投影退化为面积为 $0$ 的圆周，且外法向满足 $\\cos\\gamma = 0$，故 $\\iint_\\Sigma R\\,\\mathrm{d}x\\mathrm{d}y \\equiv 0$。",
+        "result": "第一项 $\\iint_\\Sigma (x + z^2)\\,\\mathrm{d}x\\mathrm{d}y = 0$，原积分化简为 $I = \\iint_\\Sigma y\\,\\mathrm{d}z\\mathrm{d}x$。"
+      },
+      {
+        "title": "柱面单位法向转微元",
+        "action": "写出圆柱侧面 $x^2 + y^2 = 4$ 的外侧单位法向量，将剩余的 $\\iint_\\Sigma y\\,\\mathrm{d}z\\mathrm{d}x$ 化为第一类曲面积分并用柱坐标参数化。",
+        "rule": "圆柱侧面外单位法向量 $\\mathbf{n}_0 = \\left(\\frac{x}{R}, \\frac{y}{R}, 0\\right) = (\\cos\\theta, \\sin\\theta, 0)$，侧面积微元 $\\mathrm{d}S = R\\,\\mathrm{d}\\theta\\mathrm{d}z$。",
+        "result": "$y\\,\\mathrm{d}z\\mathrm{d}x = y\\cos\\beta\\,\\mathrm{d}S = \\frac{y^2}{2}\\,\\mathrm{d}S$，代入 $y = 2\\sin\\theta,\\; R = 2$ 得 $I = \\int_0^3 \\mathrm{d}z \\int_0^{2\\pi} 2\\sin^2\\theta \\cdot 2\\,\\mathrm{d}\\theta$。"
+      },
+      {
+        "title": "定积分或封盖法收尾",
+        "action": "计算柱坐标下的二重定积分（并用补上下底盖的高斯公式交叉验算）。",
+        "rule": "$\\int_0^{2\\pi} \\sin^2\\theta\\,\\mathrm{d}\\theta = \\pi$；交叉验证时上下底面 $\\mathrm{d}z\\mathrm{d}x = 0$，故 $I = \\iiint_\\Omega 1\\,\\mathrm{d}V = \\pi R^2 h$。",
+        "result": "$I = 3 \\times 4 \\times \\pi = 12\\pi$，与高斯公式 $\\pi \\cdot 2^2 \\cdot 3 = 12\\pi$ 完全一致。"
+      }
+    ],
+    "pitfall": "切勿混淆两类积分：平面 $z=0$ 上第二类微元 $\\mathrm{d}y\\mathrm{d}z = \\mathrm{d}z\\mathrm{d}x = 0$，但第一类微元 $\\mathrm{d}S = \\mathrm{d}x\\mathrm{d}y \\ne 0$；圆柱侧面在 $xOy$ 面投影面积为 $0$，无需分片投影。"
   },
   {
     "id": "calc-surf-05",
@@ -187,7 +275,29 @@
       ],
       "answer_index": 0,
       "explanation": "考研数一超级高频坑！球面外侧上半球 $\\cos\\gamma > 0$（取 $+$）、下半球 $\\cos\\gamma < 0$（取 $-$），投影定号自带一个**奇因子**！因此对 $\\mathrm{d}x\\mathrm{d}y$ 关于 $z$ 的对称性完全反转成**“偶零奇倍”**：$z^2$（偶）在上下半球正负抵消，$I_2 = 0$；$z$（奇）与负号相乘正正叠加，$I_1 = 2\\iint_{\\Sigma_{\\text{上}}} z\\,\\mathrm{d}x\\mathrm{d}y = \\iiint_\\Omega 1\\,\\mathrm{d}V = \\frac{4}{3}\\pi$！"
-    }
+    },
+    "trigger": "闭曲面或开曲面关于坐标面对称且上下（左右/前后）同取外侧或内侧时，必须检查第二类曲面积分的法向反号对称性。",
+    "steps": [
+      {
+        "title": "判法向方向余弦奇偶",
+        "action": "把 $I_1, I_2$ 的微元 $\\mathrm{d}x\\mathrm{d}y$ 改写成 $\\cos\\gamma\\,\\mathrm{d}S$，分析球面外侧 $\\cos\\gamma$ 关于对称变量 $z$ 的奇偶性。",
+        "rule": "单位球面外侧 $\\cos\\gamma = z$，上半球 $\\cos\\gamma > 0$、下半球 $\\cos\\gamma < 0$，故 $\\cos\\gamma$ 是关于 $z$ 的奇函数。",
+        "result": "转化成第一类积分后，$I_1 = \\iint_\\Sigma (z\\cos\\gamma)\\,\\mathrm{d}S$，$I_2 = \\iint_\\Sigma (z^2\\cos\\gamma)\\,\\mathrm{d}S$。"
+      },
+      {
+        "title": "偶零奇倍秒判两积分",
+        "action": "把被积函数与奇因子 $\\cos\\gamma$ 相乘后，整体套用第一类曲面积分的“奇零偶倍”规则判断 $I_1$ 与 $I_2$。",
+        "rule": "对关于 $xOy$ 对称且同取外侧的曲面，$\\iint_\\Sigma R(x,y,z)\\,\\mathrm{d}x\\mathrm{d}y$ 关于 $z$ 呈“偶零奇倍”。",
+        "result": "$z^2\\cos\\gamma$ 关于 $z$ 为奇函数，故 $I_2 = 0$；$z\\cos\\gamma$ 关于 $z$ 为偶函数，故 $I_1 = 2\\iint_{\\Sigma_{\\text{上}}} z\\,\\mathrm{d}x\\mathrm{d}y$。"
+      },
+      {
+        "title": "算倍项并高斯交叉验",
+        "action": "用投影法计算 $2\\iint_{\\Sigma_{\\text{上}}} z\\,\\mathrm{d}x\\mathrm{d}y$，并用高斯公式验证结果防止符号失误。",
+        "rule": "上半球面 $z = \\sqrt{1-x^2-y^2}$ 投影为 $D: x^2+y^2\\le 1$；高斯公式给出 $\\oiint_\\Sigma z\\,\\mathrm{d}x\\mathrm{d}y = \\iiint_\\Omega 1\\,\\mathrm{d}V$。",
+        "result": "$I_1 = 2\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^1 \\sqrt{1-r^2}\\,r\\,\\mathrm{d}r = \\frac{4}{3}\\pi$，与单位球体积 $\\frac{4}{3}\\pi$ 吻合。"
+      }
+    ],
+    "pitfall": "切忌把第一类的“奇零偶倍”直接套到第二类 $\\mathrm{d}x\\mathrm{d}y$ 上！对关于 $xOy$ 对称的闭曲面外侧，同向微元 $\\mathrm{d}x\\mathrm{d}y$ 关于 $z$ 是“偶零奇倍”，非同向微元 $\\mathrm{d}y\\mathrm{d}z,\\; \\mathrm{d}z\\mathrm{d}x$ 关于 $z$ 才是“奇零偶倍”。"
   },
   {
     "id": "calc-surf-06",
@@ -225,7 +335,29 @@
       ],
       "answer_index": 3,
       "explanation": "高斯公式默认闭曲面取**外侧**，本题明确指定**内侧**，起手第一行必须写负号！散度 $P'_x + Q'_y + R'_z = 3x^2 + 3y^2 + 3z^2 = 3r^2$，球坐标下 $\\mathrm{d}V = r^2\\sin\\varphi\\,\\mathrm{d}r\\mathrm{d}\\varphi\\mathrm{d}\\theta$，故 $I = -3 \\int_0^{2\\pi}\\mathrm{d}\\theta \\int_0^\\pi \\sin\\varphi\\,\\mathrm{d}\\varphi \\int_0^1 r^4\\,\\mathrm{d}r = -3 \\cdot 4\\pi \\cdot \\frac{1}{5} = -\\frac{12\\pi}{5}$。"
-    }
+    },
+    "trigger": "封闭曲面光滑（或分片光滑）且被积函数在围成区域内无奇点时，直接用高斯公式降为三重积分，并第一时间圈出内侧或外侧。",
+    "steps": [
+      {
+        "title": "核对条件与内侧定号",
+        "action": "检验 $P = x^3,\\; Q = y^3,\\; R = z^3$ 在闭球体 $\\Omega: x^2 + y^2 + z^2 \\le 1$ 内的光滑性，并锁定题目指定的“内侧”方向。",
+        "rule": "高斯公式 $\\oiint_\\Sigma P\\,\\mathrm{d}y\\mathrm{d}z + Q\\,\\mathrm{d}z\\mathrm{d}x + R\\,\\mathrm{d}x\\mathrm{d}y = \\pm\\iiint_\\Omega (P'_x + Q'_y + R'_z)\\,\\mathrm{d}V$，外侧取 $+$，内侧必须取 $-$。",
+        "result": "$P, Q, R$ 处处光滑无奇点，因 $\\Sigma$ 取内侧，起手确定整体带负号。"
+      },
+      {
+        "title": "按微元求散度化重积",
+        "action": "分别对 $\\mathrm{d}y\\mathrm{d}z,\\; \\mathrm{d}z\\mathrm{d}x,\\; \\mathrm{d}x\\mathrm{d}y$ 对应系数求关于 $x, y, z$ 的偏导并相加。",
+        "rule": "缺哪个变量就对哪个变量求偏导：$P'_x = 3x^2,\\; Q'_y = 3y^2,\\; R'_z = 3z^2$。",
+        "result": "原积分化为 $I = -\\iiint_\\Omega 3(x^2 + y^2 + z^2)\\,\\mathrm{d}V$。"
+      },
+      {
+        "title": "球坐标计算三重积分",
+        "action": "在单位球 $\\Omega$ 上采用球面坐标，令 $x^2 + y^2 + z^2 = r^2$ 分离变量求解。",
+        "rule": "球坐标体积微元 $\\mathrm{d}V = r^2\\sin\\varphi\\,\\mathrm{d}r\\mathrm{d}\\varphi\\mathrm{d}\\theta$，整球限为 $\\theta\\in[0,2\\pi],\\; \\varphi\\in[0,\\pi],\\; r\\in[0,1]$。",
+        "result": "$I = -3\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^\\pi\\sin\\varphi\\,\\mathrm{d}\\varphi\\int_0^1 r^4\\,\\mathrm{d}r = -3 \\cdot 4\\pi \\cdot \\frac{1}{5} = -\\frac{12\\pi}{5}$。"
+      }
+    ],
+    "pitfall": "两大考场失分点：一是漏看题干末尾的“内侧”二字少写负号；二是被积项顺序被打乱（如 $x\\,\\mathrm{d}x\\mathrm{d}y$）时习惯性乱求偏导，必须死盯“微分项缺哪个字母就对谁求导”。"
   },
   {
     "id": "calc-surf-07",
@@ -263,7 +395,29 @@
       ],
       "answer_index": 0,
       "explanation": "补面法防错三步：① 补底面 $\\Sigma_1: z=0\\ (x^2+y^2\\le 1)$ 取**下侧**，使 $\\Sigma + \\Sigma_1$ 成为封闭外表面；② 高斯公式：$I + I_{\\Sigma_1} = \\iiint_\\Omega (1+1+1)\\,\\mathrm{d}V = 3 \\cdot \\frac{\\pi}{2} = \\frac{3\\pi}{2}$；③ 算补面千万别想当然以为 $z=0$ 整项就为 $0$！$\\mathrm{d}x\\mathrm{d}y$ 前面的系数是 $z + x^2 = x^2$，且取下侧带负号，故 $I_{\\Sigma_1} = -\\iint_{x^2+y^2\\le 1} x^2\\,\\mathrm{d}\\sigma = -\\frac{\\pi}{4}$；④ 移项 $I = \\frac{3\\pi}{2} - (-\\frac{\\pi}{4}) = \\frac{7\\pi}{4}$！"
-    }
+    },
+    "trigger": "开放的碗状或帽状曲面（如抛物面、半球面）上积分含三项且散度简洁时，补坐标平面封闭后用高斯公式再减去补面积分。",
+    "steps": [
+      {
+        "title": "补底面并定外侧方向",
+        "action": "为上侧旋转抛物面 $\\Sigma: z = 1 - x^2 - y^2\\;(z \\ge 0)$ 补平底面 $\\Sigma_1: z = 0\\;(x^2 + y^2 \\le 1)$，确定 $\\Sigma_1$ 的侧向使拼合体取统一外侧。",
+        "rule": "拼成封闭区域 $\\Omega$ 的外边界时，底部封盖法向量须朝下（即取下侧），列出 $I + I_{\\Sigma_1} = \\iiint_\\Omega (P'_x + Q'_y + R'_z)\\,\\mathrm{d}V$。",
+        "result": "补 $\\Sigma_1$ 取下侧，散度 $P'_x + Q'_y + R'_z = 1 + 1 + 1 = 3$，得 $I + I_{\\Sigma_1} = 3V(\\Omega)$。"
+      },
+      {
+        "title": "算封闭立体高斯重积",
+        "action": "利用先二后一截面法或柱坐标计算旋转抛物面体 $\\Omega$ 的体积 $V(\\Omega)$，得到高斯三重积分值。",
+        "rule": "水平截面圆半径满足 $x^2 + y^2 \\le 1 - z$，面积 $S(z) = \\pi(1 - z)$，积分区间 $z \\in [0, 1]$。",
+        "result": "$V(\\Omega) = \\int_0^1 \\pi(1 - z)\\,\\mathrm{d}z = \\frac{\\pi}{2}$，故高斯总积分 $I + I_{\\Sigma_1} = 3 \\cdot \\frac{\\pi}{2} = \\frac{3\\pi}{2}$。"
+      },
+      {
+        "title": "单独算补面再移项",
+        "action": "在底面 $\\Sigma_1: z = 0$（下侧）上消去 $\\mathrm{d}y\\mathrm{d}z$ 和 $\\mathrm{d}z\\mathrm{d}x$，带负号算出 $I_{\\Sigma_1}$ 后移项求 $I$。",
+        "rule": "$z = 0$ 下侧上 $I_{\\Sigma_1} = -\\iint_{x^2+y^2\\le 1} R(x,y,0)\\,\\mathrm{d}x\\mathrm{d}y$，且 $R(x,y,0) = x^2$；由对称性 $\\iint_D x^2\\,\\mathrm{d}\\sigma = \\frac{1}{2}\\iint_D r^2\\,\\mathrm{d}\\sigma$。",
+        "result": "$I_{\\Sigma_1} = -\\frac{1}{2}\\int_0^{2\\pi}\\mathrm{d}\\theta\\int_0^1 r^3\\,\\mathrm{d}r = -\\frac{\\pi}{4}$，移项得 $I = \\frac{3\\pi}{2} - \\left(-\\frac{\\pi}{4}\\right) = \\frac{7\\pi}{4}$。"
+      }
+    ],
+    "pitfall": "补面 $z = 0$ 上千万别惯性以为整项归零，须把 $z = 0$ 代入 $R(x,y,z)$ 验算；同时牢记“下侧自带负号”与“移项减补面”形成双重负号，漏写一个就会算差两倍补面值。"
   },
   {
     "id": "calc-surf-08",
@@ -301,7 +455,29 @@
       ],
       "answer_index": 3,
       "explanation": "孤立奇点“挖洞法”核心套路：① 在除去原点的区域内验证散度 $P'_x + Q'_y + R'_z = 0$；② 绝不能直接对含原点的区域用高斯得出 $0$！在内部挖去充分小的同心球面 $\\Sigma_\\varepsilon$（半径 $\\varepsilon$，取**内侧**构成空心壳外边界）；③ 由高斯公式 $I + I_{\\Sigma_\\varepsilon(\\text{内})} = 0 \\implies I = I_{\\Sigma_\\varepsilon(\\text{外})}$；④ 在 $\\Sigma_\\varepsilon$ 上把分母代成常数 $\\varepsilon^3$，再用高斯得 $\\frac{1}{\\varepsilon^3} \\cdot 3 \\cdot \\frac{4}{3}\\pi\\varepsilon^3 = 4\\pi$（与外围封闭曲面的形状完全无关！）。"
-    }
+    },
+    "trigger": "包围原点（或定点）的丑陋闭曲面上，分母含 $r^3 = (x^2+y^2+z^2)^{3/2}$ 且非奇点处散度为 $0$ 时，立刻用“挖小球 + 二次高斯”破局。",
+    "steps": [
+      {
+        "title": "先验非原点处散度",
+        "action": "在除去奇点 $(0,0,0)$ 的区域内，计算被积向量场 $\\mathbf{F} = \\frac{(x,y,z)}{r^3}$ 的散度。",
+        "rule": "令 $r = \\sqrt{x^2+y^2+z^2}$，由商的求导法则得 $\\frac{\\partial}{\\partial x}\\left(\\frac{x}{r^3}\\right) = \\frac{r^2 - 3x^2}{r^5}$，其余两项同理。",
+        "result": "$P'_x + Q'_y + R'_z = \\frac{3r^2 - 3(x^2+y^2+z^2)}{r^5} = 0$（$(x,y,z) \\ne (0,0,0)$）。"
+      },
+      {
+        "title": "挖同心小球转积分面",
+        "action": "在椭球面 $\\Sigma$ 内部作充分小的同心球面 $\\Sigma_\\varepsilon: x^2 + y^2 + z^2 = \\varepsilon^2$ 取内侧，对空心壳 $\\Omega_1$ 用高斯公式。",
+        "rule": "复连通域高斯公式：$\\oiint_\\Sigma + \\oiint_{\\Sigma_\\varepsilon(\\text{内})} = \\iiint_{\\Omega_1} 0\\,\\mathrm{d}V = 0$，移项并反号转为外侧 $\\Sigma_\\varepsilon(\\text{外})$。",
+        "result": "得 $I = -\\oiint_{\\Sigma_\\varepsilon(\\text{内})} = \\oiint_{\\Sigma_\\varepsilon(\\text{外})} \\frac{x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x + z\\,\\mathrm{d}x\\mathrm{d}y}{(x^2+y^2+z^2)^{3/2}}$。"
+      },
+      {
+        "title": "提常数分母二次高斯",
+        "action": "在小球面 $\\Sigma_\\varepsilon$ 上将分母 $(x^2+y^2+z^2)^{3/2}$ 替换为常数 $\\varepsilon^3$ 提到积分号外，再对光滑分子套用高斯公式。",
+        "rule": "此时分子 $x, y, z$ 在实心球 $B_\\varepsilon$ 内无奇点且散度为 $1 + 1 + 1 = 3$，球体积 $V(B_\\varepsilon) = \\frac{4}{3}\\pi\\varepsilon^3$。",
+        "result": "$I = \\frac{1}{\\varepsilon^3}\\iiint_{B_\\varepsilon} 3\\,\\mathrm{d}V = \\frac{3}{\\varepsilon^3}\\cdot\\frac{4}{3}\\pi\\varepsilon^3 = 4\\pi$（与外围椭球形状无关）。"
+      }
+    ],
+    "pitfall": "绝不能因除原点外散度为 $0$ 就直接写原积分为 $0$（原点为奇点破坏了高斯公式条件）；反之，若奇点严格落在闭曲面 $\\Sigma$ 的外部，则无需挖洞，直接用高斯公式得 $0$。"
   },
   {
     "id": "calc-surf-09",
@@ -339,7 +515,29 @@
       ],
       "answer_index": 3,
       "explanation": "奇点在补面边界上的“补面+挖洞”双联套路：① 补圆环面 $D_\\varepsilon: \\varepsilon^2 \\le x^2+y^2 \\le 1,\\ z=0$（下侧），其上 $z=0$ 且 $\\mathrm{d}y\\mathrm{d}z=\\mathrm{d}z\\mathrm{d}x=0$，故 $I_{D_\\varepsilon} = 0$；② 挖去半径 $\\varepsilon$ 的**上半球面** $\\Sigma_\\varepsilon$（下侧），使 $\\Sigma + D_\\varepsilon + \\Sigma_\\varepsilon$ 围成不含原点的闭区域；③ 由高斯得 $I = I_{\\Sigma_\\varepsilon(\\text{上})} = \\frac{1}{\\varepsilon^3}\\iint_{\\Sigma_\\varepsilon} \\varepsilon\\,\\mathrm{d}S = \\frac{1}{\\varepsilon^2} \\cdot 2\\pi\\varepsilon^2 = 2\\pi$！"
-    }
+    },
+    "trigger": "开放上半曲面结合原点奇点，且奇点恰好落在预备补的底平面 $z = 0$ 上时，采用“补环形底面 + 挖上半小球面”双联封口。",
+    "steps": [
+      {
+        "title": "补环面并挖上半小球",
+        "action": "以原点为中心作半径 $\\varepsilon < 1$ 的上半小球面 $\\Sigma_\\varepsilon$（下侧），并补环形底面 $D_\\varepsilon: \\varepsilon^2 \\le x^2+y^2 \\le 1,\\; z = 0$（下侧）。",
+        "rule": "三片曲面 $\\Sigma + D_\\varepsilon + \\Sigma_\\varepsilon(\\text{下})$ 围成不含奇点的闭区域 $\\Omega_\\varepsilon$，外侧满足高斯公式且区域内散度为 $0$。",
+        "result": "建立复连通域高斯等式 $I + I_{D_\\varepsilon} + I_{\\Sigma_\\varepsilon(\\text{下})} = \\iiint_{\\Omega_\\varepsilon} 0\\,\\mathrm{d}V = 0$。"
+      },
+      {
+        "title": "算环底面并翻转半球",
+        "action": "在环形底面 $D_\\varepsilon: z = 0$ 上消项求 $I_{D_\\varepsilon}$，随后移项把下侧小半球转化为上侧小半球积分。",
+        "rule": "$z = 0$ 上 $\\mathrm{d}y\\mathrm{d}z = \\mathrm{d}z\\mathrm{d}x = 0$ 且 $R = \\frac{z}{r^3} = 0$，故 $I_{D_\\varepsilon} = 0$；定向反向抵消负号 $-I_{\\Sigma_\\varepsilon(\\text{下})} = I_{\\Sigma_\\varepsilon(\\text{上})}$。",
+        "result": "得 $I = \\iint_{\\Sigma_\\varepsilon(\\text{上})} \\frac{x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x + z\\,\\mathrm{d}x\\mathrm{d}y}{\\varepsilon^3}$。"
+      },
+      {
+        "title": "互化或补小盘算半球",
+        "action": "对半径 $\\varepsilon$ 的上侧半球面 $\\Sigma_\\varepsilon$ 用方向余弦互化（或补小圆盘 $z=0$ 后二次高斯）求出通量。",
+        "rule": "半球外单位法向量 $\\mathbf{n}_0 = \\frac{1}{\\varepsilon}(x,y,z)$，则 $x\\cos\\alpha + y\\cos\\beta + z\\cos\\gamma = \\varepsilon$，半球表面积 $S = 2\\pi\\varepsilon^2$。",
+        "result": "$I = \\frac{1}{\\varepsilon^3}\\iint_{\\Sigma_\\varepsilon} \\varepsilon\\,\\mathrm{d}S = \\frac{1}{\\varepsilon^2} \\cdot 2\\pi\\varepsilon^2 = 2\\pi$。"
+      }
+    ],
+    "pitfall": "对开放的上半小球面 $\\Sigma_\\varepsilon(\\text{上})$ 使用二次高斯公式前，必须检查补上的小圆盘 $z=0$ 上积分是否为 $0$；若 $R$ 不含因子 $z$，小圆盘积分不为 $0$，改用方向余弦转第一类更稳妥。"
   },
   {
     "id": "calc-surf-10",
@@ -377,7 +575,29 @@
       ],
       "answer_index": 3,
       "explanation": "椭球型奇点秒杀秘诀：在除去原点处直接求散度恒为 $0$！若傻傻挖小球，分母依然含变量算不出；正确破局是**按分母形状挖同心小椭球 $x^2 + 4y^2 + 9z^2 = \\varepsilon^2$**，把分母变成常数 $\\varepsilon^3$ 提出，剩下的就是椭球外侧通量 $= 3 \\cdot V_{\\text{椭球}} = 3 \\cdot \\frac{4}{3}\\pi \\left(\\varepsilon \\cdot \\frac{\\varepsilon}{2} \\cdot \\frac{\\varepsilon}{3}\\right) = \\frac{2}{3}\\pi\\varepsilon^3$，约去 $\\varepsilon^3$ 得 $\\frac{2\\pi}{3}$（速记公式 $\\frac{4\\pi}{\\sqrt{abc}} = \\frac{4\\pi}{\\sqrt{1\\cdot 4\\cdot 9}} = \\frac{2\\pi}{3}$）！"
-    }
+    },
+    "trigger": "包围原点的闭曲面上，奇点分母为带系数的二次型 $(ax^2 + by^2 + cz^2)^{3/2}$ 时，按分母形状“挖同心小椭球”即可把分母变成常数。",
+    "steps": [
+      {
+        "title": "验算二次型分母散度",
+        "action": "设 $u = x^2 + 4y^2 + 9z^2$，验证在除原点外的区域内向量场 $\\frac{(x,y,z)}{u^{3/2}}$ 的散度恒为零。",
+        "rule": "$\\frac{\\partial}{\\partial x}\\left(\\frac{x}{u^{3/2}}\\right) = \\frac{u - 3x^2}{u^{5/2}}$，同理 $y, z$ 项分子分别为 $u - 12y^2$ 与 $u - 27z^2$。",
+        "result": "三项相加得 $P'_x + Q'_y + R'_z = \\frac{3u - 3(x^2 + 4y^2 + 9z^2)}{u^{5/2}} = 0$。"
+      },
+      {
+        "title": "按分母形状挖小椭球",
+        "action": "在球面 $x^2 + y^2 + z^2 = 4$ 内部作同心小椭球面 $\\Sigma_\\varepsilon: x^2 + 4y^2 + 9z^2 = \\varepsilon^2$（取内侧），利用复连通域高斯转移积分。",
+        "rule": "将椭球方程化标准式 $\\frac{x^2}{\\varepsilon^2} + \\frac{y^2}{(\\varepsilon/2)^2} + \\frac{z^2}{(\\varepsilon/3)^2} = 1$，三半轴为 $A = \\varepsilon,\\; B = \\frac{\\varepsilon}{2},\\; C = \\frac{\\varepsilon}{3}$。",
+        "result": "由高斯公式得 $I = \\oiint_{\\Sigma_\\varepsilon(\\text{外})} \\frac{x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x + z\\,\\mathrm{d}x\\mathrm{d}y}{\\varepsilon^3}$。"
+      },
+      {
+        "title": "二次高斯套椭球体积",
+        "action": "把常数 $\\frac{1}{\\varepsilon^3}$ 提出积分号外，对无奇点的分子在小椭球体 $\\Omega_\\varepsilon$ 上再次套用高斯公式。",
+        "rule": "分子散度为 $1 + 1 + 1 = 3$，椭球体积公式 $V(\\Omega_\\varepsilon) = \\frac{4}{3}\\pi ABC$。",
+        "result": "$I = \\frac{3}{\\varepsilon^3}\\cdot\\frac{4}{3}\\pi\\left(\\varepsilon \\cdot \\frac{\\varepsilon}{2} \\cdot \\frac{\\varepsilon}{3}\\right) = \\frac{2\\pi}{3}$（与速记式 $\\frac{4\\pi}{\\sqrt{1\\cdot 4\\cdot 9}} = \\frac{2\\pi}{3}$ 一致）。"
+      }
+    ],
+    "pitfall": "切忌习惯性挖小球 $x^2+y^2+z^2=\\varepsilon^2$ 导致分母无法化成常数；同时务必把 $ax^2=\\varepsilon^2$ 写成 $\\frac{x^2}{(\\varepsilon/\\sqrt{a})^2}=1$，半轴长是 $\\frac{\\varepsilon}{\\sqrt{a}}$ 而非 $\\frac{\\varepsilon}{a}$。"
   },
   {
     "id": "calc-surf-11",
@@ -415,7 +635,29 @@
       ],
       "answer_index": 3,
       "explanation": "当奇点是整条 $z$ 轴时，挖小球根本包不住 $z$ 轴上的其余奇点！必须挖一个贯穿正方体上下底面的**细圆柱侧面** $x^2+y^2=\\varepsilon^2,\\ -1\\le z\\le 1$（正方体上下底面挖掉小圆后的剩余平面上 $\\mathrm{d}y\\mathrm{d}z=\\mathrm{d}z\\mathrm{d}x=0$ 无贡献）。在 $\\Sigma_\\varepsilon$ 外侧将分母 $x^2+y^2$ 代为 $\\varepsilon^2$ 提出，由高斯得 $I = \\frac{1}{\\varepsilon^2}\\iiint_{V_\\varepsilon} (1 + 1)\\,\\mathrm{d}V = \\frac{2}{\\varepsilon^2} \\cdot \\pi\\varepsilon^2 \\cdot (1 - (-1)) = 4\\pi$！"
-    }
+    },
+    "trigger": "三维闭曲面上的分母仅含 $x^2 + y^2$ 导致整条 $z$ 轴都是奇点时，点奇点小球包不住，必须沿 $z$ 轴“挖贯穿细圆柱”。",
+    "steps": [
+      {
+        "title": "验二维散度锁定奇线",
+        "action": "识别分母 $x^2 + y^2 = 0$ 在三维空间对应整条 $z$ 轴，并检验 $z$ 轴外区域上被积式的散度。",
+        "rule": "$\\frac{\\partial}{\\partial x}\\left(\\frac{x}{x^2+y^2}\\right) = \\frac{y^2 - x^2}{(x^2+y^2)^2}$，$\\frac{\\partial}{\\partial y}\\left(\\frac{y}{x^2+y^2}\\right) = \\frac{x^2 - y^2}{(x^2+y^2)^2}$，且 $R = 0$。",
+        "result": "当 $x^2 + y^2 > 0$ 时散度 $P'_x + Q'_y + R'_z = 0$，奇点集合为贯穿正方体的线段 $x = y = 0,\\; -1 \\le z \\le 1$。"
+      },
+      {
+        "title": "挖贯穿细圆柱转积分",
+        "action": "作贯穿正方体上下底面的细圆柱侧面 $\\Sigma_\\varepsilon: x^2 + y^2 = \\varepsilon^2\\;(-1 \\le z \\le 1)$ 取内侧，对挖洞后的区域套高斯公式。",
+        "rule": "正方体上下底面 $z = \\pm 1$ 上 $\\mathrm{d}y\\mathrm{d}z = \\mathrm{d}z\\mathrm{d}x = 0$ 无贡献，复连通高斯移项得 $I = \\iint_{\\Sigma_\\varepsilon(\\text{外})}$。",
+        "result": "在 $\\Sigma_\\varepsilon$ 外侧把分母替换为常数 $\\varepsilon^2$，得 $I = \\frac{1}{\\varepsilon^2}\\iint_{\\Sigma_\\varepsilon(\\text{外})} (x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x)$。"
+      },
+      {
+        "title": "封盖二次高斯求通量",
+        "action": "给细圆柱侧面 $\\Sigma_\\varepsilon$ 补上水平小底盖（积分恒为 $0$），对细圆柱体 $V_\\varepsilon$ 再次套用高斯公式计算。",
+        "rule": "分子散度 $P'_x + Q'_y + R'_z = 1 + 1 + 0 = 2$，圆柱高 $H = 1 - (-1) = 2$，体积 $V_\\varepsilon = \\pi\\varepsilon^2 H$。",
+        "result": "$I = \\frac{1}{\\varepsilon^2}\\iiint_{V_\\varepsilon} 2\\,\\mathrm{d}V = \\frac{2}{\\varepsilon^2}\\cdot(\\pi\\varepsilon^2 \\cdot 2) = 4\\pi$。"
+      }
+    ],
+    "pitfall": "三维中 $x^2+y^2=0$ 是整条 $z$ 轴而不是单个原点，挖小球会漏掉上下两段奇点；且结果正比于曲面截取 $z$ 轴的长度 $H$（等于 $2\\pi H$），绝不是平面格林公式里的固定值 $2\\pi$。"
   },
   {
     "id": "calc-surf-12",
@@ -453,7 +695,29 @@
       ],
       "answer_index": 1,
       "explanation": "高斯公式只要求闭曲面**分片光滑**（如正方体、圆锥+圆柱组合体均直接适用！）。注意偏导别算错：$\\frac{\\partial (x^2+y)}{\\partial x} = 2x$、$\\frac{\\partial (y^2+z)}{\\partial y} = 2y$、$\\frac{\\partial (z^2+x)}{\\partial z} = 2z$（C 错把 $y,z,x$ 也当成了同变量求导多加了 $3$！）。利用轮换对称性，$I = 3\\int_0^1 2x\\,\\mathrm{d}x \\cdot 1 \\cdot 1 = 3$！"
-    }
+    },
+    "trigger": "正方体、四面体或锥柱拼合体等带棱角的闭曲面求第二类曲面积分时，直接按“分片光滑”上高斯公式，免算六个面。",
+    "steps": [
+      {
+        "title": "确认分片光滑用高斯",
+        "action": "判定由 6 个平面围成的单位正方体表面 $\\Sigma$ 是否满足高斯公式前提，明确外侧取正号。",
+        "rule": "高斯公式仅要求闭曲面分片光滑（有限条棱边与顶点面积为 $0$ 不影响成立），且 $P, Q, R$ 在 $[0,1]^3$ 一阶偏导连续。",
+        "result": "可直接套用高斯公式将 6 个平面的曲面积分合并为单个长方体三重积分。"
+      },
+      {
+        "title": "逐项求偏导防串变量",
+        "action": "对 $P = x^2 + y$、$Q = y^2 + z$、$R = z^2 + x$ 分别关于 $x, y, z$ 求偏导并相加得散度。",
+        "rule": "求 $P'_x$ 时 $y$ 视为常数导数为 $0$，同理 $Q'_y$ 中 $z$ 导数为 $0$，$R'_z$ 中 $x$ 导数为 $0$。",
+        "result": "散度 $P'_x + Q'_y + R'_z = 2x + 2y + 2z$，原积分化为 $I = \\iiint_{[0,1]^3} (2x + 2y + 2z)\\,\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z$。"
+      },
+      {
+        "title": "轮换对称秒算重积分",
+        "action": "利用积分区域 $[0,1]^3$ 对 $x, y, z$ 的完全轮换对称性合并三项，一次定积分收尾。",
+        "rule": "在对称区域 $[0,1]^3$ 上，$\\iiint 2x\\,\\mathrm{d}V = \\iiint 2y\\,\\mathrm{d}V = \\iiint 2z\\,\\mathrm{d}V$。",
+        "result": "$I = 3\\int_0^1 2x\\,\\mathrm{d}x \\int_0^1 \\mathrm{d}y \\int_0^1 \\mathrm{d}z = 3 \\times 1 \\times 1 \\times 1 = 3$。"
+      }
+    ],
+    "pitfall": "正方体有棱角仍属分片光滑，切勿傻算 6 个面；求散度时注意交叉项（如 $P = x^2 + y$ 中的 $y$）对 $x$ 的偏导为 $0$，切忌手滑多加常数项。"
   },
   {
     "id": "calc-surf-13",
@@ -491,7 +755,29 @@
       ],
       "answer_index": 3,
       "explanation": "数一压轴大题核心桥梁（格林第一公式特例）：$\\frac{\\partial u}{\\partial n} = u'_x\\cos\\alpha + u'_y\\cos\\beta + u'_z\\cos\\gamma$，乘以 $\\mathrm{d}S$ 立刻转化为第二类曲面积分，再用高斯公式得 **$\\iint_\\Sigma \\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S = \\iiint_\\Omega (u''_{xx} + u''_{yy} + u''_{zz})\\,\\mathrm{d}V$**！本题拉普拉斯算子 $\\Delta u = 2 + 4 + 6 = 12$，乘以单位球体积 $\\frac{4}{3}\\pi$ 得 $16\\pi$！"
-    }
+    },
+    "trigger": "闭曲面上出现外法向导数 $\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S$ 或 $(\\nabla u\\cdot\\mathbf{n})\\,\\mathrm{d}S$ 时，立刻识破其本质为第二类曲面积分，转高斯公式化拉普拉斯算子。",
+    "steps": [
+      {
+        "title": "法向导数转第二类",
+        "action": "将外法向方向导数 $\\frac{\\partial u}{\\partial n}$ 按梯度与外单位法向量点积展开，并与 $\\mathrm{d}S$ 结合还原成坐标微元。",
+        "rule": "$\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S = (u'_x\\cos\\alpha + u'_y\\cos\\beta + u'_z\\cos\\gamma)\\,\\mathrm{d}S = u'_x\\,\\mathrm{d}y\\mathrm{d}z + u'_y\\,\\mathrm{d}z\\mathrm{d}x + u'_z\\,\\mathrm{d}x\\mathrm{d}y$。",
+        "result": "原第一类形式转化为闭球面外侧的第二类曲面积分 $\\oiint_\\Sigma u'_x\\,\\mathrm{d}y\\mathrm{d}z + u'_y\\,\\mathrm{d}z\\mathrm{d}x + u'_z\\,\\mathrm{d}x\\mathrm{d}y$。"
+      },
+      {
+        "title": "套高斯化拉普拉斯和",
+        "action": "对已知二阶光滑函数 $u(x,y,z) = x^2 + 2y^2 + 3z^2$ 套用高斯公式，求出三个二阶纯偏导之和 $\\Delta u$。",
+        "rule": "高斯公式给出 $\\oiint_\\Sigma \\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S = \\iiint_\\Omega \\Delta u\\,\\mathrm{d}V = \\iiint_\\Omega (u''_{xx} + u''_{yy} + u''_{zz})\\,\\mathrm{d}V$。",
+        "result": "算得 $u''_{xx} = 2,\\; u''_{yy} = 4,\\; u''_{zz} = 6$，故 $\\Delta u = 2 + 4 + 6 = 12$，化为 $\\iiint_\\Omega 12\\,\\mathrm{d}V$。"
+      },
+      {
+        "title": "常数乘单位球体收尾",
+        "action": "将常数 $\\Delta u = 12$ 提到积分号外，乘以单位球体 $\\Omega: x^2 + y^2 + z^2 \\le 1$ 的体积。",
+        "rule": "半径 $R = 1$ 的球体体积为 $V(\\Omega) = \\frac{4}{3}\\pi R^3 = \\frac{4}{3}\\pi$。",
+        "result": "$I = 12 \\times \\frac{4}{3}\\pi = 16\\pi$。"
+      }
+    ],
+    "pitfall": "见到 $\\mathrm{d}S$ 切勿硬按第一类曲面展开根号；用高斯公式求 $\\Delta u$ 需确认 $u$ 在闭区域内具有二阶连续偏导数，若是乘积 $u\\frac{\\partial u}{\\partial n}\\,\\mathrm{d}S$ 则套格林第一恒等式得出 $|\\nabla u|^2 + u\\Delta u$。"
   },
   {
     "id": "calc-surf-14",
@@ -529,7 +815,29 @@
       ],
       "answer_index": 2,
       "explanation": "牢记这条救命红线：**“曲线/曲面积分上，边界方程随便代；格林/高斯公式转成重积分后，边界方程严禁代！”**做法甲在曲面积分上先代 $x^2+y^2+z^2 = 4$ 化简后再用高斯，一步秒算 $4 \\times 3 \\times \\frac{4}{3}\\pi(2^3) = 128\\pi$；若不先代而直接算散度 $5r^2$，在三重积分 $\\iiint_\\Omega 5r^2\\,\\mathrm{d}V = 5 \\cdot 4\\pi\\int_0^2 r^4\\,\\mathrm{d}r = 128\\pi$ 也完全一致，但绝不能在 $\\iiint_\\Omega$ 内把 $r^2$ 错代成 $4$！"
-    }
+    },
+    "trigger": "曲面积分被积式中出现与曲面方程吻合的因子（如球面上出现 $x^2+y^2+z^2$）时，必须严守“曲面上可代、重积分内禁代”红线。",
+    "steps": [
+      {
+        "title": "判别做法甲的合法性",
+        "action": "检验做法甲在套用高斯公式前、于整球面 $\\Sigma: x^2+y^2+z^2=4$ 上将因子替换为常数 $4$ 是否合法。",
+        "rule": "曲面积分的积分点严格位于 $\\Sigma$ 上，若替换后的新函数 $4(x,y,z)$ 在整个闭曲面一致且在球内光滑无奇点，则可先代再用高斯。",
+        "result": "做法甲完全合法：$I = 4\\oiint_\\Sigma (x\\,\\mathrm{d}y\\mathrm{d}z + y\\,\\mathrm{d}z\\mathrm{d}x + z\\,\\mathrm{d}x\\mathrm{d}y) = 4\\iiint_\\Omega 3\\,\\mathrm{d}V = 12 \\cdot \\frac{4}{3}\\pi \\cdot 2^3 = 128\\pi$。"
+      },
+      {
+        "title": "揪出做法乙的致命错",
+        "action": "审查做法乙先用高斯公式化为 $\\iiint_\\Omega 5(x^2+y^2+z^2)\\,\\mathrm{d}V$ 后再把 $x^2+y^2+z^2$ 代成 $4$ 的步骤。",
+        "rule": "进入三维三重积分 $\\iiint_\\Omega$ 后，区域内部满足 $x^2 + y^2 + z^2 \\le 4$ 而非等号成立，边界方程严禁代入被积函数。",
+        "result": "做法乙错将体内变量 $r^2$ 当成边界常数 $4$，导致算得错误值 $\\frac{640\\pi}{3}$。"
+      },
+      {
+        "title": "球坐标直接算作交叉",
+        "action": "保留做法乙第一步正确的散度 $5(x^2+y^2+z^2)$，按球坐标老实计算三重积分并与做法甲比对。",
+        "rule": "直接求散度 $\\frac{\\partial}{\\partial x}(x r^2) = r^2 + 2x^2$，三项相加得 $5r^2$，球坐标下 $\\mathrm{d}V = r^2\\sin\\varphi\\,\\mathrm{d}r\\mathrm{d}\\varphi\\mathrm{d}\\theta$。",
+        "result": "$I = 5 \\cdot 4\\pi \\int_0^2 r^4\\,\\mathrm{d}r = 20\\pi \\cdot \\frac{32}{5} = 128\\pi$，与做法甲精确一致。"
+      }
+    ],
+    "pitfall": "牢记生死红线：边界方程只能在二维曲面积分阶段代入，一旦套用高斯公式进入三维体内 $\\iiint_\\Omega$ 就严禁代入；开放曲面补面时若先代方程，必须确保补面与原面使用同一替换后的函数。"
   },
   {
     "id": "calc-surf-15",
@@ -567,7 +875,29 @@
       ],
       "answer_index": 0,
       "explanation": "三重积分选系秒杀口诀：**见球见锥上球坐标**！圆锥 $z = \\sqrt{x^2+y^2}$ 在球坐标下就是 $\\cos\\varphi = \\sin\\varphi \\implies \\varphi = \\frac{\\pi}{4}$，球面 $x^2+y^2+z^2 = 4$ 就是 $r = 2$，三个变量全部常限彻底分离！切记球坐标体积微元 $\\mathrm{d}V = r^2\\sin\\varphi\\,\\mathrm{d}r\\mathrm{d}\\varphi\\mathrm{d}\\theta$，加上 $z = r\\cos\\varphi$ 得 $r^3\\cos\\varphi\\sin\\varphi$，算得 $2\\pi \\cdot \\frac{1}{4} \\cdot 4 = 2\\pi$！"
-    }
+    },
+    "trigger": "三重积分区域由球面与圆锥面共同围成（冰激凌筒区域）且被积函数易用 $r, \\varphi$ 表示时，首选球面坐标使三变量全常限分离。",
+    "steps": [
+      {
+        "title": "球坐标方程转化定限",
+        "action": "将上半球面 $z = \\sqrt{4 - x^2 - y^2}$ 与圆锥面 $z = \\sqrt{x^2 + y^2}$ 分别改写为球坐标方程，确定 $\\theta, \\varphi, r$ 上下限。",
+        "rule": "球坐标 $x = r\\sin\\varphi\\cos\\theta,\\; y = r\\sin\\varphi\\sin\\theta,\\; z = r\\cos\\varphi$，其中 $\\varphi$ 为与 $+z$ 轴的夹角。",
+        "result": "球面化为 $r = 2$，圆锥面 $r\\cos\\varphi = r\\sin\\varphi$ 化为 $\\varphi = \\frac{\\pi}{4}$，定限为 $\\theta \\in [0, 2\\pi],\\; \\varphi \\in [0, \\frac{\\pi}{4}],\\; r \\in [0, 2]$。"
+      },
+      {
+        "title": "带入被积式与雅可比",
+        "action": "将被积函数 $z$ 与三维体积微元 $\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z$ 同步替换为球坐标表达式。",
+        "rule": "球坐标体积微元 $\\mathrm{d}V = r^2\\sin\\varphi\\,\\mathrm{d}r\\mathrm{d}\\varphi\\mathrm{d}\\theta$，切勿遗漏 $r^2\\sin\\varphi$。",
+        "result": "$z\\,\\mathrm{d}V = (r\\cos\\varphi)(r^2\\sin\\varphi\\,\\mathrm{d}r\\mathrm{d}\\varphi\\mathrm{d}\\theta) = r^3\\cos\\varphi\\sin\\varphi\\,\\mathrm{d}r\\mathrm{d}\\varphi\\mathrm{d}\\theta$。"
+      },
+      {
+        "title": "常限分离变量求最终",
+        "action": "因三个积分上下限均为常数且被积式可拆成乘积，直接拆成三个一元定积分相乘求解。",
+        "rule": "$\\int_0^{\\pi/4}\\cos\\varphi\\sin\\varphi\\,\\mathrm{d}\\varphi = \\left[\\frac{1}{2}\\sin^2\\varphi\\right]_0^{\\pi/4} = \\frac{1}{4}$，$\\int_0^2 r^3\\,\\mathrm{d}r = 4$。",
+        "result": "$I = \\left(\\int_0^{2\\pi}\\mathrm{d}\\theta\\right)\\left(\\int_0^{\\pi/4}\\cos\\varphi\\sin\\varphi\\,\\mathrm{d}\\varphi\\right)\\left(\\int_0^2 r^3\\,\\mathrm{d}r\\right) = 2\\pi \\cdot \\frac{1}{4} \\cdot 4 = 2\\pi$。"
+      }
+    ],
+    "pitfall": "球坐标极角 $\\varphi$ 是与 $+z$ 轴的夹角而非仰角（如 $z = \\sqrt{3(x^2+y^2)}$ 对应 $\\varphi = \\frac{\\pi}{6}$ 而非 $\\frac{\\pi}{3}$）；体积微元务必带 $r^2\\sin\\varphi$，绝不能漏掉 $r$ 的平方。"
   },
   {
     "id": "calc-lim-01",
@@ -605,7 +935,29 @@
       ],
       "answer_index": 2,
       "explanation": "分母为 $x^3$，遇到加减法分子必须用泰勒公式按**“上下同阶”**全部展开至 $x^3$ 项：$\\sin x - x\\cos x = \\left(x - \\frac{1}{6}x^3\\right) - \\left(x - \\frac{1}{2}x^3\\right) + o(x^3) = \\frac{1}{3}x^3 + o(x^3)$，故极限为 $\\frac{1}{3}$！直接把 $\\sin x$ 替换成 $x$ 丢掉了关键的 $-\\frac{1}{6}x^3$ 项，是考研极限最经典的失分点。"
-    }
+    },
+    "trigger": "$x \\to 0$ 的 $\\frac{0}{0}$ 型分式极限中分子含多项加减且低阶项相互抵消时，严禁直接等价无穷小替换，必须按分母阶数泰勒展开。",
+    "steps": [
+      {
+        "title": "判错并按分母定展开阶",
+        "action": "诊断将 $\\sin x$ 直接等价替换为 $x$ 导致的低阶抵消失真，并根据分母 $x^3$ 确定分子需展开到的阶数。",
+        "rule": "乘除因子可等价替换，加减项发生主部抵消时必须套用泰勒展开“上下同阶”原则，分母为 $x^3$ 则分子展至 $o(x^3)$。",
+        "result": "明确分子 $\\sin x$ 与 $x\\cos x$ 均须保留到 $x^3$ 项，不能截断在 $x$ 项。"
+      },
+      {
+        "title": "逐项麦克劳林展开相减",
+        "action": "分别写出 $\\sin x$ 到 $x^3$ 项和 $\\cos x$ 到 $x^2$ 项的展开式（乘 $x$ 后正好到 $x^3$ 项），做差合并同类项。",
+        "rule": "$\\sin x = x - \\frac{x^3}{6} + o(x^3)$，$\\cos x = 1 - \\frac{x^2}{2} + o(x^2)$。",
+        "result": "$\\sin x - x\\cos x = \\left(x - \\frac{1}{6}x^3\\right) - \\left(x - \\frac{1}{2}x^3\\right) + o(x^3) = \\frac{1}{3}x^3 + o(x^3)$。"
+      },
+      {
+        "title": "约去同阶主部得极限",
+        "action": "将合并后的分子代入原分式，分子分母同除 $x^3$ 后令 $x \\to 0$ 得出精确极限。",
+        "rule": "$\\lim_{x\\to 0}\\frac{o(x^3)}{x^3} = 0$，极限值等于最高阶有效项的系数之比。",
+        "result": "$L = \\lim_{x\\to 0}\\frac{\\frac{1}{3}x^3 + o(x^3)}{x^3} = \\frac{1}{3}$（纠正了错误替换所得的 $\\frac{1}{2}$）。"
+      }
+    ],
+    "pitfall": "加减法中若两项等价替换后系数相消（比值为 $1$），直接替换必错（会丢失高阶主部）；展开前还需确认括号内整体趋于 $0$，若趋于 $x_0 \\ne 0$ 应先令 $t = x - x_0$ 平移。"
   },
   {
     "id": "calc-lim-02",
@@ -643,7 +995,29 @@
       ],
       "answer_index": 1,
       "explanation": "$1^\\infty$ 型三步铁律：① 定型（底数 $\\frac{\\sin x}{x} \\to 1$，指数 $\\frac{1}{x^2} \\to \\infty$）；② 算指数 $A = \\lim (u - 1)v = \\lim_{x \\to 0}\\frac{\\sin x - x}{x^3} = -\\frac{1}{6}$（牢记 $\\sin x - x \\sim -\\frac{1}{6}x^3$ 带负号！）；③ **务必还原成 $e^A = e^{-1/6}$**（千万别像 A 那样算完 $A$ 就忘写底数 $e$！）。"
-    }
+    },
+    "trigger": "幂指极限 $\\lim u(x)^{v(x)}$ 代入极限点后满足底数 $u \\to 1$ 且指数 $v \\to \\infty$（$1^\\infty$ 型）时，直接启动三步公式 $e^{\\lim(u-1)v}$。",
+    "steps": [
+      {
+        "title": "先定型核对一无穷条件",
+        "action": "分别检验 $x \\to 0$ 时底数 $u(x) = \\frac{\\sin x}{x}$ 与指数 $v(x) = \\frac{1}{x^2}$ 的极限趋向。",
+        "rule": "重要极限 $\\lim_{x\\to 0}\\frac{\\sin x}{x} = 1$，而 $\\lim_{x\\to 0}\\frac{1}{x^2} = +\\infty$，严格满足 $1^\\infty$ 型条件。",
+        "result": "确认可安全使用 $1^\\infty$ 型脱帽公式 $\\lim u^v = \\exp\\big(\\lim (u - 1)v\\big)$。"
+      },
+      {
+        "title": "化指数为分式并展开",
+        "action": "构造指数极限 $A = \\lim_{x\\to 0} \\left(\\frac{\\sin x}{x} - 1\\right)\\frac{1}{x^2}$，通分后对分子做泰勒展开求 $A$。",
+        "rule": "$\\sin x = x - \\frac{x^3}{6} + o(x^3)$，故 $\\sin x - x \\sim -\\frac{1}{6}x^3$。",
+        "result": "$A = \\lim_{x\\to 0}\\frac{\\sin x - x}{x^3} = \\lim_{x\\to 0}\\frac{-\\frac{1}{6}x^3 + o(x^3)}{x^3} = -\\frac{1}{6}$。"
+      },
+      {
+        "title": "务必套回底数得出结果",
+        "action": "将算出的指数极限 $A = -\\frac{1}{6}$ 放回自然底数 $e$ 的指数位置，写出最终极限值。",
+        "rule": "由指数函数连续性，$\\lim e^{v\\ln u} = e^{\\lim(u-1)v} = e^A$。",
+        "result": "最终极限为 $L = e^{-1/6}$。"
+      }
+    ],
+    "pitfall": "公式 $e^{\\lim(u-1)v}$ 仅适用于 $1^\\infty$ 型，对 $0^0$ 或 $\\infty^0$ 型严禁乱套（必须老实算 $e^{\\lim v\\ln u}$）；算出指数 $A$ 后切记还原成 $e^A$，同时别丢掉 $\\sin x - x \\sim -\\frac{1}{6}x^3$ 的负号。"
   },
   {
     "id": "calc-lim-03",
@@ -681,7 +1055,29 @@
       ],
       "answer_index": 2,
       "explanation": "变限积分求导头号红线：**被积函数只要含 $x$，必须先拆项（线性函数）或换元 $u = x - t$（复合函数）把 $x$ 彻底移出积分号外，绝不能直接代入上限！**本题拆成 $x\\int_0^x f(t)\\,\\mathrm{d}t - \\int_0^x t f(t)\\,\\mathrm{d}t$ 后求导：$F'(x) = \\left[\\int_0^x f(t)\\,\\mathrm{d}t + x f(x)\\right] - x f(x) = \\int_0^x f(t)\\,\\mathrm{d}t$，再求一次导直接得 $F''(x) = f(x)$！"
-    }
+    },
+    "trigger": "变限积分的被积函数内部显式含有求导变量 $x$（如 $(x-t)f(t)$ 或 $f(x-t)$）时，必须先拆项或换元把 $x$ 移出积分号外再求导。",
+    "steps": [
+      {
+        "title": "拆分被积式移出变量",
+        "action": "将 $(x - t)f(t)$ 展开为两项，把与积分变量 $t$ 无关的因子 $x$ 提到积分号外面。",
+        "rule": "线性拆分法则：$\\int_0^x (x - t)f(t)\\,\\mathrm{d}t = x\\int_0^x f(t)\\,\\mathrm{d}t - \\int_0^x t f(t)\\,\\mathrm{d}t$，确保被积函数只含 $t$。",
+        "result": "化为标准变限积分组合 $F(x) = x\\int_0^x f(t)\\,\\mathrm{d}t - \\int_0^x t f(t)\\,\\mathrm{d}t$（顺记初值 $F(0) = 0$）。"
+      },
+      {
+        "title": "乘积与变限法则求一阶",
+        "action": "对第一项用乘积求导法则，对两项变限积分分别套用莱布尼茨求导公式并化简消项。",
+        "rule": "$(uv)' = u'v + uv'$ 与 $\\frac{\\mathrm{d}}{\\mathrm{d}x}\\int_0^x g(t)\\,\\mathrm{d}t = g(x)$（$g$ 连续）。",
+        "result": "$F'(x) = \\left[1\\cdot\\int_0^x f(t)\\,\\mathrm{d}t + x f(x)\\right] - x f(x) = \\int_0^x f(t)\\,\\mathrm{d}t$（且 $F'(0) = 0$）。"
+      },
+      {
+        "title": "再次求导得二阶导数",
+        "action": "对已不含外层变量 $x$ 的纯变限积分 $F'(x) = \\int_0^x f(t)\\,\\mathrm{d}t$ 再求一次导数。",
+        "rule": "微积分基本定理：连续函数 $f(t)$ 的变上限积分的导数等于被积函数在上限处的值。",
+        "result": "$F''(x) = \\frac{\\mathrm{d}}{\\mathrm{d}x}\\int_0^x f(t)\\,\\mathrm{d}t = f(x)$。"
+      }
+    ],
+    "pitfall": "绝不能把上限 $x$ 直接代入含 $x$ 的被积函数得到 $(x-x)f(x)=0$！若是复合型 $f(x-t)$ 无法直接拆分，须令 $u = x - t$ 换元并同步颠倒上下限；上限为 $\\varphi(x)$ 时切勿漏乘 $\\varphi'(x)$。"
   },
   {
     "id": "calc-lim-04",
@@ -719,7 +1115,29 @@
       ],
       "answer_index": 1,
       "explanation": "考研数列大题标准给分点：① 考场先在草稿纸上解方程 $A = \\sqrt{2+A}$ 预判目标上界 $2$；② 卷面必须**先证有界 + 单调（极限存在）**，才能对递推式两边取极限！（A 颠倒因果会直接扣掉一半以上步骤分！）；③ 求出 $A^2 - A - 2 = 0$ 的两根 $2$ 和 $-1$ 后，必须由 $x_n \\ge 1 > 0$ 写明保号性 $A \\ge 1$，从而舍去增根 $-1$ 得 $A = 2$。"
-    }
+    },
+    "trigger": "题干给出初项 $x_1$ 与一阶递推式 $x_{n+1} = f(x_n)$ 要求证收敛并求极限时，按“草稿预判、先证有界单调、再取极限舍增根”四步作答。",
+    "steps": [
+      {
+        "title": "预判上界并归纳证有界",
+        "action": "草稿纸解 $A = \\sqrt{2 + A}$ 预判极限 $2$，卷面首步用数学归纳法证明 $0 < x_n < 2$。",
+        "rule": "数学归纳法：$n=1$ 时 $x_1 = 1 \\in (0, 2)$；设 $0 < x_k < 2$，由根式单调性推出 $0 < x_{k+1} < 2$。",
+        "result": "$x_{k+1} = \\sqrt{2 + x_k} < \\sqrt{2 + 2} = 2$，严格证得数列 $\\{x_n\\}$ 有上界 $2$ 且恒正。"
+      },
+      {
+        "title": "作差有理化证单调递增",
+        "action": "计算 $x_{n+1} - x_n$ 并分子有理化分解因式，结合已证有界范围判断差值正负。",
+        "rule": "$x_{n+1} - x_n = \\sqrt{2+x_n} - x_n = \\frac{2 + x_n - x_n^2}{\\sqrt{2+x_n} + x_n} = \\frac{(2 - x_n)(1 + x_n)}{\\sqrt{2+x_n} + x_n}$。",
+        "result": "因 $0 < x_n < 2$，分子分母均严格大于 $0$，故 $x_{n+1} > x_n$，数列 $\\{x_n\\}$ 严格单调递增。"
+      },
+      {
+        "title": "用准则取极限并舍增根",
+        "action": "由单调有界准则断定 $\\lim_{n\\to\\infty} x_n = A$ 存在，对递推式两边取极限解二次方程并按保号性定值。",
+        "rule": "单调递增且有上界的数列必收敛；极限保号性给出由 $x_n \\ge 1$ 推知 $A \\ge 1$。",
+        "result": "由 $A = \\sqrt{2+A}$ 得 $A^2 - A - 2 = 0$，解得 $A = 2$ 或 $A = -1$，由 $A \\ge 1$ 舍去 $-1$ 得 $A = 2$。"
+      }
+    ],
+    "pitfall": "卷面严禁在未证明极限存在前就先写“设极限为 $A$”两边取极限（逻辑循环会扣掉主要证明分）；解出多个根后必须显式写出保号性依据再舍去增根。"
   },
   {
     "id": "calc-lim-05",
@@ -757,7 +1175,29 @@
       ],
       "answer_index": 2,
       "explanation": "遇到 $e^{1/x}$ 在 $x = 0$ 处**必分左右极限**：当 $x \\to 0^+$ 时 $\\frac{1}{x} \\to +\\infty \\implies e^{1/x} \\to +\\infty \\implies f(x) \\to 0$；当 $x \\to 0^-$ 时 $\\frac{1}{x} \\to -\\infty \\implies e^{1/x} \\to 0 \\implies f(x) \\to 1$。左右极限均存在但不相等，故 $x = 0$ 是**跳跃间断点**！在 $x = 1$ 处约去 $(x-1)$ 得 $\\lim_{x \\to 1} f(x) = \\frac{1}{1 + e}$ 存在有限，故 $x = 1$ 是**可去间断点**！"
-    }
+    },
+    "trigger": "函数含分母归零点、$e^{1/x}$、$\\arctan(1/x)$ 或分段分界点时，先列全部无定义点，凡遇 $e^{1/x}$ 必拆左右极限精准定类。",
+    "steps": [
+      {
+        "title": "锁定全部无定义可疑点",
+        "action": "令分母 $(x - 1)(1 + e^{1/x}) = 0$ 及指数分母 $x = 0$，找出函数全部间断候选点。",
+        "rule": "初等函数在其定义区间内连续，间断点仅可能出现在分母为零或表达式无定义的点处。",
+        "result": "因 $1 + e^{1/x} > 1$ 恒不为零，故仅有两个无定义可疑点：$x = 0$ 与 $x = 1$。"
+      },
+      {
+        "title": "拆左右极限判定零点类",
+        "action": "在 $x = 0$ 处分别计算 $x \\to 0^+$ 与 $x \\to 0^-$ 的单侧极限（约去公因子 $x - 1$）。",
+        "rule": "$x \\to 0^+$ 时 $\\frac{1}{x} \\to +\\infty,\\; e^{1/x} \\to +\\infty$；$x \\to 0^-$ 时 $\\frac{1}{x} \\to -\\infty,\\; e^{1/x} \\to 0$。",
+        "result": "右极限 $\\lim_{x\\to 0^+} \\frac{1}{1+e^{1/x}} = 0$，左极限 $\\lim_{x\\to 0^-} \\frac{1}{1+e^{1/x}} = 1$，左右极限均存在但不相等，故 $x = 0$ 为跳跃间断点。"
+      },
+      {
+        "title": "约去零因子判定一点类",
+        "action": "在 $x = 1$ 的去心邻域内约去 $(x - 1)$ 后直接求双侧极限并分类。",
+        "rule": "若某点处左右极限都存在且相等（即极限存在有限），该无定义点属于第一类可去间断点。",
+        "result": "$\\lim_{x\\to 1} f(x) = \\lim_{x\\to 1} \\frac{1}{1 + e^{1/x}} = \\frac{1}{1 + e}$ 存在有限，故 $x = 1$ 为可去间断点。"
+      }
+    ],
+    "pitfall": "遇到 $e^{1/x}$、$\\arctan(1/x)$、$|x|$ 在 $0$ 点处绝对不能不区分左右极限；另注意分段点求导必须优先用导数定义，且对称差商极限存在不能反推函数在该点可导。"
   },
   {
     "id": "calc-mvt-01",
@@ -795,7 +1235,29 @@
       ],
       "answer_index": 2,
       "explanation": "微分方程还原法告别硬猜：将 $\\xi \\to x,\\ f(\\xi) \\to y$ 得 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} + 2xy = 0 \\implies \\frac{\\mathrm{d}y}{y} = -2x\\,\\mathrm{d}x \\implies \\ln|y| + x^2 = C \\implies y e^{x^2} = C$！于是直接令 $F(x) = e^{x^2} f(x)$，核对端点：$F(0) = f(0)$，$F(1) = e f(1) = f(0)$，完美满足罗尔定理全部条件，10 秒锁定证明！"
-    }
+    },
+    "trigger": "证明题要求存在 $\\xi \\in (a,b)$ 使含 $f'(\\xi)$ 与 $f(\\xi)$ 的一阶齐次等式成立时，用“微分方程还原法”机械求出罗尔辅助函数。",
+    "steps": [
+      {
+        "title": "改写微分方程分离变量",
+        "action": "将目标等式 $f'(\\xi) + 2\\xi f(\\xi) = 0$ 中的 $\\xi$ 换为 $x$、$f(\\xi)$ 换为 $y$，分离变量积分找通解。",
+        "rule": "由 $\\frac{\\mathrm{d}y}{\\mathrm{d}x} + 2xy = 0$ 分离变量得 $\\frac{\\mathrm{d}y}{y} = -2x\\,\\mathrm{d}x$，两侧积分得 $\\ln|y| + x^2 = C_1$。",
+        "result": "化为隐式常量组合 $y e^{x^2} = C$，机械锁定积分因子 $e^{x^2}$。"
+      },
+      {
+        "title": "构造辅助函数并验三件",
+        "action": "去掉常数 $C$ 令 $F(x) = e^{x^2} f(x)$，逐条核对闭区间连续、开区间可导及端点函数值相等。",
+        "rule": "罗尔定理三条件：$F(x)$ 在 $[0,1]$ 连续、在 $(0,1)$ 可导，且满足 $F(0) = F(1)$。",
+        "result": "算得 $F(0) = e^0 f(0) = f(0)$，$F(1) = e^1 f(1) = e f(1)$，由已知 $f(0) = e f(1)$ 得 $F(0) = F(1)$。"
+      },
+      {
+        "title": "套罗尔定理消正因子证",
+        "action": "对 $F(x)$ 在 $[0,1]$ 上应用罗尔定理求出 $F'(\\xi) = 0$，约去恒正的指数因子完成证明。",
+        "rule": "乘积求导得 $F'(x) = e^{x^2}[f'(x) + 2x f(x)]$，且对任意实数均有 $e^{\\xi^2} > 0$。",
+        "result": "存在 $\\xi \\in (0,1)$ 使 $e^{\\xi^2}[f'(\\xi) + 2\\xi f(\\xi)] = 0$，约去 $e^{\\xi^2}$ 即证 $f'(\\xi) + 2\\xi f(\\xi) = 0$。"
+      }
+    ],
+    "pitfall": "切忌把减号型 $\\xi f'(\\xi) - n f(\\xi) = 0$ 的商函数 $\\frac{f(x)}{x^n}$ 与加号型的乘积 $x^n f(x)$ 搞混；卷面必须显式算出并写出 $F(a) = F(b)$，漏验端点值会被扣步骤分。"
   },
   {
     "id": "calc-mvt-02",
@@ -833,7 +1295,29 @@
       ],
       "answer_index": 2,
       "explanation": "双中值要求 $\\xi \\ne \\eta$ 的标准起手式：**寻找恰当的分割点 $c$ 把区间拆成两段不相交的开区间**！本题两项系数之比为 $1:1$，取中点 $c = \\frac{1}{2}$：在 $(0, \\frac{1}{2})$ 内有 $\\xi$ 使 $f'(\\xi) = \\frac{f(1/2) - 0}{1/2} = 2f\\left(\\frac{1}{2}\\right)$；在 $(\\frac{1}{2}, 1)$ 内有 $\\eta$ 使 $f'(\\eta) = \\frac{1 - f(1/2)}{1/2} = 2 - 2f\\left(\\frac{1}{2}\\right)$。两式相加 $f\\left(\\frac{1}{2}\\right)$ 自动抵消得 $2$，且天然满足 $0 < \\xi < \\frac{1}{2} < \\eta < 1 \\implies \\xi \\ne \\eta$！"
-    }
+    },
+    "trigger": "证明题结论要求存在两个不同中值点 $\\xi \\ne \\eta$ 使导数和（或倒数和）等于定值时，立刻寻找分点 $c$ 拆分原区间为两段。",
+    "steps": [
+      {
+        "title": "按分子导数和取中点拆",
+        "action": "观察目标式 $f'(\\xi) + f'(\\eta) = 2$ 中两导数项在分子相加且系数比为 $1:1$，取中点 $c = \\frac{1}{2}$ 拆分 $[0, 1]$。",
+        "rule": "分子导数相加型按自变量等分取中点 $c = \\frac{a+b}{2}$，可强制将两中值分离到不相交开区间 $(0, \\frac{1}{2})$ 与 $(\\frac{1}{2}, 1)$。",
+        "result": "将 $[0,1]$ 拆为 $\\left[0, \\frac{1}{2}\\right]$ 与 $\\left[\\frac{1}{2}, 1\\right]$，天然保证后续得到的 $\\xi < \\frac{1}{2} < \\eta$，即 $\\xi \\ne \\eta$。"
+      },
+      {
+        "title": "两段分别用拉格朗日",
+        "action": "在 $\\left[0, \\frac{1}{2}\\right]$ 和 $\\left[\\frac{1}{2}, 1\\right]$ 上分别对 $f(x)$ 应用拉格朗日中值定理并代入端点值 $f(0) = 0,\\; f(1) = 1$。",
+        "rule": "拉格朗日中值定理：$f(d) - f(c) = f'(\\zeta)(d - c)$，区间长度均为 $\\frac{1}{2}$。",
+        "result": "存在 $\\xi \\in \\left(0, \\frac{1}{2}\\right)$ 使 $f'(\\xi) = 2f\\left(\\frac{1}{2}\\right)$，存在 $\\eta \\in \\left(\\frac{1}{2}, 1\\right)$ 使 $f'(\\eta) = 2 - 2f\\left(\\frac{1}{2}\\right)$。"
+      },
+      {
+        "title": "两式相加消去未知中值",
+        "action": "将两个导数等式左右分别相加，自动抵消未知量 $f\\left(\\frac{1}{2}\\right)$ 完成证明。",
+        "rule": "线性相加消元：$2f\\left(\\frac{1}{2}\\right) + \\left[2 - 2f\\left(\\frac{1}{2}\\right)\\right] = 2$。",
+        "result": "证得存在不同两点 $\\xi, \\eta \\in (0,1)$ 满足 $f'(\\xi) + f'(\\eta) = 2$。"
+      }
+    ],
+    "pitfall": "严禁在同一区间 $[0,1]$ 上套两次拉格朗日（无法保证 $\\xi \\ne \\eta$）；另注意区分：导数在分子相加时按自变量取中点 $c = \\frac{a+b}{2}$，导数在分母相加时则用介值定理按函数值取中点 $f(c) = \\frac{f(a)+f(b)}{2}$。"
   },
   {
     "id": "calc-mvt-03",
@@ -871,7 +1355,29 @@
       ],
       "answer_index": 0,
       "explanation": "泰勒中值定理证明 $f''(\\xi)$ 的黄金口诀：**选信息最集中且对称的点（中点 $x_0 = \\frac{1}{2}$ 或极值点）展开！**写出两式：$0 = f(0) = 1 - \\frac{1}{2}f'\\left(\\frac{1}{2}\\right) + \\frac{1}{8}f''(\\xi_1)$ 和 $0 = f(1) = 1 + \\frac{1}{2}f'\\left(\\frac{1}{2}\\right) + \\frac{1}{8}f''(\\xi_2)$。两式**相加**立即消去 $f'\\left(\\frac{1}{2}\\right)$ 得 $\\frac{f''(\\xi_1) + f''(\\xi_2)}{2} = -8$，因此 $\\xi_1, \\xi_2$ 中至少有一点满足 $|f''(\\xi)| \\ge 8$！"
-    }
+    },
+    "trigger": "证明题给出二阶可导函数的端点与中点函数值，要求证明存在 $\\xi$ 使 $|f''(\\xi)| \\ge M$ 时，立刻在中点处作带拉格朗日余项的泰勒展开。",
+    "steps": [
+      {
+        "title": "选对称中点作二阶展开",
+        "action": "以信息最集中的中点 $x_0 = \\frac{1}{2}$ 为展开中心，分别将端点 $f(0)$ 与 $f(1)$ 展开到二阶拉格朗日余项。",
+        "rule": "带拉格朗日余项泰勒公式：$f(x) = f(x_0) + f'(x_0)(x - x_0) + \\frac{1}{2}f''(\\zeta)(x - x_0)^2$，两次展开须用不同中值点 $\\xi_1, \\xi_2$。",
+        "result": "得 $0 = 1 - \\frac{1}{2}f'\\left(\\frac{1}{2}\\right) + \\frac{1}{8}f''(\\xi_1)$（$\\xi_1 \\in (0, \\frac{1}{2})$）与 $0 = 1 + \\frac{1}{2}f'\\left(\\frac{1}{2}\\right) + \\frac{1}{8}f''(\\xi_2)$（$\\xi_2 \\in (\\frac{1}{2}, 1)$）。"
+      },
+      {
+        "title": "两式相加消一阶导数项",
+        "action": "利用步长 $-\\frac{1}{2}$ 与 $+\\frac{1}{2}$ 互为相反数的对称性，将两式直接相加消去未知的 $f'\\left(\\frac{1}{2}\\right)$。",
+        "rule": "对称加权消元法：$f(0) + f(1) = 2f\\left(\\frac{1}{2}\\right) + \\frac{1}{8}[f''(\\xi_1) + f''(\\xi_2)]$。",
+        "result": "代入数值 $0 + 0 = 2 + \\frac{1}{8}[f''(\\xi_1) + f''(\\xi_2)]$，解得 $f''(\\xi_1) + f''(\\xi_2) = -16$。"
+      },
+      {
+        "title": "绝对值放缩锁定较大点",
+        "action": "对等式两侧取绝对值并用三角不等式，从 $\\xi_1, \\xi_2$ 中取绝对值较大者作为所求的 $\\xi$。",
+        "rule": "$|f''(\\xi_1) + f''(\\xi_2)| \\le |f''(\\xi_1)| + |f''(\\xi_2)| \\le 2\\max\\{|f''(\\xi_1)|, |f''(\\xi_2)|\\}$，全程无需 $f''$ 连续。",
+        "result": "由 $16 \\le 2\\max\\{|f''(\\xi_1)|, |f''(\\xi_2)|\\}$ 知至少存在一点 $\\xi \\in \\{\\xi_1, \\xi_2\\} \\subset (0,1)$ 满足 $|f''(\\xi)| \\ge 8$。"
+      }
+    ],
+    "pitfall": "两次独立展开产生的中值点分别位于 $(0, \\frac{1}{2})$ 和 $(\\frac{1}{2}, 1)$，绝不能写成同一个 $\\xi$；证不等式时取较大值即可（不需 $f''$ 连续），若证等式 $f''(\\xi) = K$ 才需 $f''$ 连续配介值定理。"
   },
   {
     "id": "calc-mvt-04",
@@ -909,7 +1415,29 @@
       ],
       "answer_index": 1,
       "explanation": "两大高数常规秒杀技联用：① 消 $x$ 公式 $\\int_0^\\pi x f(\\sin x)\\,\\mathrm{d}x = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,\\mathrm{d}x = \\pi\\int_0^{\\pi/2} f(\\sin x)\\,\\mathrm{d}x$（C 忘了 $[0,\\pi]$ 折半到 $[0, \\pi/2]$ 要乘 $2$！）；② 点火公式：$\\int_0^{\\pi/2}\\sin^4 x\\,\\mathrm{d}x$ 指数 $n = 4$ 为**偶数**，连乘 $\\frac{3}{4}\\cdot\\frac{1}{2}$ 末尾**必须乘 $\\frac{\\pi}{2}$**（A 忘乘 $\\frac{\\pi}{2}$！），故 $I = \\pi \\cdot \\frac{3\\pi}{16} = \\frac{3\\pi^2}{16}$！"
-    }
+    },
+    "trigger": "定积分出现 $[0, \\pi]$ 上的 $x f(\\sin x)$ 形式时，立刻用“区间再现消 $x$ + 对称折半 + 华里士点火公式”三连秒杀。",
+    "steps": [
+      {
+        "title": "区间再现消去幂因子",
+        "action": "令 $t = \\pi - x$ 对 $I = \\int_0^\\pi x\\sin^4 x\\,\\mathrm{d}x$ 做换元，与原积分相加消去被积式中的 $x$。",
+        "rule": "经典消 $x$ 公式：$\\int_0^\\pi x f(\\sin x)\\,\\mathrm{d}x = \\frac{\\pi}{2}\\int_0^\\pi f(\\sin x)\\,\\mathrm{d}x$（利用 $\\sin(\\pi - t) = \\sin t$）。",
+        "result": "原积分化简为 $I = \\frac{\\pi}{2}\\int_0^\\pi \\sin^4 x\\,\\mathrm{d}x$。"
+      },
+      {
+        "title": "对称折半化标准点火限",
+        "action": "利用 $\\sin^4 x$ 关于直线 $x = \\frac{\\pi}{2}$ 的轴对称性，将积分区间 $[0, \\pi]$ 折半为点火公式标准区间 $[0, \\frac{\\pi}{2}]$。",
+        "rule": "$\\int_0^\\pi f(\\sin x)\\,\\mathrm{d}x = 2\\int_0^{\\pi/2} f(\\sin x)\\,\\mathrm{d}x$，折半时前面必须乘以系数 $2$。",
+        "result": "$I = \\frac{\\pi}{2} \\cdot 2\\int_0^{\\pi/2} \\sin^4 x\\,\\mathrm{d}x = \\pi\\int_0^{\\pi/2} \\sin^4 x\\,\\mathrm{d}x$。"
+      },
+      {
+        "title": "偶数次华里士点火收尾",
+        "action": "对 $\\int_0^{\\pi/2} \\sin^4 x\\,\\mathrm{d}x$ 套用偶数次华里士（点火）公式，并与外层因子 $\\pi$ 相乘。",
+        "rule": "$n$ 为偶数时 $\\int_0^{\\pi/2} \\sin^n x\\,\\mathrm{d}x = \\frac{n-1}{n}\\cdot\\frac{n-3}{n-2}\\cdot\\frac{1}{2}\\cdot\\frac{\\pi}{2}$（末尾必乘 $\\frac{\\pi}{2}$）。",
+        "result": "$I = \\pi \\cdot \\left(\\frac{3}{4}\\cdot\\frac{1}{2}\\cdot\\frac{\\pi}{2}\\right) = \\frac{3\\pi^2}{16}$。"
+      }
+    ],
+    "pitfall": "华里士点火公式的积分区间严格是 $[0, \\frac{\\pi}{2}]$，在 $[0, \\pi]$ 上套用前对 $\\sin^n x$ 必须乘 $2$（而 $\\cos^n x$ 奇数次为 $0$、偶数次才乘 $2$），且偶数次末尾千万别忘乘 $\\frac{\\pi}{2}$。"
   },
   {
     "id": "calc-mvt-05",
@@ -947,7 +1475,29 @@
       ],
       "answer_index": 1,
       "explanation": "旋转体体积双公式防混口诀：**绕 $x$ 轴用圆盘 $\\pi\\int y^2\\,\\mathrm{d}x$，绕 $y$ 轴用柱壳 $2\\pi\\int x |y|\\,\\mathrm{d}x$**（A 把柱壳系数 $2\\pi$ 错写成 $\\pi$，C 错用了绕 $x$ 轴的圆盘公式！）。柱壳法完全免去反解 $\\arcsin y$ 的烦恼，一次分部积分直接得出 $2\\pi \\cdot \\pi = 2\\pi^2$！"
-    }
+    },
+    "trigger": "平面区域由显式函数 $y = f(x)$ 围成且要求绕 $y$ 轴（或竖直线）旋转求体积时，改用“柱壳法”即可免去反解 $x(y)$ 与分段。",
+    "steps": [
+      {
+        "title": "选柱壳法免反解函数",
+        "action": "针对曲线 $y = \\sin x\\;(0 \\le x \\le \\pi)$ 与 $x$ 轴所围区域绕 $y$ 轴旋转，选用圆柱薄壳微元列出体积定积分。",
+        "rule": "绕 $y$ 轴柱壳法公式：$V_y = 2\\pi\\int_a^b x |f(x)|\\,\\mathrm{d}x$（绕 $x$ 轴圆盘法才用 $\\pi\\int_a^b f^2(x)\\,\\mathrm{d}x$）。",
+        "result": "在 $[0,\\pi]$ 上 $\\sin x \\ge 0$，直接列出 $V_y = 2\\pi\\int_0^\\pi x\\sin x\\,\\mathrm{d}x$。"
+      },
+      {
+        "title": "反对幂指三选分部微元",
+        "action": "对 $\\int_0^\\pi x\\sin x\\,\\mathrm{d}x$ 按“幂函数在前、三角函数凑微分”的顺序做一次分部积分。",
+        "rule": "分部积分公式 $\\int u\\,\\mathrm{d}v = uv - \\int v\\,\\mathrm{d}u$，令 $u = x,\\; \\mathrm{d}v = \\sin x\\,\\mathrm{d}x = -\\mathrm{d}(\\cos x)$。",
+        "result": "求得原函数 $\\int x\\sin x\\,\\mathrm{d}x = -x\\cos x + \\int \\cos x\\,\\mathrm{d}x = -x\\cos x + \\sin x$。"
+      },
+      {
+        "title": "代入上下限算最终体积",
+        "action": "在原函数 $[-x\\cos x + \\sin x]_0^\\pi$ 中代入上限 $\\pi$ 与下限 $0$ 作差，再乘柱壳系数 $2\\pi$。",
+        "rule": "牛顿-莱布尼茨公式，注意 $\\cos\\pi = -1,\\; \\sin\\pi = 0,\\; \\sin 0 = 0$。",
+        "result": "$V_y = 2\\pi\\big[(-\\pi(-1) + 0) - (0 + 0)\\big] = 2\\pi \\cdot \\pi = 2\\pi^2$。"
+      }
+    ],
+    "pitfall": "绕 $y$ 轴柱壳法系数是 $2\\pi$ 而非 $\\pi$，切勿与绕 $x$ 轴圆盘法 $\\pi\\int y^2\\,\\mathrm{d}x$ 混淆；两条曲线围成区域绕 $x$ 轴旋转的截面是圆环 $\\pi(y_2^2 - y_1^2)$，绝不是 $\\pi(y_2 - y_1)^2$。"
   },
   {
     "id": "calc-multi-01",
@@ -985,7 +1535,29 @@
       ],
       "answer_index": 1,
       "explanation": "多元微分必背反例：① 连续性：$|f(x,y)| \\le \\frac{x^2+y^2}{2\\sqrt{x^2+y^2}} = \\frac{1}{2}\\sqrt{x^2+y^2} \\to 0 = f(0,0)$，连续！② 偏导：沿坐标轴 $f(x,0) \\equiv 0,\\ f(0,y) \\equiv 0 \\implies f'_x(0,0) = f'_y(0,0) = 0$，偏导存在！③ 可微性验证：$\\lim_{(x,y)\\to(0,0)}\\frac{\\Delta z - 0}{\\sqrt{x^2+y^2}} = \\lim_{(x,y)\\to(0,0)}\\frac{xy}{x^2+y^2}$，取 $y = kx$ 得 $\\frac{k}{1+k^2} \\ne 0$，故**不可微**（C 犯了把“偏导存在”当“可微充分条件”的致命概念错！）。"
-    }
+    },
+    "trigger": "题干给出在原点 $(0, 0)$ 单独赋值的二元分段函数并询问连续性、偏导存在性与可微性时，严格按“连续、定义偏导、可微极限”三步检验。",
+    "steps": [
+      {
+        "title": "放缩夹逼验连续性",
+        "action": "利用均值不等式估计 $|f(x, y)| = \\frac{|xy|}{\\sqrt{x^2 + y^2}}$ 在 $(x, y) \\to (0, 0)$ 时的极限，并与 $f(0, 0) = 0$ 对比。",
+        "rule": "基本不等式 $|xy| \\le \\frac{x^2 + y^2}{2}$ 与夹逼准则；若 $\\lim_{(x,y)\\to(0,0)} f(x,y) = f(0,0)$ 则连续。",
+        "result": "$0 \\le |f(x,y)| \\le \\frac{1}{2}\\sqrt{x^2 + y^2} \\to 0 = f(0, 0)$，证得 $f(x, y)$ 在 $(0, 0)$ 处连续。"
+      },
+      {
+        "title": "沿坐标轴用定义求偏导",
+        "action": "令另一变量固定为 $0$，按偏导数定义分别计算 $f'_x(0, 0)$ 与 $f'_y(0, 0)$。",
+        "rule": "$f'_x(0, 0) = \\lim_{x\\to 0}\\frac{f(x, 0) - f(0, 0)}{x}$，$f'_y(0, 0) = \\lim_{y\\to 0}\\frac{f(0, y) - f(0, 0)}{y}$。",
+        "result": "因 $f(x, 0) \\equiv 0$ 且 $f(0, y) \\equiv 0$，得 $f'_x(0, 0) = 0$ 与 $f'_y(0, 0) = 0$，两个一阶偏导均存在。"
+      },
+      {
+        "title": "取斜线路径验可微定义",
+        "action": "构造可微判定极限 $\\lim_{\\rho\\to 0}\\frac{\\Delta z - A\\Delta x - B\\Delta y}{\\rho}$，沿直线路径 $y = kx$ 验证极限是否为 $0$。",
+        "rule": "可微充要条件：$\\lim_{(x,y)\\to(0,0)}\\frac{f(x,y) - f(0,0) - f'_x(0,0)x - f'_y(0,0)y}{\\sqrt{x^2+y^2}} = 0$（须沿所有路径一致趋于 $0$）。",
+        "result": "化简得 $\\lim_{(x,y)\\to(0,0)}\\frac{xy}{x^2+y^2}$，沿 $y = kx$ 极限为 $\\frac{k}{1 + k^2}$（随 $k$ 变且不为 $0$），故在 $(0, 0)$ 处不可微。"
+      }
+    ],
+    "pitfall": "多元函数中“连续 + 偏导存在”绝推不出可微（切勿照搬一元函数“可导等价于可微”的直觉）；证二重极限不存在只需举特例路径 $y = kx$，而证极限为 $0$ 必须用夹逼或极坐标对所有 $\\theta$ 一致收敛。"
   },
   {
     "id": "calc-multi-02",
@@ -1023,7 +1595,29 @@
       ],
       "answer_index": 0,
       "explanation": "抽象复合函数二阶偏导头号失分点：**看到 $y \\cdot f'_2(x+y, xy)$ 忘记用乘法求导法则！**展开计算：$\\frac{\\partial}{\\partial y}(f'_1) = f''_{11}\\cdot 1 + f''_{12}\\cdot x$；$\\frac{\\partial}{\\partial y}(y f'_2) = 1 \\cdot f'_2 + y(f''_{21}\\cdot 1 + f''_{22}\\cdot x)$。因二阶偏导连续有 $f''_{12} = f''_{21}$，合并得 $f''_{11} + (x + y)f''_{12} + xy f''_{22} + f'_2$！"
-    }
+    },
+    "trigger": "抽象二元复合函数要求计算二阶偏导或混合偏导（且 $f$ 二阶偏导连续）时，一律启用位置下标 $f'_1, f'_2, f''_{11}, f''_{12}, f''_{22}$ 沿树状图展开。",
+    "steps": [
+      {
+        "title": "定中间变量求一阶偏导",
+        "action": "令 $u = x + y$、$v = xy$，按树状图写出 $\\frac{\\partial z}{\\partial x}$ 关于 $f'_1, f'_2$ 的表达式。",
+        "rule": "链式求导法则：$\\frac{\\partial z}{\\partial x} = f'_1 \\cdot u'_x + f'_2 \\cdot v'_x$，其中 $u'_x = 1,\\; v'_x = y$。",
+        "result": "得一阶偏导 $\\frac{\\partial z}{\\partial x} = f'_1 + y f'_2$。"
+      },
+      {
+        "title": "乘积配链式再对纵轴求",
+        "action": "对 $\\frac{\\partial z}{\\partial x} = f'_1 + y f'_2$ 关于 $y$ 求偏导，牢记 $f'_1, f'_2$ 仍是 $(u, v)$ 的复合函数且 $y f'_2$ 须用乘积法则。",
+        "rule": "$\\frac{\\partial}{\\partial y}(f'_k) = f''_{k1} u'_y + f''_{k2} v'_y$（$u'_y = 1,\\; v'_y = x$），与乘积法则 $\\frac{\\partial}{\\partial y}(y f'_2) = 1\\cdot f'_2 + y\\frac{\\partial f'_2}{\\partial y}$。",
+        "result": "展开得 $(f''_{11}\\cdot 1 + f''_{12}\\cdot x) + \\big[f'_2 + y(f''_{21}\\cdot 1 + f''_{22}\\cdot x)\\big]$。"
+      },
+      {
+        "title": "混合偏导相等合并同类",
+        "action": "利用题目“$f$ 具有二阶连续偏导数”的条件将 $f''_{21}$ 替换为 $f''_{12}$ 并整理同类项。",
+        "rule": "混合偏导连续定理：当 $f''_{12}, f''_{21}$ 连续时，必有 $f''_{12} = f''_{21}$。",
+        "result": "合并得 $\\frac{\\partial^2 z}{\\partial x\\partial y} = f''_{11} + (x + y)f''_{12} + xy f''_{22} + f'_2$。"
+      }
+    ],
+    "pitfall": "两大考场高发扣分点：一是对 $y f'_2$ 求关于 $y$ 的偏导时漏用乘积法则丢掉 $+ f'_2$；二是误用歧义记号 $f'_x, f'_y$ 在二阶求导时把外层自变量与内层位置搞混。"
   },
   {
     "id": "calc-multi-03",
@@ -1061,7 +1655,29 @@
       ],
       "answer_index": 1,
       "explanation": "隐函数公式 $\\frac{\\partial z}{\\partial x} = -\\frac{F'_x}{F'_z}$ 最常见的两个低级错是**漏写负号**（如 A）和**分子分母写反**（如 C）！防错双保险：用全微分法两边直接对 $x$ 求偏导 $3z^2 z'_x - 3yz - 3xy z'_x = 0 \\implies (z^2 - xy)z'_x = yz \\implies z'_x = \\frac{yz}{z^2 - xy}$，代入 $(0, 1, 1)$ 得 $\\frac{1}{1} = 1$，永不丢负号！"
-    }
+    },
+    "trigger": "隐式方程 $F(x, y, z) = 0$ 在某点邻域确定隐函数 $z = z(x, y)$ 并求偏导时，用隐函数公式与“两边直接求偏导”双保险校验负号。",
+    "steps": [
+      {
+        "title": "构造辅助式并求各偏导",
+        "action": "将方程 $z^3 - 3xyz = 1$ 移项构造三元函数 $F(x, y, z)$，求出偏导数 $F'_x$ 与 $F'_z$。",
+        "rule": "令 $F(x, y, z) = z^3 - 3xyz - 1 = 0$，把 $x, y, z$ 暂视为三个独立变量分别求偏导。",
+        "result": "算得 $F'_x = -3yz$，$F'_z = 3z^2 - 3xy$，在点 $(0, 1, 1)$ 处 $F'_z = 3 \\ne 0$ 满足隐函数存在条件。"
+      },
+      {
+        "title": "套隐函数公式约公因子",
+        "action": "将 $F'_x$ 与 $F'_z$ 代入带负号的隐函数求导公式，并用原方程两边直接对 $x$ 求导作交叉验证。",
+        "rule": "隐函数求导公式 $\\frac{\\partial z}{\\partial x} = -\\frac{F'_x}{F'_z}$（交叉校验：$3z^2 z'_x - 3yz - 3xy z'_x = 0$）。",
+        "result": "$\\frac{\\partial z}{\\partial x} = -\\frac{-3yz}{3z^2 - 3xy} = \\frac{yz}{z^2 - xy}$。"
+      },
+      {
+        "title": "代入定点坐标得偏导值",
+        "action": "将点 $(x, y, z) = (0, 1, 1)$ 代入化简后的一阶偏导表达式算出精确数值。",
+        "rule": "先确认 $(0, 1, 1)$ 满足原方程 $1^3 - 0 = 1$，再直接代入点坐标求值。",
+        "result": "$\\left.\\frac{\\partial z}{\\partial x}\\right|_{(0, 1)} = \\frac{1 \\times 1}{1^2 - 0 \\times 1} = 1$。"
+      }
+    ],
+    "pitfall": "隐函数公式 $\\frac{\\partial z}{\\partial x} = -\\frac{F'_x}{F'_z}$ 极易漏写前面负号或把分子分母写反；若继续求二阶偏导，切勿把 $z$ 当常数，且在整式阶段直接再求导比对分式用商法则更稳更快。"
   },
   {
     "id": "calc-multi-04",
@@ -1099,7 +1715,29 @@
       ],
       "answer_index": 1,
       "explanation": "完整算二阶偏导：$A = f''_{xx} = 6x$，$B = f''_{xy} = -3$，$C = f''_{yy} = 6y$。① 在 $(0, 0)$：$A=0, B=-3, C=0 \\implies AC - B^2 = -9 < 0$，绝非极值点（鞍点）；② 在 $(1, 1)$：$A=6, B=-3, C=6 \\implies AC - B^2 = 36 - 9 = 27 > 0$，且 $A = 6 > 0$（开口向上，对应**极小值**！D 把 $A > 0$ 记反成极大值了！），极小值 $f(1,1) = 1 + 1 - 3 = -1$。"
-    }
+    },
+    "trigger": "二元显式函数在无约束条件下要求“求所有驻点并判别极值”时，先联立一阶偏导为零不漏根，再用 $AC - B^2$ 逐点定性并算函数值。",
+    "steps": [
+      {
+        "title": "联立偏导方程找全驻点",
+        "action": "对 $f(x, y) = x^3 + y^3 - 3xy$ 求一阶偏导并令其同时为零，消元解出全部实数驻点。",
+        "rule": "驻点方程组 $f'_x = 3x^2 - 3y = 0$ 与 $f'_y = 3y^2 - 3x = 0$，即 $y = x^2$ 代入得 $x^4 - x = 0$。",
+        "result": "因式分解 $x(x - 1)(x^2 + x + 1) = 0$，解得两个实驻点 $(0, 0)$ 与 $(1, 1)$。"
+      },
+      {
+        "title": "求二阶偏导表并判原点",
+        "action": "计算二阶偏导 $A = f''_{xx},\\; B = f''_{xy},\\; C = f''_{yy}$ 的通用表达式，先代入 $(0, 0)$ 判别。",
+        "rule": "$A = 6x,\\; B = -3,\\; C = 6y$；若 $AC - B^2 < 0$，则该驻点不是极值点（鞍点）。",
+        "result": "在 $(0, 0)$ 处 $A = 0,\\; B = -3,\\; C = 0$，算得 $AC - B^2 = -9 < 0$，故 $(0, 0)$ 不是极值点。"
+      },
+      {
+        "title": "判另一驻点并算极小值",
+        "action": "将驻点 $(1, 1)$ 代入 $A, B, C$ 计算 $AC - B^2$ 与 $A$ 的符号，并求对应函数值 $f(1, 1)$。",
+        "rule": "当 $AC - B^2 > 0$ 且 $A > 0$ 时取极小值（$A < 0$ 取极大值）。",
+        "result": "在 $(1, 1)$ 处 $A = 6 > 0,\\; B = -3,\\; C = 6$，$AC - B^2 = 27 > 0$，故 $(1, 1)$ 为极小值点，极小值 $f(1, 1) = -1$。"
+      }
+    ],
+    "pitfall": "切勿把 $A > 0$ 记反成极大值（可类比开口向上的抛物线 $y = ax^2$ 对应极小值）；遇到 $AC - B^2 = 0$ 时只是判别法失效而非一定无极值，须回退到极值定义检查邻域正负。"
   },
   {
     "id": "calc-multi-05",
@@ -1137,7 +1775,29 @@
       ],
       "answer_index": 1,
       "explanation": "有界闭区域最值铁律：**两步缺一不可——先查内部驻点，再查边界条件极值，最后所有候选值比大小！**① 内部：$f'_x = 2x - 2 = 0,\\ f'_y = 4y = 0 \\implies (1, 0)$ 在圆盘内，$f(1, 0) = -1$（A 漏查内部驻点直接错失全局最小值！）；② 边界：$y^2 = 4 - x^2\\ (x \\in [-2, 2])$ 直接代入（比硬写拉格朗日更快！），$f = 8 - x^2 - 2x = 9 - (x+1)^2$，在 $x = -1$（即 $(-1, \\pm\\sqrt{3})$）取最大值 $9$，在 $x = 2$ 取 $0$。汇总比大小：最大 $9$，最小 $-1$！"
-    }
+    },
+    "trigger": "题干要求连续二元函数在含不等号的有界闭区域（如闭圆盘 $x^2+y^2 \\le 4$）上的全局最值时，按“内部驻点 + 边界极值 + 全员比大小”三步走。",
+    "steps": [
+      {
+        "title": "查区域内部全部驻点",
+        "action": "解 $f'_x = 0,\\; f'_y = 0$ 找出落在开圆盘 $x^2 + y^2 < 4$ 内部的驻点，直接算出其函数值。",
+        "rule": "求有界闭区域最值时，内部驻点只需检验是否落入区域内部，无需计算 $AC - B^2$。",
+        "result": "由 $2x - 2 = 0$ 与 $4y = 0$ 得唯一驻点 $(1, 0)$，满足 $1^2 + 0^2 < 4$，函数值 $f(1, 0) = -1$。"
+      },
+      {
+        "title": "边界消元化一元求候选",
+        "action": "在圆周边界 $x^2 + y^2 = 4$ 上用 $y^2 = 4 - x^2\\;(-2 \\le x \\le 2)$ 直接消去 $y$，配方求一元函数极值点与端点值。",
+        "rule": "边界方程能直接消元时优先消元替代拉格朗日乘数法，并须保留自变量闭区间端点 $x = \\pm 2$。",
+        "result": "边界上 $f = x^2 + 2(4 - x^2) - 2x = 9 - (x + 1)^2$，在 $x = -1$（即 $(-1, \\pm\\sqrt{3})$）取 $9$，端点 $x = -2$ 取 $8$，$x = 2$ 取 $0$。"
+      },
+      {
+        "title": "汇总候选值定全局最值",
+        "action": "将内部驻点值与边界极值点、端点值统一列出来比较大小，写出全局最大值与全局最小值。",
+        "rule": "有界闭区域上的连续函数必在内部驻点、不可导点或边界极值点处取得全局最值。",
+        "result": "比较候选值 $\\{-1, 0, 8, 9\\}$：在 $(-1, \\pm\\sqrt{3})$ 处取全局最大值 $9$，在 $(1, 0)$ 处取全局最小值 $-1$。"
+      }
+    ],
+    "pitfall": "切忌只查边界漏查内部驻点（会直接错失本题的全局最小值 $-1$），或只查内部漏查边界；同时在闭区域最值题里不必浪费时间算内部驻点的 $AC - B^2$，多边形区域还别漏算边界顶点。"
   },
   {
     "id": "calc-multi-06",
@@ -1175,7 +1835,29 @@
       ],
       "answer_index": 3,
       "explanation": "方向导数头号丢分陷阱：**方向向量必须先除以模长单位化！**本题 $|\\mathbf{v}| = \\sqrt{1^2 + 2^2 + (-2)^2} = 3$，单位方向向量为 $\\mathbf{e}_l = \\left(\\frac{1}{3}, \\frac{2}{3}, -\\frac{2}{3}\\right)$，于是 $\\frac{\\partial f}{\\partial l} = (2, 4, 6) \\cdot \\left(\\frac{1}{3}, \\frac{2}{3}, -\\frac{2}{3}\\right) = \\frac{2 + 8 - 12}{3} = -\\frac{2}{3}$（方向导数可正可负，最大方向导数才等于梯度模长 $|\\nabla f|$）。"
-    }
+    },
+    "trigger": "求可微多元函数在某点沿给定非单位向量 $\\mathbf{v}$ 的方向导数时，核心动作是先求梯度、再将方向向量除以模长单位化后作点积。",
+    "steps": [
+      {
+        "title": "求偏导锁定定点梯度",
+        "action": "计算 $f(x, y, z) = x^2 + 2y^2 + 3z^2$ 的三个一阶偏导数，代入点 $P_0(1, 1, 1)$ 写出梯度向量。",
+        "rule": "梯度定义 $\\nabla f(P_0) = \\big(f'_x(P_0),\\; f'_y(P_0),\\; f'_z(P_0)\\big)$，多项式函数处处可微。",
+        "result": "$\\nabla f(x, y, z) = (2x, 4y, 6z)$，代入 $(1, 1, 1)$ 得 $\\nabla f(P_0) = (2, 4, 6)$。"
+      },
+      {
+        "title": "方向向量除模长单位化",
+        "action": "算出给定方向向量 $\\mathbf{v} = (1, 2, -2)$ 的欧氏模长 $|\\mathbf{v}|$，逐分量除以模长得到单位方向向量 $\\mathbf{e}_l$。",
+        "rule": "单位化公式 $\\mathbf{e}_l = \\frac{\\mathbf{v}}{|\\mathbf{v}|} = \\frac{(a, b, c)}{\\sqrt{a^2 + b^2 + c^2}}$，方向导数公式中必须使用单位向量。",
+        "result": "$|\\mathbf{v}| = \\sqrt{1^2 + 2^2 + (-2)^2} = 3$，故 $\\mathbf{e}_l = \\left(\\frac{1}{3}, \\frac{2}{3}, -\\frac{2}{3}\\right)$。"
+      },
+      {
+        "title": "梯度点乘单位向量求值",
+        "action": "将梯度向量 $\\nabla f(P_0)$ 与单位方向向量 $\\mathbf{e}_l$ 做内积，得出该方向的方向导数。",
+        "rule": "可微函数方向导数公式 $\\left.\\frac{\\partial f}{\\partial l}\\right|_{P_0} = \\nabla f(P_0) \\cdot \\mathbf{e}_l$（结果可正可负）。",
+        "result": "$\\left.\\frac{\\partial f}{\\partial l}\\right|_{P_0} = (2, 4, 6) \\cdot \\left(\\frac{1}{3}, \\frac{2}{3}, -\\frac{2}{3}\\right) = \\frac{2 + 8 - 12}{3} = -\\frac{2}{3}$。"
+      }
+    ],
+    "pitfall": "方向向量漏除模长单位化是最高频白丢分错（会直接差 $|\\mathbf{v}|$ 倍）；此外方向导数是 $t \\to 0^+$ 的单侧极限，若函数在某点不可微则不能套梯度点积，必须退回定义计算。"
   },
   {
     "id": "calc-int-01",
@@ -1213,7 +1895,29 @@
       ],
       "answer_index": 3,
       "explanation": "交换积分次序三步法：① 写不等式组 $0 \\le y \\le 1,\\ y \\le x \\le 1$；② 画草图发现是直线 $y = x$ 下方、$x = 1$ 左侧、$y = 0$ 上方的三角形；③ 改写为 $X$-型区域（先 $y$ 后 $x$）：$0 \\le x \\le 1,\\ 0 \\le y \\le x$。内层对 $y$ 积分立即凑出因子 $x$：$\\int_0^1 x e^{x^2}\\,\\mathrm{d}x = \\frac{1}{2}\\left[e^{x^2}\\right]_0^1 = \\frac{e - 1}{2}$！"
-    }
+    },
+    "trigger": "累次积分的内层被积函数（如 $e^{x^2}$、$\\frac{\\sin x}{x}$）无法写出初等原函数时，必须画图还原积分区域并交换积分次序凑出导数因子。",
+    "steps": [
+      {
+        "title": "还原不等式并绘草图",
+        "action": "把累次积分 $\\int_0^1 \\mathrm{d}y \\int_y^1 e^{x^2}\\,\\mathrm{d}x$ 还原成二维区域不等式，并在坐标平面画出阴影三角形。",
+        "rule": "原积分对应 $Y$-型区域 $D = \\{(x, y) \\mid 0 \\le y \\le 1,\\; y \\le x \\le 1\\}$，边界为 $y = x,\\; x = 1,\\; y = 0$。",
+        "result": "确定 $D$ 为顶点在 $(0, 0),\\; (1, 0),\\; (1, 1)$ 的下直角三角形区域。"
+      },
+      {
+        "title": "改竖直穿线交换次序",
+        "action": "将穿线方向改为竖直向上（先对 $y$ 积分、后对 $x$ 积分），读出 $x$ 的范围及上下边界曲线。",
+        "rule": "$X$-型区域定限：外层取投影区间 $x \\in [0, 1]$，内层从下边界 $y = 0$ 穿到上边界 $y = x$。",
+        "result": "交换后原积分改写为 $I = \\int_0^1 \\mathrm{d}x \\int_0^x e^{x^2}\\,\\mathrm{d}y$。"
+      },
+      {
+        "title": "内层出因子凑微分收尾",
+        "action": "先对内层常数 $e^{x^2}$ 关于 $y$ 积分凑出因子 $x$，再对外层 $x e^{x^2}$ 凑微分求解。",
+        "rule": "$\\int_0^x e^{x^2}\\,\\mathrm{d}y = x e^{x^2}$，凑微分 $x\\,\\mathrm{d}x = \\frac{1}{2}\\mathrm{d}(x^2)$。",
+        "result": "$I = \\int_0^1 x e^{x^2}\\,\\mathrm{d}x = \\left[\\frac{1}{2}e^{x^2}\\right]_0^1 = \\frac{e - 1}{2}$。"
+      }
+    ],
+    "pitfall": "切忌不画草图凭脑子硬反解上下限（极易把左边界和右边界写反）；交换完成后可令被积函数为 $1$ 口算交换前后的区域面积是否相等，3 秒完成防错自检。"
   },
   {
     "id": "calc-int-02",
@@ -1251,7 +1955,29 @@
       ],
       "answer_index": 3,
       "explanation": "偏心圆极坐标定限两大雷区：① 圆盘 $(x-1)^2+y^2 \\le 1$ 完全位于右半平面（$x \\ge 0$），故极角 $\\theta \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$（绝不是 $[0, 2\\pi]$ 或 $[0, \\pi]$！）；② 别忘面积微元自带的 $r$，被积函数变成 $r \\cdot r = r^2$。计算：$I = 2\\int_0^{\\pi/2}\\frac{8}{3}\\cos^3\\theta\\,\\mathrm{d}\\theta = \\frac{16}{3}\\cdot\\frac{2}{3} = \\frac{32}{9}$！"
-    }
+    },
+    "trigger": "二重积分区域为过原点的偏心圆盘（如 $x^2 + y^2 \\le 2x$）且被积函数含 $\\sqrt{x^2 + y^2}$ 时，转极坐标并按切线严格限定 $\\theta$ 范围。",
+    "steps": [
+      {
+        "title": "化极坐标方程并定角度",
+        "action": "将偏心圆 $x^2 + y^2 \\le 2x$ 配方看出圆心位置，再代入 $x = r\\cos\\theta,\\; x^2+y^2 = r^2$ 确定 $\\theta$ 与 $r$ 的范围。",
+        "rule": "偏心圆 $(x - 1)^2 + y^2 \\le 1$ 全部位于右半平面 $x \\ge 0$，射线穿刺由原点切线定角 $\\theta \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$。",
+        "result": "化得极坐标不等式 $0 \\le r \\le 2\\cos\\theta$，$\\theta \\in \\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$。"
+      },
+      {
+        "title": "换被积式并乘雅可比",
+        "action": "将 $\\sqrt{x^2 + y^2}$ 替换为 $r$，同时将面积微元 $\\mathrm{d}x\\mathrm{d}y$ 替换为 $r\\,\\mathrm{d}r\\mathrm{d}\\theta$ 写出累次积分。",
+        "rule": "极坐标换元公式 $\\mathrm{d}x\\mathrm{d}y = r\\,\\mathrm{d}r\\mathrm{d}\\theta$，被积式整体化为 $r \\cdot r = r^2$。",
+        "result": "$I = \\int_{-\\pi/2}^{\\pi/2}\\mathrm{d}\\theta \\int_0^{2\\cos\\theta} r^2\\,\\mathrm{d}r = \\int_{-\\pi/2}^{\\pi/2} \\frac{8}{3}\\cos^3\\theta\\,\\mathrm{d}\\theta$。"
+      },
+      {
+        "title": "偶函数折半套点火收尾",
+        "action": "利用 $\\cos^3\\theta$ 在对称区间 $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$ 上的偶函数性质化为 $[0, \\frac{\\pi}{2}]$ 的两倍，再用点火公式计算。",
+        "rule": "奇数次华里士点火公式 $\\int_0^{\\pi/2}\\cos^3\\theta\\,\\mathrm{d}\\theta = \\frac{2}{3} \\cdot 1 = \\frac{2}{3}$。",
+        "result": "$I = 2 \\cdot \\frac{8}{3}\\int_0^{\\pi/2}\\cos^3\\theta\\,\\mathrm{d}\\theta = \\frac{16}{3} \\cdot \\frac{2}{3} = \\frac{32}{9}$。"
+      }
+    ],
+    "pitfall": "偏心圆 $x^2 + y^2 \\le 2x$ 虽然是整圆但原点在边界上，极角范围是 $\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]$ 绝不是 $[0, 2\\pi]$（否则 $\\cos\\theta < 0$ 会产生负半径错误）；同时切记面积微元自带雅可比因子 $r$。"
   },
   {
     "id": "calc-int-03",
@@ -1289,7 +2015,29 @@
       ],
       "answer_index": 1,
       "explanation": "形心公式是处理偏心圆、矩形、椭圆上线性被积函数的顶级秒杀技！圆盘 $(x-1)^2+(y-2)^2 \\le 4$ 的圆心就是形心 $(\\bar{x}, \\bar{y}) = (1, 2)$，半径 $R = 2 \\implies$ 面积 $S = \\pi R^2 = 4\\pi$。直接把形心坐标代入线性表达式再乘面积：$(3\\cdot 1 + 2 + 1) \\times 4\\pi = 24\\pi$！（A 错把偏心区域当成了关于原点对称区域！）"
-    }
+    },
+    "trigger": "偏心圆盘、椭圆或矩形等规则对称区域上积分线性函数 $ax + by + c$ 时，直接用“形心公式”一秒出结果，免去平移与展开。",
+    "steps": [
+      {
+        "title": "读出圆盘形心与面积",
+        "action": "由圆盘方程 $(x - 1)^2 + (y - 2)^2 \\le 4$ 直接确定均匀圆盘的几何中心（形心）与面积 $S(D)$。",
+        "rule": "圆盘 $(x - a)^2 + (y - b)^2 \\le R^2$ 的形心即圆心 $(\\bar{x}, \\bar{y}) = (a, b)$，面积 $S = \\pi R^2$。",
+        "result": "得形心 $(\\bar{x}, \\bar{y}) = (1, 2)$，半径 $R = 2$，面积 $S = \\pi \\cdot 2^2 = 4\\pi$。"
+      },
+      {
+        "title": "套形心公式拆分线性项",
+        "action": "利用二重积分的线性性质将 $I = \\iint_D (3x + y + 1)\\,\\mathrm{d}\\sigma$ 拆项并代入形心积分结论。",
+        "rule": "形心公式：$\\iint_D x\\,\\mathrm{d}\\sigma = \\bar{x}S$，$\\iint_D y\\,\\mathrm{d}\\sigma = \\bar{y}S$，$\\iint_D 1\\,\\mathrm{d}\\sigma = S$（本质等价于拆成 $(x - \\bar{x}) + \\bar{x}$ 消奇项）。",
+        "result": "$I = 3(\\bar{x}S) + (\\bar{y}S) + S = (3\\bar{x} + \\bar{y} + 1)S$。"
+      },
+      {
+        "title": "代入数值一步口算结果",
+        "action": "将 $\\bar{x} = 1,\\; \\bar{y} = 2,\\; S = 4\\pi$ 代入化简后的表达式算出精确积分值。",
+        "rule": "直接代数求值：$I = (3 \\times 1 + 2 + 1) \\times 4\\pi$。",
+        "result": "算得最终结果 $I = 6 \\times 4\\pi = 24\\pi$。"
+      }
+    ],
+    "pitfall": "切勿把偏心圆当成关于坐标轴对称的区域而错令 $\\iint_D x\\,\\mathrm{d}\\sigma = 0$！对称轴在 $x = 1$ 和 $y = 2$ 上，归零的是 $(x - 1)$ 与 $(y - 2)$ 的积分，而不是 $x$ 和 $y$ 本身。"
   },
   {
     "id": "calc-int-04",
@@ -1327,7 +2075,29 @@
       ],
       "answer_index": 1,
       "explanation": "先二后一（截面法）最易算错处：**看清截面圆的半径是 $\\sqrt{z}$ 还是 $z$！**固定高度 $z \\in [0, 2]$，切面满足 $x^2 + y^2 \\le z$，因此圆半径为 $R = \\sqrt{z}$，面积 $S(z) = \\pi (\\sqrt{z})^2 = \\pi z$（A 错写成 $\\pi z^2$！）。直接化为一元定积分：$I = \\int_0^2 \\pi z^3\\,\\mathrm{d}z = \\pi\\left[\\frac{z^4}{4}\\right]_0^2 = 4\\pi$！"
-    }
+    },
+    "trigger": "三重积分的被积函数仅含单一变量 $z$（如 $f(z)$）且区域水平截面为圆盘、椭圆或简单图形时，首选“先二后一（截面法）”一步化为一元定积分。",
+    "steps": [
+      {
+        "title": "定纵轴区间求水平截面",
+        "action": "由旋转抛物面 $z = x^2 + y^2$ 与顶平面 $z = 2$ 确定 $z$ 的取值区间，并写出固定高度 $z$ 处的水平截面区域 $D_z$。",
+        "rule": "先二后一（截面法）：$\\iiint_\\Omega f(z)\\,\\mathrm{d}V = \\int_{z_1}^{z_2} f(z)\\,S(z)\\,\\mathrm{d}z$，其中 $S(z) = \\iint_{D_z} \\mathrm{d}x\\mathrm{d}y$。",
+        "result": "确定 $z \\in [0, 2]$，高度 $z$ 处的水平截面为圆盘 $D_z: x^2 + y^2 \\le z$。"
+      },
+      {
+        "title": "算截面圆半径与面积",
+        "action": "由截面圆盘方程 $x^2 + y^2 \\le z$ 准确读出半径 $R(z)$，进而写出截面积函数 $S(z)$。",
+        "rule": "圆盘 $x^2 + y^2 \\le R^2$ 的半径是 $\\sqrt{z}$ 而非 $z$，面积 $S(z) = \\pi R^2$。",
+        "result": "半径 $R(z) = \\sqrt{z}$，截面积 $S(z) = \\pi (\\sqrt{z})^2 = \\pi z$。"
+      },
+      {
+        "title": "化一元定积分算出结果",
+        "action": "将被积函数 $z^2$ 与截面积 $S(z) = \\pi z$ 相乘，在 $[0, 2]$ 上做一元定积分收尾。",
+        "rule": "$I = \\int_0^2 z^2 \\cdot S(z)\\,\\mathrm{d}z = \\pi\\int_0^2 z^3\\,\\mathrm{d}z$。",
+        "result": "$I = \\pi \\left[\\frac{z^4}{4}\\right]_0^2 = \\pi \\cdot \\frac{16}{4} = 4\\pi$。"
+      }
+    ],
+    "pitfall": "截面积 $S(z)$ 极易看错半径把 $\\pi z$ 误写成 $\\pi z^2$；另注意仅当被积函数只含 $z$ 时才能直接乘 $S(z)$，若含 $x^2 + y^2$ 则在内层圆盘 $D_z$ 上仍须用极坐标单独积分。"
   },
   {
     "id": "calc-int-05",
@@ -1365,7 +2135,29 @@
       ],
       "answer_index": 1,
       "explanation": "柱面坐标定限防错两步：① 上下穿针定 $z$：从圆锥面 $z = r$ 穿入，到顶面 $z = 1$ 穿出（C 把上下界写成了 $0$ 到 $r$，算成了锥外区域！）；② 体积微元 $\\mathrm{d}V = r\\,\\mathrm{d}r\\mathrm{d}\\theta\\mathrm{d}z$ 乘上 $x^2+y^2 = r^2$ 得 $r^3$（A 忘乘 $r$！）。计算 $2\\pi\\int_0^1 r^3(1 - r)\\,\\mathrm{d}r = 2\\pi(\\frac{1}{4} - \\frac{1}{5}) = \\frac{\\pi}{10}$！"
-    }
+    },
+    "trigger": "三重积分区域由圆锥面与水平平面围成且被积函数含 $x^2 + y^2$ 时，选用柱面坐标按“上下穿针定 $z$、底面投影定 $r,\\theta$”最简洁。",
+    "steps": [
+      {
+        "title": "联立交线投影并上下穿",
+        "action": "联立圆锥面 $z = \\sqrt{x^2 + y^2}$ 与顶平面 $z = 1$ 求出交圆投影，再竖直向上穿线确定 $z$ 的上下限。",
+        "rule": "柱坐标 $x = r\\cos\\theta,\\; y = r\\sin\\theta,\\; z = z$，圆锥面化为 $z = r$，与 $z = 1$ 交于 $r = 1$。",
+        "result": "投影圆盘 $D_{xy}: r \\le 1$，柱坐标定限为 $\\theta \\in [0, 2\\pi],\\; r \\in [0, 1],\\; z \\in [r, 1]$。"
+      },
+      {
+        "title": "替换被积式带雅可比",
+        "action": "将被积函数 $x^2 + y^2$ 写成 $r^2$，乘以柱坐标体积微元的雅可比因子 $r$，写出三次累次积分。",
+        "rule": "柱面坐标体积微元 $\\mathrm{d}x\\mathrm{d}y\\mathrm{d}z = r\\,\\mathrm{d}r\\mathrm{d}\\theta\\mathrm{d}z$，故 $(x^2 + y^2)\\,\\mathrm{d}V = r^3\\,\\mathrm{d}r\\mathrm{d}\\theta\\mathrm{d}z$。",
+        "result": "写出标准累次积分 $I = \\int_0^{2\\pi}\\mathrm{d}\\theta \\int_0^1 r^3\\,\\mathrm{d}r \\int_r^1 \\mathrm{d}z$。"
+      },
+      {
+        "title": "逐层积分算出最终值",
+        "action": "先算最内层关于 $z$ 的积分得 $(1 - r)$，再分别对 $r$ 与 $\\theta$ 积分收尾。",
+        "rule": "$\\int_0^1 (r^3 - r^4)\\,\\mathrm{d}r = \\left[\\frac{r^4}{4} - \\frac{r^5}{5}\\right]_0^1 = \\frac{1}{20}$。",
+        "result": "$I = 2\\pi \\int_0^1 (r^3 - r^4)\\,\\mathrm{d}r = 2\\pi \\cdot \\frac{1}{20} = \\frac{\\pi}{10}$。"
+      }
+    ],
+    "pitfall": "两大考场失分点：一是漏乘柱坐标雅可比因子 $r$ 把 $r^3$ 错写成 $r^2$；二是上下穿针写反成 $z \\in [0, r]$（错算成了锥面外部区域），务必画纵剖面核对上下边界。"
   },
   {
     "id": "calc-line-01",
@@ -1403,7 +2195,29 @@
       ],
       "answer_index": 0,
       "explanation": "第一类曲线积分两大必用妙招：① **积分曲线方程直接代入被积函数**，$x^2+y^2 \\to 4$；② **奇零偶倍直接生效**（第一类曲线积分无方向，和重积分一样满足奇零偶倍！），$L$ 关于 $y$ 轴对称且 $2x$ 是 $x$ 的奇函数，故 $\\oint_L 2x\\,\\mathrm{d}s = 0$；③ 剩下 $4 \\times \\text{弧长}(L) = 4 \\times 2\\pi R = 4 \\times 4\\pi = 16\\pi$！"
-    }
+    },
+    "trigger": "第一类曲线积分（对弧长 $\\mathrm{d}s$）的积分路径为圆周或对称曲线且被积式含曲线方程因子时，先代曲线方程、再用奇偶对称消项，最后乘弧长秒算。",
+    "steps": [
+      {
+        "title": "代入曲线方程化简被积",
+        "action": "由于第一类曲线积分严格在圆周 $L: x^2 + y^2 = 4$ 上进行，直接将 $x^2 + y^2$ 替换为常数 $4$。",
+        "rule": "第一类曲线积分允许在积分前直接代入积分曲线方程化简被积函数。",
+        "result": "原积分化简为 $I = \\oint_L (4 + 2x)\\,\\mathrm{d}s = \\oint_L 4\\,\\mathrm{d}s + \\oint_L 2x\\,\\mathrm{d}s$。"
+      },
+      {
+        "title": "利用奇偶对称消去奇项",
+        "action": "检验圆周 $L: x^2 + y^2 = 4$ 关于 $y$ 轴的对称性及函数 $2x$ 关于 $x$ 的奇偶性，直接消去第二项。",
+        "rule": "第一类曲线积分无定向，与重积分一样严格满足“奇零偶倍”对称性质。",
+        "result": "因 $L$ 关于 $y$ 轴对称且 $2x$ 是 $x$ 的奇函数，故 $\\oint_L 2x\\,\\mathrm{d}s = 0$，仅剩 $I = \\oint_L 4\\,\\mathrm{d}s$。"
+      },
+      {
+        "title": "常数乘圆周长一步得解",
+        "action": "将常数 $4$ 提出积分号外，乘以半径 $R = 2$ 的圆周弧长 $2\\pi R$ 算出结果。",
+        "rule": "$\\oint_L \\mathrm{d}s$ 的几何意义即为曲线 $L$ 的总弧长 $2\\pi R$。",
+        "result": "$I = 4 \\times (2\\pi \\cdot 2) = 4 \\times 4\\pi = 16\\pi$。"
+      }
+    ],
+    "pitfall": "化为定积分计算第一类曲线积分时下限必须严格小于上限（保证 $\\mathrm{d}s > 0$）；若遇到极坐标曲线 $r = r(\\theta)$，弧长微元是 $\\sqrt{r^2 + (r')^2}\\,\\mathrm{d}\\theta$ 切勿错背成 $\\sqrt{1 + (r')^2}\\,\\mathrm{d}\\theta$。"
   },
   {
     "id": "calc-line-02",
@@ -1441,7 +2255,29 @@
       ],
       "answer_index": 0,
       "explanation": "看到丑陋曲线路径（如 $y = 2x^3$）的第一直觉：**立刻验 $\\frac{\\partial Q}{\\partial x} \\stackrel{?}{=} \\frac{\\partial P}{\\partial y}$！**本题 $\\frac{\\partial Q}{\\partial x} = 2x + 2y$，$\\frac{\\partial P}{\\partial y} = 2x + 2y$，在全平面单连通区域相等，积分与路径完全无关！改沿折线 $(0,0) \\to (1,0)$（$y=0,\\mathrm{d}y=0$ 积分为 $0$）再 $(1,0) \\to (1,2)$（$x=1,\\mathrm{d}x=0$）：$\\int_0^2 (1 + 2y)\\,\\mathrm{d}y = [y + y^2]_0^2 = 6$（与 $u(1,2)-u(0,0) = 6$ 双重验算一致）！"
-    }
+    },
+    "trigger": "第二类曲线积分给出高次曲折路径（如 $y = 2x^3$）连接两点时，切勿急着硬代入，第一步先验 $\\frac{\\partial Q}{\\partial x} = \\frac{\\partial P}{\\partial y}$ 判路径无关。",
+    "steps": [
+      {
+        "title": "验旋度判全平面路径无关",
+        "action": "对 $P = 2xy + y^2$ 关于 $y$ 求偏导、对 $Q = x^2 + 2xy$ 关于 $x$ 求偏导，检验两者是否恒等及区域单连通性。",
+        "rule": "在全平面单连通区域内，当且仅当 $\\frac{\\partial Q}{\\partial x} \\equiv \\frac{\\partial P}{\\partial y}$ 时，第二类曲线积分与路径无关。",
+        "result": "$\\frac{\\partial Q}{\\partial x} = 2x + 2y = \\frac{\\partial P}{\\partial y}$ 在 $\\mathbb{R}^2$ 上处处成立，积分仅取决于起点 $(0, 0)$ 与终点 $(1, 2)$。"
+      },
+      {
+        "title": "偏积分或折线法选最简",
+        "action": "用偏积分法求原函数 $u(x, y)$（同时可沿折线 $(0,0) \\to (1,0) \\to (1,2)$ 交叉验算）。",
+        "rule": "由 $u'_x = 2xy + y^2$ 偏积分得 $u = x^2 y + xy^2 + \\varphi(y)$，再由 $u'_y = x^2 + 2xy + \\varphi'(y) = Q$ 定出 $\\varphi'(y) = 0$。",
+        "result": "求得原函数 $u(x, y) = x^2 y + xy^2$（取常数 $0$）。"
+      },
+      {
+        "title": "终点减起点算精确积分",
+        "action": "直接套用原函数牛顿-莱布尼茨公式计算 $u(1, 2) - u(0, 0)$，并用折线积分核对。",
+        "rule": "路径无关时 $\\int_A^B P\\,\\mathrm{d}x + Q\\,\\mathrm{d}y = u(B) - u(A)$；折线 $(1, 0) \\to (1, 2)$ 上 $x = 1,\\; \\mathrm{d}x = 0$。",
+        "result": "$I = u(1, 2) - u(0, 0) = (1^2 \\cdot 2 + 1 \\cdot 2^2) - 0 = 6$（与折线积分 $\\int_0^2 (1 + 2y)\\,\\mathrm{d}y = 6$ 一致）。"
+      }
+    ],
+    "pitfall": "路径无关必须满足区域单连通（区域内无奇点洞），若存在奇点则替换路径严禁跨过奇点；若需直接参数化计算，定积分下限必须对应起点参数、上限对应终点参数，允许下限大于上限。"
   },
   {
     "id": "calc-line-03",
@@ -1479,7 +2315,29 @@
       ],
       "answer_index": 3,
       "explanation": "画图定方向防反号：圆 $(x-1)^2 + y^2 = 1$ 的上半圆周从右端 $A(2,0)$ 绕到左端 $O(0,0)$，再补底边 $L_1$ 从 $O(0,0)$ 回到 $A(2,0)$，人沿边界走区域 $D$ 始终在左侧，正是**逆时针正向**！格林公式：$Q'_x - P'_y = e^x\\cos y - (e^x\\cos y - 2) = 2$（指数三角项完美抵消！）；底边 $L_1$ 上 $y=0,\\ \\mathrm{d}y=0 \\implies I_{L_1} = 0$；故 $I = 2 \\times \\text{半圆面积}\\left(\\frac{1}{2}\\pi\\cdot 1^2\\right) = \\pi$！"
-    }
+    },
+    "trigger": "开放平面弧线上的第二类曲线积分被积式复杂、但 $Q'_x - P'_y$ 化简后极为简洁时，立刻补坐标轴直线段封闭区域并用格林公式求解。",
+    "steps": [
+      {
+        "title": "补直线段并画图定正向",
+        "action": "为上半圆周 $L: y = \\sqrt{2x - x^2}$ 从 $A(2, 0)$ 到 $O(0, 0)$ 补上有向直线段 $L_1: y = 0$（从 $O(0, 0)$ 到 $A(2, 0)$），判断闭环方向。",
+        "rule": "沿封闭边界 $L + L_1$ 行走时，所围半圆区域 $D$ 始终在左手边即为正向（逆时针），格林公式右端取 $+$。",
+        "result": "$L + L_1$ 构成半圆域 $D: (x - 1)^2 + y^2 \\le 1,\\; y \\ge 0$ 的逆时针正向闭边界，且 $P, Q$ 在 $D$ 内无奇点。"
+      },
+      {
+        "title": "算旋度差套格林得总式",
+        "action": "分别计算 $Q'_x$ 与 $P'_y$ 作差消去指数三角项，建立格林公式总等式。",
+        "rule": "格林公式：$\\int_L + \\int_{L_1} = \\iint_D \\left(\\frac{\\partial Q}{\\partial x} - \\frac{\\partial P}{\\partial y}\\right)\\mathrm{d}x\\mathrm{d}y$（切记先 $Q'_x$ 后 $P'_y$）。",
+        "result": "$Q'_x - P'_y = e^x\\cos y - (e^x\\cos y - 2) = 2$，得 $I + I_{L_1} = \\iint_D 2\\,\\mathrm{d}x\\mathrm{d}y = 2 \\cdot \\frac{\\pi \\cdot 1^2}{2} = \\pi$。"
+      },
+      {
+        "title": "算补线段并移项得结果",
+        "action": "在补线段 $L_1: y = 0$（$x$ 从 $0$ 到 $2$）上计算 $I_{L_1}$，随后移项求出原积分 $I$。",
+        "rule": "在直线 $y = 0$ 上 $\\mathrm{d}y = 0$ 且 $\\sin 0 = 0$，代入 $P(x, 0) = e^x\\sin 0 - 2\\cdot 0 = 0$。",
+        "result": "$I_{L_1} = \\int_0^2 0\\,\\mathrm{d}x = 0$，移项得 $I = \\pi - 0 = \\pi$。"
+      }
+    ],
+    "pitfall": "格林公式被积式严格是 $Q'_x - P'_y$ 切勿减反；另务必画草图标出弧线起止箭头，从 $(2, 0)$ 经上半圆到 $(0, 0)$ 是逆时针（正向），若题目反写成从 $(0, 0)$ 到 $(2, 0)$ 则是顺时针须加负号。"
   },
   {
     "id": "calc-line-04",
@@ -1517,7 +2375,29 @@
       ],
       "answer_index": 3,
       "explanation": "格林公式挖洞经典母题：在除去原点的双连通区域上 $Q'_x - P'_y = 0$，但**原点在闭曲线内部绝对不能直接套格林得出 $0$**！在内部挖小圆 $C_\\varepsilon$（顺时针），由格林得 $I + I_{C_\\varepsilon^-} = 0 \\implies I = I_{C_\\varepsilon^+}$，再把分母代入常数 $\\varepsilon^2$ 提出，对光滑无奇点的分子用格林得 $\\frac{1}{\\varepsilon^2}\\iint_{D_\\varepsilon} 2\\,\\mathrm{d}\\sigma = 2\\pi$（只要逆时针绕原点一圈，不论外圈是椭圆还是多边形，值恒为 $2\\pi$！）。"
-    }
+    },
+    "trigger": "包围原点 $(0, 0)$ 的任意平面闭曲线上，被积式分母含 $x^2 + y^2$ 且非原点处 $Q'_x - P'_y = 0$ 时，立刻用格林公式“挖同心小圆 + 二次格林”求解。",
+    "steps": [
+      {
+        "title": "验非原点处格林被积式",
+        "action": "在除去原点 $(0, 0)$ 的区域内，计算 $P = \\frac{-y}{x^2 + y^2}$ 与 $Q = \\frac{x}{x^2 + y^2}$ 的偏导差 $Q'_x - P'_y$。",
+        "rule": "商求导得 $\\frac{\\partial Q}{\\partial x} = \\frac{y^2 - x^2}{(x^2 + y^2)^2}$，$\\frac{\\partial P}{\\partial y} = \\frac{y^2 - x^2}{(x^2 + y^2)^2}$。",
+        "result": "在 $(x, y) \\ne (0, 0)$ 处恒有 $Q'_x - P'_y = 0$，但原点在椭圆 $L$ 内部不可直接套单连通格林得 $0$。"
+      },
+      {
+        "title": "挖顺时针小圆转移路径",
+        "action": "在椭圆 $\\frac{x^2}{4} + \\frac{y^2}{9} = 1$ 内部作充分小的圆周 $C_\\varepsilon: x^2 + y^2 = \\varepsilon^2$ 取顺时针方向，对环域 $D_1$ 套复连通格林公式。",
+        "rule": "外逆内顺构成复连通域正向边界：$\\oint_L + \\oint_{C_\\varepsilon^-} = \\iint_{D_1} 0\\,\\mathrm{d}\\sigma = 0$，移项并反号转为逆时针 $C_\\varepsilon^+$。",
+        "result": "得 $I = -\\oint_{C_\\varepsilon^-} = \\oint_{C_\\varepsilon^+} \\frac{-y\\,\\mathrm{d}x + x\\,\\mathrm{d}y}{x^2 + y^2}$。"
+      },
+      {
+        "title": "提常数分母二次格林算",
+        "action": "在圆周 $C_\\varepsilon^+$ 上将分母 $x^2 + y^2$ 替换为常数 $\\varepsilon^2$ 提到积分号外，再对无奇点的分子二次使用格林公式。",
+        "rule": "对 $-y\\,\\mathrm{d}x + x\\,\\mathrm{d}y$ 在圆盘 $D_\\varepsilon$ 上满足 $Q'_x - P'_y = 1 - (-1) = 2$，圆面积 $S(D_\\varepsilon) = \\pi\\varepsilon^2$。",
+        "result": "$I = \\frac{1}{\\varepsilon^2}\\iint_{D_\\varepsilon} 2\\,\\mathrm{d}\\sigma = \\frac{2}{\\varepsilon^2} \\cdot \\pi\\varepsilon^2 = 2\\pi$（与外圈椭圆形状无关）。"
+      }
+    ],
+    "pitfall": "只要奇点在闭曲线内部就严禁直接由 $Q'_x = P'_y$ 断定积分为 $0$；同时核对两个符号：外圈定向是逆时针还是顺时针，以及分子是 $(-y\\,\\mathrm{d}x + x\\,\\mathrm{d}y)$（得 $+2\\pi$）还是反号 $(y\\,\\mathrm{d}x - x\\,\\mathrm{d}y)$（得 $-2\\pi$）。"
   },
   {
     "id": "calc-line-05",
@@ -1555,7 +2435,29 @@
       ],
       "answer_index": 2,
       "explanation": "斯托克斯公式三步拆解：① 算旋度 $\\begin{vmatrix}\\mathbf{i}&\\mathbf{j}&\\mathbf{k}\\\\\\partial_x&\\partial_y&\\partial_z\\\\y&z&x\\end{vmatrix} = (-1, -1, -1)$（符号最易写反！）；② 找右手系法向量：从 $+z$ 看逆时针对应平面上侧，$\\mathbf{n} = \\frac{1}{\\sqrt{3}}(1,1,1)$，点乘得 $-\\sqrt{3}$；③ **算交圆半径千万别直接当成球半径 $1$！**球心到平面距离 $d = \\frac{1}{\\sqrt{3}}$，故交圆半径 $r = \\sqrt{1 - d^2} = \\sqrt{\\frac{2}{3}}$，面积 $\\frac{2\\pi}{3}$，相乘得 $-\\frac{2\\sqrt{3}\\pi}{3}$！"
-    }
+    },
+    "trigger": "空间闭曲线 $\\Gamma$ 由平面与球面（或柱面）相交给出，求空间第二类曲线积分时，首选斯托克斯公式将其转化为交线所围平面圆盘 $\\Sigma$ 上的曲面积分。",
+    "steps": [
+      {
+        "title": "按行列式算向量场旋度",
+        "action": "对被积向量场 $\\mathbf{F} = (y, z, x)$ 展开斯托克斯三阶行列式，精准算出旋度向量 $\\nabla \\times \\mathbf{F}$。",
+        "rule": "$\\nabla \\times \\mathbf{F} = \\left(R'_y - Q'_z,\\; P'_z - R'_x,\\; Q'_x - P'_y\\right)$，注意第二分量自带负号化为 $P'_z - R'_x$。",
+        "result": "算得旋度常向量 $\\nabla \\times \\mathbf{F} = (0 - 1,\\; 0 - 1,\\; 0 - 1) = (-1, -1, -1)$。"
+      },
+      {
+        "title": "右手定则定平面法向量",
+        "action": "取 $\\Gamma$ 所围平面圆盘 $\\Sigma: x + y + z = 1$（$x^2 + y^2 + z^2 \\le 1$），根据从 $+z$ 轴看逆时针按右手定则定出单位法向量 $\\mathbf{n}_0$。",
+        "rule": "从 $+z$ 轴看为逆时针对应平面上侧（法向量第三分量 $> 0$），平面 $Ax+By+Cz=D$ 单位法向量为 $\\frac{(A,B,C)}{\\sqrt{A^2+B^2+C^2}}$。",
+        "result": "得单位法向量 $\\mathbf{n}_0 = \\frac{1}{\\sqrt{3}}(1, 1, 1)$，与旋度点乘得 $(\\nabla \\times \\mathbf{F})\\cdot\\mathbf{n}_0 = \\frac{-3}{\\sqrt{3}} = -\\sqrt{3}$。"
+      },
+      {
+        "title": "算球截交圆面积得终值",
+        "action": "计算球心 $(0, 0, 0)$ 到平面 $x + y + z = 1$ 的距离 $d$，用勾股定理求交圆半径 $r$ 与圆盘面积并相乘。",
+        "rule": "点到平面距离 $d = \\frac{|D|}{\\sqrt{A^2+B^2+C^2}}$，截圆半径 $r = \\sqrt{R^2 - d^2}$，面积 $S(\\Sigma) = \\pi r^2$。",
+        "result": "$d = \\frac{1}{\\sqrt{3}}$，故 $r = \\sqrt{1 - \\frac{1}{3}} = \\sqrt{\\frac{2}{3}}$，$S(\\Sigma) = \\frac{2\\pi}{3}$，最终 $I = -\\sqrt{3} \\cdot \\frac{2\\pi}{3} = -\\frac{2\\sqrt{3}\\pi}{3}$。"
+      }
+    ],
+    "pitfall": "平面不过球心时交圆半径不是球半径 $1$，必须先算球心距 $d$ 再用 $\\sqrt{R^2 - d^2}$ 求半径；展开旋度行列式时切勿漏掉第二列代数余子式自带的负号。"
   },
   {
     "id": "calc-ser-01",
@@ -1593,7 +2495,29 @@
       ],
       "answer_index": 0,
       "explanation": "正项级数选型铁律：**见阶乘 $n!$ 或乘积型通项，第一时间上比值判别法！**小心分子分母别翻反：$\\frac{u_{n+1}}{u_n} = \\frac{2^{n+1}(n+1)!}{(n+1)^{n+1}} \\cdot \\frac{n^n}{2^n n!} = 2\\left(\\frac{n}{n+1}\\right)^n = \\frac{2}{(1 + 1/n)^n} \\to \\frac{2}{e} \\approx 0.736 < 1$，直接断定收敛！"
-    }
+    },
+    "trigger": "正项级数通项同时含有阶乘 $n!$、指数 $a^n$ 或 $n^n$ 乘积结构时，第一时间启用比值判别法（达朗贝尔判别法）化简消阶乘。",
+    "steps": [
+      {
+        "title": "列相邻项比值并约分",
+        "action": "针对正项通项 $u_n = \\frac{2^n n!}{n^n}$，写出 $\\frac{u_{n+1}}{u_n}$ 并约去公因子 $2^n$、$n!$ 及 $(n + 1)$。",
+        "rule": "比值判别法：计算 $\\rho = \\lim_{n\\to\\infty}\\frac{u_{n+1}}{u_n}$，注意 $(n + 1)! = (n + 1)\\cdot n!$ 且 $(n + 1)^{n+1} = (n + 1)(n + 1)^n$。",
+        "result": "$\\frac{u_{n+1}}{u_n} = \\frac{2^{n+1}(n+1)!}{(n+1)^{n+1}} \\cdot \\frac{n^n}{2^n n!} = 2\\left(\\frac{n}{n+1}\\right)^n = \\frac{2}{\\left(1 + \\frac{1}{n}\\right)^n}$。"
+      },
+      {
+        "title": "套第二重要极限求比值",
+        "action": "对化简后的分母 $\\left(1 + \\frac{1}{n}\\right)^n$ 取 $n \\to \\infty$ 的极限，得出比值极限 $\\rho$。",
+        "rule": "第二重要极限 $\\lim_{n\\to\\infty}\\left(1 + \\frac{1}{n}\\right)^n = e \\approx 2.718$。",
+        "result": "算得 $\\rho = \\lim_{n\\to\\infty}\\frac{2}{\\left(1 + \\frac{1}{n}\\right)^n} = \\frac{2}{e}$。"
+      },
+      {
+        "title": "与一比大小定敛散结论",
+        "action": "将比值极限 $\\rho = \\frac{2}{e}$ 与判别红线 $1$ 比较大小，得出级数敛散性结论。",
+        "rule": "达朗贝尔判别结论：$\\rho < 1$ 时正项级数收敛，$\\rho > 1$ 时发散，$\\rho = 1$ 时方法失效。",
+        "result": "因 $e > 2$，故 $\\rho = \\frac{2}{e} < 1$，原正项级数收敛。"
+      }
+    ],
+    "pitfall": "写比值时切忌把 $\\frac{u_{n+1}}{u_n}$ 翻反成 $\\frac{u_n}{u_{n+1}}$；另牢记比值法算出 $\\rho = 1$ 时仅仅是方法失效（不能判发散），且 $\\lim u_n = 0$ 只是收敛必要非充分条件。"
   },
   {
     "id": "calc-ser-02",
@@ -1631,7 +2555,29 @@
       ],
       "answer_index": 2,
       "explanation": "交错级数最常见两个概念错：① 把 $\\lim u_n = 0$ 错当成收敛充分条件；② 看到 $p$-级数 $p = \\frac{1}{2} \\le 1$ 就直接判原交错级数发散！记住：**加绝对值发散后，不能停步，必须用莱布尼茨判别法检验原级数**——本题 $u_n = \\frac{1}{\\sqrt{n}}$ 单调递减且趋于 $0$，故原级数收敛，最终结论为**条件收敛**！"
-    }
+    },
+    "trigger": "变号交错级数 $\\sum (-1)^{n-1} u_n$ 要求判别绝对收敛、条件收敛还是发散时，严格执行“先加绝对值判正项、发散再上莱布尼茨”两步法。",
+    "steps": [
+      {
+        "title": "加绝对值判正项敛散",
+        "action": "去掉交错符号 $(-1)^{n-1}$，考察对应的正项级数 $\\sum_{n=1}^\\infty \\left|(-1)^{n-1}\\frac{1}{\\sqrt{n}}\\right| = \\sum_{n=1}^\\infty \\frac{1}{n^{1/2}}$。",
+        "rule": "$p$-级数判别标杆：$\\sum_{n=1}^\\infty \\frac{1}{n^p}$ 当 $p > 1$ 时收敛，$p \\le 1$ 时发散。",
+        "result": "此处 $p = \\frac{1}{2} \\le 1$，故绝对值级数发散，原级数不是绝对收敛（须继续检验原级数本身）。"
+      },
+      {
+        "title": "验莱布尼茨两项前提",
+        "action": "对正项通项 $u_n = \\frac{1}{\\sqrt{n}}$ 逐条核对莱布尼茨判别法的单调递减性与趋零性。",
+        "rule": "莱布尼茨判别法：若 $u_n > 0$ 满足① $u_{n+1} \\le u_n$（单调递减）且② $\\lim_{n\\to\\infty} u_n = 0$，则交错级数收敛。",
+        "result": "$\\frac{1}{\\sqrt{n+1}} < \\frac{1}{\\sqrt{n}}$ 严格单调递减，且 $\\lim_{n\\to\\infty}\\frac{1}{\\sqrt{n}} = 0$，两条全满足，故原交错级数收敛。"
+      },
+      {
+        "title": "综合两步给出精准定性",
+        "action": "汇总第一步“绝对值级数发散”与第二步“原级数收敛”，写出最终敛散性分类。",
+        "rule": "条件收敛定义：$\\sum a_n$ 收敛但 $\\sum |a_n|$ 发散。",
+        "result": "结论：交错级数 $\\sum_{n=1}^\\infty (-1)^{n-1}\\frac{1}{\\sqrt{n}}$ 条件收敛。"
+      }
+    ],
+    "pitfall": "加绝对值发散后绝不能直接断定原交错级数发散（会漏判条件收敛）；另切记等价无穷小比较法只适用于同号正项级数，严禁直接用于交错级数（如 $\\ln(1 + \\frac{(-1)^n}{\\sqrt{n}})$ 须泰勒展开拆项）。"
   },
   {
     "id": "calc-ser-03",
@@ -1669,7 +2615,29 @@
       ],
       "answer_index": 2,
       "explanation": "求幂级数收敛域必须坚持**“求半径 $\\to$ 写开区间 $\\to$ 必验两头端点”**！本题中心 $x_0 = 1$，$R = \\lim \\left|\\frac{a_n}{a_{n+1}}\\right| = 2$，开区间 $(1-2, 1+2) = (-1, 3)$。① 代入 $x = -1$：$\\sum \\frac{(-2)^n}{n\\cdot 2^n} = \\sum \\frac{(-1)^n}{n}$，收敛；② 代入 $x = 3$：$\\sum \\frac{2^n}{n\\cdot 2^n} = \\sum \\frac{1}{n}$，发散。故收敛域为 $[-1, 3)$！"
-    }
+    },
+    "trigger": "求幂级数 $\\sum a_n (x - x_0)^n$ 的收敛半径与收敛域时，严格按“求半径 $R$、写开区间 $(x_0 - R, x_0 + R)$、逐一检验左右端点”三步作答。",
+    "steps": [
+      {
+        "title": "算系数比值定收敛半径",
+        "action": "提取中心 $x_0 = 1$ 与系数 $a_n = \\frac{1}{n \\cdot 2^n}$，计算收敛半径 $R$ 并写出收敛开区间。",
+        "rule": "标准幂级数收敛半径公式 $R = \\lim_{n\\to\\infty}\\left|\\frac{a_n}{a_{n+1}}\\right|$，收敛区间为 $(x_0 - R,\\; x_0 + R)$。",
+        "result": "$R = \\lim_{n\\to\\infty}\\frac{(n + 1)2^{n+1}}{n \\cdot 2^n} = 2$，得收敛区间 $(1 - 2,\\; 1 + 2) = (-1, 3)$。"
+      },
+      {
+        "title": "代左端点验交错调和",
+        "action": "将左端点 $x = -1$ 代入原幂级数，化简通项并判别所得常数项级数的敛散性。",
+        "rule": "代入后化为交错调和级数 $\\sum_{n=1}^\\infty \\frac{(-1)^n}{n}$，由莱布尼茨判别法（$\\frac{1}{n}$ 递减趋于 $0$）收敛。",
+        "result": "$x = -1$ 时级数为 $\\sum_{n=1}^\\infty \\frac{(-2)^n}{n\\cdot 2^n} = \\sum_{n=1}^\\infty \\frac{(-1)^n}{n}$，收敛，故左端点取闭括号。"
+      },
+      {
+        "title": "代右端点验调和定域",
+        "action": "将右端点 $x = 3$ 代入原幂级数判别敛散性，综合左右端点结果写出完整收敛域。",
+        "rule": "调和级数 $\\sum_{n=1}^\\infty \\frac{1}{n}$ 是 $p = 1$ 的 $p$-级数，必然发散。",
+        "result": "$x = 3$ 时级数为 $\\sum_{n=1}^\\infty \\frac{2^n}{n\\cdot 2^n} = \\sum_{n=1}^\\infty \\frac{1}{n}$，发散，故最终收敛域为 $[-1, 3)$。"
+      }
+    ],
+    "pitfall": "收敛区间不含端点，而求收敛域必须显式写出左右两个端点的逐一检验过程（漏检必扣分）；若遇缺项幂级数（如 $(x-1)^{2n}$），切勿套 $R = |a_n / a_{n+1}|$，须对含 $x$ 整体做比值法。"
   },
   {
     "id": "calc-ser-04",
@@ -1707,7 +2675,29 @@
       ],
       "answer_index": 0,
       "explanation": "幂级数求和三板斧之一——**先导后积（分母含 $n$ 就求导消分母！）**：① 先记初值 $S(0) = 0$；② 逐项求导得 $S'(x) = \\sum_{n=1}^\\infty x^{2n-2} = 1 + x^2 + x^4 + \\cdots$（首项为 $1$、公比 $x^2$），求和得 $\\frac{1}{1 - x^2}$（$|x| < 1$）；③ 定积分还原：$S(x) = S(0) + \\int_0^x \\frac{1}{1 - t^2}\\,\\mathrm{d}t = \\frac{1}{2}\\ln\\frac{1 + x}{1 - x}$！"
-    }
+    },
+    "trigger": "幂级数通项中分母含有一次因子 $(2n - 1)$ 且与幂次 $x^{2n-1}$ 匹配时，优先采用“先逐项求导消分母、等比求和、再定积分还原”三板斧。",
+    "steps": [
+      {
+        "title": "记初值并逐项求导消母",
+        "action": "先记录 $S(0)$ 的值，再在收敛区间 $(-1, 1)$ 内对 $S(x) = \\sum_{n=1}^\\infty \\frac{x^{2n-1}}{2n-1}$ 逐项求导消去分母 $(2n - 1)$。",
+        "rule": "幂级数在收敛区间内部可逐项求导：$\\left(\\frac{x^{2n-1}}{2n-1}\\right)' = x^{2n-2}$。",
+        "result": "$S(0) = 0$，且 $S'(x) = \\sum_{n=1}^\\infty x^{2n-2} = 1 + x^2 + x^4 + x^6 + \\text{高次项}$。"
+      },
+      {
+        "title": "套等比级数标杆求导式",
+        "action": "识别 $S'(x)$ 是首项为 $1$、公比为 $x^2$（$|x^2| < 1$）的几何级数，直接写出闭合解析式。",
+        "rule": "无穷等比级数求和公式：$\\sum_{k=0}^\\infty q^k = \\frac{1}{1 - q}$（$|q| < 1$）。",
+        "result": "在 $(-1, 1)$ 内求得导函数闭合式 $S'(x) = \\frac{1}{1 - x^2}$。"
+      },
+      {
+        "title": "定积分还原并核对初值",
+        "action": "对 $S'(t) = \\frac{1}{1 - t^2}$ 从 $0$ 到 $x$ 积分并加上 $S(0) = 0$，裂项积分得出和函数 $S(x)$。",
+        "rule": "$S(x) = S(0) + \\int_0^x S'(t)\\,\\mathrm{d}t$，利用基本积分公式 $\\int \\frac{\\mathrm{d}t}{1 - t^2} = \\frac{1}{2}\\ln\\left|\\frac{1 + t}{1 - t}\\right| + C$。",
+        "result": "在 $x \\in (-1, 1)$ 内得 $S(x) = \\int_0^x \\frac{1}{1 - t^2}\\,\\mathrm{d}t = \\frac{1}{2}\\ln\\frac{1 + x}{1 - x}$。"
+      }
+    ],
+    "pitfall": "定积分还原时切勿忘记初值项 $S(0)$ 及起始下标（$n=0$ 与 $n=1$ 错位常漏首项常数 $1$）；若求和过程中曾提出 $\\frac{1}{x}$ 导致闭式在 $x = 0$ 无定义，务必单独写出 $x = 0$ 的分段值。"
   },
   {
     "id": "calc-ser-05",
@@ -1745,7 +2735,29 @@
       ],
       "answer_index": 2,
       "explanation": "傅里叶级数端点求和头号坑：**必须做 $2\\pi$ 周期延拓，绝不能只看区间内部的单侧极限！**① 在 $x = 0$：$S(0) = \\frac{f(0^-) + f(0^+)}{2} = \\frac{0 + 2}{2} = 1$；② 在端点 $x = \\pi$：左极限 $f(\\pi^-) = \\pi + 2$，右极限由周期性等于左端点右极限 $f(-\\pi^+) = 0$，故 $S(\\pi) = \\frac{(\\pi + 2) + 0}{2} = \\frac{\\pi}{2} + 1$！"
-    }
+    },
+    "trigger": "周期函数展开成傅里叶级数并询问在间断点或周期端点处的和函数值 $S(x_0)$ 时，无需展开系数，直接套用狄利克雷收敛定理与周期延拓秒算。",
+    "steps": [
+      {
+        "title": "内部间断点取左右均值",
+        "action": "分别求出分段函数 $f(x)$ 在区间内部跳跃间断点 $x = 0$ 处的左极限 $f(0^-)$ 与右极限 $f(0^+)$ 并取算术平均。",
+        "rule": "狄利克雷收敛定理：在第一类间断点 $x_0$ 处，傅里叶级数收敛于 $S(x_0) = \\frac{f(x_0^-) + f(x_0^+)}{2}$。",
+        "result": "$f(0^-) = 0$，$f(0^+) = 0 + 2 = 2$，故 $S(0) = \\frac{0 + 2}{2} = 1$。"
+      },
+      {
+        "title": "周期延拓定端点右极限",
+        "action": "针对周期端点 $x = \\pi$，先写出本周期左侧逼近的 $f(\\pi^-)$，再利用 $2\\pi$ 周期延拓将 $f(\\pi^+)$ 等价平移到左端点 $f(-\\pi^+)$。",
+        "rule": "以 $2\\pi$ 为周期延拓时，端点交界处满足 $f(\\pi^+) = f(-\\pi^+)$，故 $S(\\pm\\pi) = \\frac{f(\\pi^-) + f(-\\pi^+)}{2}$。",
+        "result": "算得 $f(\\pi^-) = \\pi + 2$，而 $f(\\pi^+) = f(-\\pi^+) = 0$。"
+      },
+      {
+        "title": "求端点极限平均得终值",
+        "action": "将周期端点 $x = \\pi$ 的左右单侧极限代入狄利克雷平均公式算出 $S(\\pi)$。",
+        "rule": "端点收敛值只取决于两端单侧极限之和的一半，与原函数在端点处如何赋值无关。",
+        "result": "$S(\\pi) = \\frac{(\\pi + 2) + 0}{2} = \\frac{\\pi}{2} + 1$。"
+      }
+    ],
+    "pitfall": "求周期端点 $S(\\pi)$ 切忌直接代入原表达式 $f(\\pi)$ 而忘记做 $2\\pi$ 周期延拓取 $f(-\\pi^+)$；若问 $S(3\\pi)$ 等超界点，须先按周期平移回 $[-\\pi, \\pi]$ 再用狄利克雷定理，且写傅里叶展开时常数项是 $\\frac{a_0}{2}$ 而非 $a_0$。"
   },
   {
     "id": "calc-ode-01",
@@ -1783,7 +2795,29 @@
       ],
       "answer_index": 0,
       "explanation": "一阶线性方程 $y' + P(x)y = Q(x)$ 两大防错铁律：① 积分因子 $\\mu(x) = e^{\\int \\frac{1}{x}\\,\\mathrm{d}x} = x$，两边同乘 $x$ 立刻凑成 $(xy)' = \\sin x$（比死背长公式快三倍且不易错符号！）；② **积分常数 $C$ 必须在除以 $x$ 之前就加上**（B 把 $C$ 留在括号外漏除以 $x$ 是最高频丢分错误！），最终得 $y = \\frac{C - \\cos x}{x}$！"
-    }
+    },
+    "trigger": "方程已为标准一阶线性非齐次形式 $y' + P(x)y = Q(x)$ 时，用积分因子 $\\mu(x) = e^{\\int P(x)\\,\\mathrm{d}x}$ 凑全导数（或直接套通解公式）一步求解。",
+    "steps": [
+      {
+        "title": "求积分因子凑全导数",
+        "action": "识别标准型中 $P(x) = \\frac{1}{x}$、$Q(x) = \\frac{\\sin x}{x}$（$x > 0$），算出积分因子 $\\mu(x)$ 并同乘方程两边。",
+        "rule": "积分因子 $\\mu(x) = e^{\\int P(x)\\,\\mathrm{d}x} = e^{\\ln x} = x$（$x > 0$），乘后左端必化为 $(\\mu(x)y)'$。",
+        "result": "方程两边同乘 $x$ 得 $x y' + y = \\sin x$，即全导数形式 $(xy)' = \\sin x$。"
+      },
+      {
+        "title": "两侧积分并及时加常数",
+        "action": "对全导数等式 $(xy)' = \\sin x$ 两边关于 $x$ 积分，并在除以 $x$ 之前立即补上任意常数 $C$。",
+        "rule": "不定积分 $\\int \\sin x\\,\\mathrm{d}x = -\\cos x + C$，常数 $C$ 必须留在被除的整体内。",
+        "result": "积分得 $xy = -\\cos x + C$。"
+      },
+      {
+        "title": "同除因子写出最终通解",
+        "action": "因题设 $x > 0$，将等式两边同除以 $x$ 显式解出 $y$，写成规范通解。",
+        "rule": "等价于套通解公式 $y = e^{-\\int P\\,\\mathrm{d}x}\\left(\\int Q e^{\\int P\\,\\mathrm{d}x}\\,\\mathrm{d}x + C\\right)$。",
+        "result": "最终通解为 $y = \\frac{C - \\cos x}{x}$（$x > 0$，$C$ 为任意常数）。"
+      }
+    ],
+    "pitfall": "两大考场失分点：一是把常数 $C$ 留在括号外忘了除以 $x$ 错写成 $y = -\\frac{\\cos x}{x} + C$；二是遇到 $a(x)y' + b(x)y = c(x)$ 没先除首项系数 $a(x)$ 化标准型就直接套公式。"
   },
   {
     "id": "calc-ode-02",
@@ -1821,7 +2855,29 @@
       ],
       "answer_index": 2,
       "explanation": "欧拉方程头号陷阱：**$x^2 y'' = D(D - 1)y$，千万不能错写成 $D^2 y$！**代入得 $[D(D-1) + 3D + 1]y = (D^2 + 2D + 1)y = 0$，特征根 $r_1 = r_2 = -1$，关于 $t$ 的通解为 $y = (C_1 + C_2 t)e^{-t}$，最后把 $t = \\ln x,\\ e^{-t} = \\frac{1}{x}$ 换回 $x$ 得 $y = \\frac{C_1 + C_2 \\ln x}{x}$！"
-    }
+    },
+    "trigger": "二阶线性方程中 $x$ 的幂次与导数阶数严格匹配（$x^2 y'' + a x y' + b y = 0$，欧拉方程）时，立刻作换元 $x = e^t$ 转化为常系数齐次线性方程。",
+    "steps": [
+      {
+        "title": "换元代入欧拉算子公式",
+        "action": "令 $x = e^t$（$t = \\ln x,\\; x > 0$）并记微分算子 $D = \\frac{\\mathrm{d}}{\\mathrm{d}t}$，将 $x y'$ 与 $x^2 y''$ 替换为关于 $t$ 的导数。",
+        "rule": "欧拉方程核心算子公式：$x y' = D y$，$x^2 y'' = D(D - 1)y = \\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} - \\frac{\\mathrm{d}y}{\\mathrm{d}t}$。",
+        "result": "原方程化为 $\\big[D(D - 1) + 3D + 1\\big]y = 0$，整理得 $(D^2 + 2D + 1)y = 0$。"
+      },
+      {
+        "title": "解特征方程写关于新元",
+        "action": "写出常系数方程 $\\frac{\\mathrm{d}^2 y}{\\mathrm{d}t^2} + 2\\frac{\\mathrm{d}y}{\\mathrm{d}t} + y = 0$ 的特征方程，求二重根并写出关于 $t$ 的通解。",
+        "rule": "特征方程 $r^2 + 2r + 1 = (r + 1)^2 = 0$ 有二重实根 $r_1 = r_2 = r$ 时，通解为 $y = (C_1 + C_2 t)e^{rt}$。",
+        "result": "由二重根 $r_1 = r_2 = -1$ 得关于 $t$ 的通解 $y = (C_1 + C_2 t)e^{-t}$。"
+      },
+      {
+        "title": "回代原变量得出最终解",
+        "action": "将 $t = \\ln x$ 与 $e^{-t} = \\frac{1}{x}$ 回代进通解表达式，还原为关于 $x$ 的函数。",
+        "rule": "换元求解微分方程的最后一步必须把中间变量 $t$ 全部回代为原自变量 $x$。",
+        "result": "还原得原欧拉方程通解 $y = \\frac{C_1 + C_2 \\ln x}{x}$（$x > 0$）。"
+      }
+    ],
+    "pitfall": "欧拉方程头号陷阱是错把 $x^2 y''$ 当成 $D^2 y$ 而漏掉 $-D y$（导致特征方程一次项系数忘减 $1$ 写错成 $r^2 + 3r + 1 = 0$）；最后切勿忘记将 $t = \\ln x$ 回代为 $x$。"
   },
   {
     "id": "calc-ode-03",
@@ -1859,7 +2915,29 @@
       ],
       "answer_index": 1,
       "explanation": "待定系数法特解设法铁律：先看右端 $\\lambda$ 是特征方程的几重根 $k$，就在多项式前乘 $x^k$！本题 $r^2 - 3r + 2 = 0$ 有单根 $r_1 = 1 = \\lambda$，故 $k = 1$，设 $y^* = A x e^x$。代入左端：$y^{*'} = A(1+x)e^x,\\ y^{*''} = A(2+x)e^x \\implies A[(2+x) - 3(1+x) + 2x]e^x = -A e^x = e^x \\implies A = -1$，通解 $y = C_1 e^x + C_2 e^{2x} - x e^x$！"
-    }
+    },
+    "trigger": "二阶常系数非齐次方程右端为 $P_m(x)e^{\\lambda x}$ 时，按“先解齐次特征根、再按 $\\lambda$ 重数 $k$ 乘 $x^k$ 设特解、代入定系数”三步求解。",
+    "steps": [
+      {
+        "title": "解特征方程得齐次通解",
+        "action": "写出对应齐次方程 $y'' - 3y' + 2y = 0$ 的特征方程并求两特征根，写出齐次通解 $Y_{\\text{齐}}$。",
+        "rule": "特征方程 $r^2 - 3r + 2 = (r - 1)(r - 2) = 0$ 有两不等实根 $r_1, r_2$ 时，$Y_{\\text{齐}} = C_1 e^{r_1 x} + C_2 e^{r_2 x}$。",
+        "result": "解得 $r_1 = 1,\\; r_2 = 2$，齐次通解为 $Y_{\\text{齐}} = C_1 e^x + C_2 e^{2x}$。"
+      },
+      {
+        "title": "按单根重数设特解形式",
+        "action": "比对右端自由项 $1\\cdot e^{1\\cdot x}$ 中的指数系数 $\\lambda = 1$ 与齐次特征根，确定重数 $k$ 并设出特解 $y^*$。",
+        "rule": "待定系数法特解模板 $y^* = x^k Q_m(x)e^{\\lambda x}$；因 $\\lambda = 1$ 是特征方程单根故 $k = 1$，常数多项式 $m = 0$。",
+        "result": "必须乘以 $x$，设特解为 $y^* = A x e^x$（绝不能设为 $A e^x$）。"
+      },
+      {
+        "title": "代入求待定系数拼通解",
+        "action": "计算 $y^{*'}$ 与 $y^{*''}$ 代入原方程解出常数 $A$，再按 $y = Y_{\\text{齐}} + y^*$ 合并写出完整通解。",
+        "rule": "$(A x e^x)' = A(1 + x)e^x$，$(A x e^x)'' = A(2 + x)e^x$，对比两端 $e^x$ 系数定 $A$。",
+        "result": "代入得 $A[(2 + x) - 3(1 + x) + 2x]e^x = -A e^x = e^x \\implies A = -1$，故通解为 $y = C_1 e^x + C_2 e^{2x} - x e^x$。"
+      }
+    ],
+    "pitfall": "忘记比对 $\\lambda$ 是否为特征根而漏乘 $x^k$，代入左端会恒得 $0$ 算崩；另若右端含 $\\cos\\beta x$ 或 $\\sin\\beta x$，即使只出现一项，特解中也必须把 $A\\cos\\beta x + B\\sin\\beta x$ 成对设出。"
   },
   {
     "id": "calc-ode-04",
@@ -1897,6 +2975,28 @@
       ],
       "answer_index": 1,
       "explanation": "解的结构定理必背核心：① 二阶方程通解**只能有 $2$ 个独立任意常数**（A 写了 3 个直接错！）；② 两个非齐次特解相减得到**齐次方程的解**：$e^x - 1$ 与 $e^{2x} - 1$ 线性无关，构成齐次通解 $C_1(e^x - 1) + C_2(e^{2x} - 1)$；③ **切记加上一个非齐次特解（如 $y_1 = 1$）**，即 $y = 1 + C_1(e^x - 1) + C_2(e^{2x} - 1)$（C 写出的是齐次通解，不是原非齐次方程通解！）。"
-    }
+    },
+    "trigger": "题干不给具体方程而直接给出二阶非齐次线性微分方程的三个特解 $y_1, y_2, y_3$ 时，立刻用“两两作差得齐次解 + 验无关 + 加一个特解”结构定理拼通解。",
+    "steps": [
+      {
+        "title": "特解作差得两齐次解",
+        "action": "将非齐次特解 $y_2 = e^x,\\; y_3 = e^{2x}$ 分别减去 $y_1 = 1$，构造对应齐次方程的两个解 $\\eta_1, \\eta_2$。",
+        "rule": "线性微分方程解结构定理：任意两个非齐次特解之差必为对应齐次线性方程的解。",
+        "result": "得对应齐次方程的两个解 $\\eta_1 = y_2 - y_1 = e^x - 1$ 与 $\\eta_2 = y_3 - y_1 = e^{2x} - 1$。"
+      },
+      {
+        "title": "验线性无关写齐次通解",
+        "action": "检查比值 $\\frac{\\eta_2}{\\eta_1}$ 是否为常数，确认两者构成二阶齐次方程的基础解系并写出齐次通解。",
+        "rule": "二阶齐次方程通解由两个线性无关解加 $2$ 个独立任意常数构成：$Y_{\\text{齐}} = C_1\\eta_1 + C_2\\eta_2$。",
+        "result": "$\\frac{e^{2x} - 1}{e^x - 1} = e^x + 1$ 非常数，故线性无关，齐次通解为 $C_1(e^x - 1) + C_2(e^{2x} - 1)$。"
+      },
+      {
+        "title": "加上特解拼非齐次通解",
+        "action": "将齐次通解与任意一个原非齐次特解（如 $y_1 = 1$）相加，写出完整非齐次通解。",
+        "rule": "非齐次通解结构 $y = y^* + C_1\\eta_1 + C_2\\eta_2$（二阶方程只能有 $2$ 个独立任意常数）。",
+        "result": "原方程通解为 $y = 1 + C_1(e^x - 1) + C_2(e^{2x} - 1)$（$C_1, C_2$ 为任意常数）。"
+      }
+    ],
+    "pitfall": "切勿给三个特解配 3 个任意常数（二阶方程只能含 2 个独立常数），也切勿忘记加上非齐次特解 $y_1$ 而误写成齐次通解；记住规律：非齐次解的线性组合系数和为 $1$ 仍是非齐次解，系数和为 $0$ 才是齐次解。"
   }
 ]
