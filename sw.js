@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kaoyan2027-sprint-v4';
+const CACHE_NAME = 'kaoyan2027-sprint-v5';
 const STATIC_ASSETS = [
   './',
   './index.html',

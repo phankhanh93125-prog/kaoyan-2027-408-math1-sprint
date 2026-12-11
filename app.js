@@ -83,7 +83,7 @@
     searchQuery: '',
     isShuffled: false,
     currentIndex: 0,
-    currentMode: 'scaffold', // 'scaffold' | 'trap'
+    currentMode: 'flow', // 'flow' | 'scaffold' | 'trap'
     scaffoldStep: 0, // 0..3
     flowStep: 0, // 0..card.steps.length
     trapFlipped: false,
@@ -121,6 +121,7 @@
       'card-topic',
       'card-title',
       'mode-switch',
+      'mode-tab-flow',
       'mode-tab-scaffold',
       'mode-tab-trap',
       'concrete-section',
@@ -254,7 +255,7 @@
         if (['all', 'unmastered', 'stuck', 'mastered', 'flow', 'concrete', 'hidden'].includes(prefs.statusFilter)) {
           state.statusFilter = prefs.statusFilter;
         }
-        if (prefs.currentMode === 'scaffold' || prefs.currentMode === 'trap') {
+        if (['flow', 'scaffold', 'trap'].includes(prefs.currentMode)) {
           state.currentMode = prefs.currentMode;
         }
       }
@@ -1157,6 +1158,15 @@
     dom['card-stage'].scrollTop = 0;
   }
 
+  function getAvailableModes(card) {
+    const modes = [];
+    if (!card) return modes;
+    if (card.hasSteps) modes.push('flow');
+    if (card.scaffold) modes.push('scaffold');
+    if (card.trap) modes.push('trap');
+    return modes;
+  }
+
   function renderCurrentCard() {
     const list = state.filteredCards;
 
@@ -1204,12 +1214,10 @@
     dom['study-card'].hidden = false;
 
     const card = list[state.currentIndex];
-    const hasPrimaryPanel = Boolean(card.hasSteps || card.scaffold);
-    // Ensure mode is supported by current card
-    if (state.currentMode === 'scaffold' && !hasPrimaryPanel && card.trap) {
-      state.currentMode = 'trap';
-    } else if (state.currentMode === 'trap' && !card.trap && hasPrimaryPanel) {
-      state.currentMode = 'scaffold';
+    const availableModes = getAvailableModes(card);
+    // Ensure current mode is supported by current card
+    if (!availableModes.includes(state.currentMode)) {
+      state.currentMode = availableModes[0] || 'scaffold';
     }
 
     dom['card-subject'].textContent = `${card.category} · ${card.subject}`;
@@ -1218,16 +1226,21 @@
     dom['card-topic'].textContent = card.topic;
     dom['card-title'].textContent = card.title;
 
-    // Mode tabs (keep clean when card only has steps[] without trap)
-    const showModeSwitch = Boolean(hasPrimaryPanel && card.trap);
-    dom['mode-switch'].hidden = !showModeSwitch;
-    dom['mode-tab-scaffold'].textContent = card.hasSteps ? '步步解锁' : '大题脚手架';
-    dom['mode-tab-scaffold'].disabled = !hasPrimaryPanel;
-    dom['mode-tab-trap'].disabled = !card.trap;
-    dom['mode-tab-scaffold'].classList.toggle('is-active', state.currentMode === 'scaffold');
-    dom['mode-tab-trap'].classList.toggle('is-active', state.currentMode === 'trap');
-    dom['mode-tab-scaffold'].setAttribute('aria-selected', String(state.currentMode === 'scaffold'));
-    dom['mode-tab-trap'].setAttribute('aria-selected', String(state.currentMode === 'trap'));
+    // 3-tab independent mode switcher: 步步解锁 | 大题脚手架 | 细微坑点
+    dom['mode-switch'].hidden = availableModes.length <= 1;
+    [
+      ['flow', dom['mode-tab-flow']],
+      ['scaffold', dom['mode-tab-scaffold']],
+      ['trap', dom['mode-tab-trap']]
+    ].forEach(([mode, tab]) => {
+      if (!tab) return;
+      const supported = availableModes.includes(mode);
+      const isActive = state.currentMode === mode;
+      tab.hidden = !supported;
+      tab.disabled = !supported;
+      tab.classList.toggle('is-active', isActive);
+      tab.setAttribute('aria-selected', String(isActive));
+    });
 
     // Concrete mother problem & interactive check (if present on this card)
     renderConcreteSection(card);
@@ -1253,7 +1266,7 @@
         : '这类题已不需要，点击彻底跳过并隐藏';
     }
 
-    if (state.currentMode === 'scaffold' && card.hasSteps) {
+    if (state.currentMode === 'flow' && card.hasSteps) {
       dom['flow-panel'].hidden = false;
       dom['scaffold-panel'].hidden = true;
       dom['trap-panel'].hidden = true;
@@ -1267,7 +1280,7 @@
       dom['content-step-2'].innerHTML = renderRichContent(card.scaffold.first_line_and_bounds);
       dom['content-step-3'].innerHTML = renderRichContent(card.scaffold.stuck_steps_or_code);
       updateScaffoldVisibility(false);
-    } else if (card.trap) {
+    } else if (state.currentMode === 'trap' && card.trap) {
       dom['flow-panel'].hidden = true;
       dom['scaffold-panel'].hidden = true;
       dom['trap-panel'].hidden = false;
@@ -1355,7 +1368,7 @@
       return;
     }
 
-    if (state.currentMode === 'scaffold' && card.hasSteps) {
+    if (state.currentMode === 'flow' && card.hasSteps) {
       const n = card.steps.length;
       if (state.flowStep < n) {
         cta.textContent = `揭晓第 ${state.flowStep + 1} / ${n} 步`;
@@ -1419,7 +1432,7 @@
     const card = state.filteredCards[state.currentIndex];
     if (!card) return;
 
-    if (state.currentMode === 'scaffold' && card.hasSteps) {
+    if (state.currentMode === 'flow' && card.hasSteps) {
       revealNextFlowStep();
     } else if (state.currentMode === 'scaffold') {
       if (state.scaffoldStep < 3) {
@@ -1448,8 +1461,8 @@
   function switchMode(mode) {
     const card = state.filteredCards[state.currentIndex];
     if (!card) return;
-    const hasPrimaryPanel = Boolean(card.hasSteps || card.scaffold);
-    if (mode === 'scaffold' && !hasPrimaryPanel) return;
+    if (mode === 'flow' && !card.hasSteps) return;
+    if (mode === 'scaffold' && !card.scaffold) return;
     if (mode === 'trap' && !card.trap) return;
     if (state.currentMode === mode) return;
 
@@ -1682,6 +1695,7 @@
     // Switch to 'flow' view on '全部' so the newly imported step-by-step card is immediately showcased
     state.subjectFilter = '全部';
     state.statusFilter = 'flow';
+    state.currentMode = 'flow';
     state.searchQuery = '';
     if (dom['drawer-search']) dom['drawer-search'].value = '';
     state.isShuffled = false;
@@ -1873,12 +1887,15 @@
         if (!hasHiddenInSubject) {
           state.subjectFilter = '全部';
         }
-      } else if (state.statusFilter === 'flow' && state.subjectFilter !== '全部') {
-        const hasFlowInSubject = state.allCards.some(
-          (c) => !isCardHidden(c.id) && c.hasSteps && c.subject === state.subjectFilter
-        );
-        if (!hasFlowInSubject) {
-          state.subjectFilter = '全部';
+      } else if (state.statusFilter === 'flow') {
+        state.currentMode = 'flow';
+        if (state.subjectFilter !== '全部') {
+          const hasFlowInSubject = state.allCards.some(
+            (c) => !isCardHidden(c.id) && c.hasSteps && c.subject === state.subjectFilter
+          );
+          if (!hasFlowInSubject) {
+            state.subjectFilter = '全部';
+          }
         }
       } else if (state.statusFilter === 'concrete' && state.subjectFilter !== '全部') {
         const hasConcreteInSubject = state.allCards.some(
@@ -1929,6 +1946,9 @@
       applyFilters(true);
     });
 
+    if (dom['mode-tab-flow']) {
+      dom['mode-tab-flow'].addEventListener('click', () => switchMode('flow'));
+    }
     dom['mode-tab-scaffold'].addEventListener('click', () => switchMode('scaffold'));
     dom['mode-tab-trap'].addEventListener('click', () => switchMode('trap'));
 
@@ -2073,7 +2093,14 @@
       } else if (e.key === '3') {
         markMastery('mastered');
       } else if (e.key === 'm' || e.key === 'M') {
-        switchMode(state.currentMode === 'scaffold' ? 'trap' : 'scaffold');
+        const card = state.filteredCards[state.currentIndex];
+        if (card) {
+          const modes = getAvailableModes(card);
+          if (modes.length > 1) {
+            const cur = modes.indexOf(state.currentMode);
+            switchMode(modes[(cur + 1) % modes.length]);
+          }
+        }
       }
     });
 
